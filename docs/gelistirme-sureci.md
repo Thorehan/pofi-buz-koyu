@@ -414,7 +414,7 @@ Durum: geliştirme aşaması, yayın daha uzakta. Müzikler geldi. Oyun dengesin
 
 ## Durum
 
-Tur 1, 2 ve 3 bitti (2026-11-09). Döngü durdu. Yeni iş, "Karar bekleyenler"den (özellikle geniş köy zemini görseli) senin kararınla ya da listeye eklenen yeni maddelerle başlar.
+Tur 1, 2 ve 3 bitti (2026-11-09). Döngü durdu. Tasarım istişaresi başladı (2026-11-29): kararlar, reddedilenler ve bekletilenler `docs/tasarim-istisaresi.md` içinde; yeni işler oradaki kararlardan çıkar. Yeni iş, "Karar bekleyenler"den (özellikle geniş köy zemini görseli) senin kararınla ya da listeye eklenen yeni maddelerle başlar.
 
 ## Karar bekleyenler
 
@@ -434,7 +434,6 @@ Tur 1, 2 ve 3 bitti (2026-11-09). Döngü durdu. Yeni iş, "Karar bekleyenler"de
 - **Bildirimler:** "Stant doldu" ve "festivalin son günü" hatırlatmaları. Oyunun yayınlanacağı platforma bağlı.
 - **Giriş düğmeleri:** Google ve Apple ile giriş şu an çalışmıyor; yayın öncesi karar.
 - **Erken açılan özellikler:** Haftalık etkinlik kartı ve harita level 1'den görünüyor. Günlük bulmaca level 5'e kadar soluk duruyor. Etkinlik kartının örneğin level 10'dan sonra açılması ilk dakikaları sadeleştirir; açılış levelleri senin kararın.
-- **Denge geçişi:** Mustafa'ya proje gönderilecek; denge rehberi hazır (`docs/denge/denge-rehberi.md`).
 
 ## Yapılanlar
 
