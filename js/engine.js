@@ -691,6 +691,30 @@ function essential(fn, rows, m) {
   return !sol || sol.length !== m;
 }
 
+// Tahta temizliği (istişare 1.2, 2026-12-05): kolay ve orta levellerde en kısa çözümde hiç kullanılmayan mekanik
+// süs gibi durup oyuncuyu boşa düşündürüyordu. Kullanılmayan nesne buza (kasa, kol, delik gibi engeller kayaya) döner;
+// en kısa çözüm uzunluğu ve zorunlu mekanik aynı kalmazsa o nesne yerinde bırakılır. Kar ve su zemin sayılır, dokunulmaz.
+const TIDY = {
+  ...NEUTRAL,
+  melt: ch => (ch === 'm' ? '.' : ch),
+  drift: ch => (ch === 'o' ? '#' : ch),
+};
+function tidy(spec, rows, sol) {
+  let cur = rows, s = sol, mech = spec.mech.slice(), p = parseLevel({ rows });
+  for (const m of spec.mech) {
+    const k = REQ_OF[m];
+    if (m === 'snow' || m === 'water' || !TIDY[k] || k === spec.req || usage(p.L, p.S, s)[k]) continue;
+    const alt = cur.map(r => [...r].map(TIDY[k]).join(''));
+    const q = parseLevel({ rows: alt });
+    if (!q.L.fishCells.length || q.S.p < 0) continue;
+    const s2 = solve(q.L, q.S, 60000);
+    if (!s2 || s2.length !== s.length) continue;
+    if (spec.req && (!usage(q.L, q.S, s2)[spec.req] || !essential(NEUTRAL[spec.req], alt, s2.length))) continue;
+    cur = alt; s = s2; p = q; mech = mech.filter(x => x !== m);
+  }
+  return cur === rows ? null : { rows: cur, sol: s, L: p.L, S: p.S, mech };
+}
+
 // Belirli bir level için çözülebilir, bandında ve yeni mekaniği gerçekten gerektiren bir tahta üret.
 // Öncelik: katı testi geçen bant içi aday → katı testi geçen en yakın → zayıf testi geçen en yakın → herhangi.
 // Etkinlik levelleri: temanın kuralı spec'i değiştirir (zorunlu mekanikler, ek balık, sıralı balık, karsız).
@@ -722,6 +746,7 @@ export function generateLevel(n, { seed = n, maxAttempts = 6000, rule = null, ba
   // Sınıf hedefi: kural yoksa ve mekanik tanıtım bloğu değilse (tanıtım levelleri öğretmek için kolay kalır).
   const stg = [...STAGES].reverse().find(x => n >= x.from);
   const tg = balance && !rule && n >= MIX_FROM && !(stg.from >= MIX_FROM && n - stg.from < INTRO_BLOCK) ? tierTarget(spec.tier, n) : null;
+  const tidyOn = balance && !rule && n >= MIX_FROM && (spec.tier === 'easy' || spec.tier === 'medium');
   let evals = 0; // ölçülen bant içi aday sayısı (iki penguenli tahtalar pahalı: sınırda en yakını alınır)
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const r = rng(seed * 100003 + attempt * 7717 + 1);
@@ -741,17 +766,20 @@ export function generateLevel(n, { seed = n, maxAttempts = 6000, rule = null, ba
       }
     }
     if (dist === 0) {
-      if (!tg) return finalize(spec, rows, sol);
+      // kolay ve orta: kullanılmayan nesneleri temizle, ölçüm temiz tahtada yapılır
+      const t = tidyOn ? tidy(spec, rows, sol) : null;
+      const c = t || { rows, sol, L, S, mech: spec.mech };
+      if (!tg) return finalize(spec, c.rows, c.sol, c.mech);
       // Denge: hamle bandı tuttu; zorluk puanı sınıfın hedefinde mi?
-      const d = difficultyOf(L, S);
+      const d = difficultyOf(c.L, c.S);
       evals++;
       if (d) {
         const gap = targetGap(d, tg);
-        if (gap === 0) return finalize(spec, rows, sol);
-        if (!near || gap < near.gap) near = { gap, rows, sol };
+        if (gap === 0) return finalize(spec, c.rows, c.sol, c.mech);
+        if (!near || gap < near.gap) near = { gap, rows: c.rows, sol: c.sol, mech: c.mech };
       }
       // hedefe girmezse denemeye devam; 120 ölçümden sonra ya da denemeler bitince hedefe en yakın bant içi aday
-      if (evals >= 120 && near) return finalize(spec, near.rows, near.sol);
+      if (evals >= 120 && near) return finalize(spec, near.rows, near.sol, near.mech);
       if (attempt < maxAttempts - 1) continue;
     }
     // Bant tutmazsa en yakın geçerli adayı yedekte tut.
@@ -759,15 +787,15 @@ export function generateLevel(n, { seed = n, maxAttempts = 6000, rule = null, ba
   }
   const pick = near || best || weak || loose;
   if (!pick) throw new Error('Level üretilemedi: ' + n);
-  return finalize(spec, pick.rows, pick.sol);
+  return finalize(spec, pick.rows, pick.sol, pick.mech);
 }
 
-function finalize(spec, rows, sol) {
+function finalize(spec, rows, sol, mech = spec.mech) {
   const min = sol.length;
   const limit = spec.tier === 'hard' ? min + Math.max(3, Math.ceil(min * 0.5))
     : spec.tier === 'veryhard' ? min + Math.max(2, Math.ceil(min * 0.35))
     : null;
-  return { n: spec.n, tier: spec.tier, rows, min, limit, mech: spec.mech };
+  return { n: spec.n, tier: spec.tier, rows, min, limit, mech };
 }
 
 export function starsFor(min, moves) {

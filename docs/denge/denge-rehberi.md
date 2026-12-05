@@ -9,7 +9,8 @@ Dengeyi artık biz yapıyoruz (2026-11-09; rehber önce Mustafa için yazılmı�
 | `docs/denge/level-tablosu.csv` | 1000 levelin her biri için bir satır. Excel'de doğrudan açılır (Türkçe ayar, noktalı virgül). |
 | `docs/denge/zorluk-egrisi.svg` | En kısa çözümün level boyunca grafiği; tarayıcıda açılır. Noktaların rengi zorluk sınıfını gösterir. Koyu çizgi 25 levellik ortalamadır. Mavi kesikli çizgiler grid büyümesini, turuncu çizgiler yeni mekaniğin geldiği leveli işaretler. |
 | `tools/level-stats.mjs` | Tabloyu ve grafiği yeniden üretir (yaklaşık 15 saniye). |
-| `tools/gen-levels.mjs` | 1000 leveli yeniden üretir ve her birini çözücüyle doğrular. Zorluk hedefleriyle yaklaşık 30 dakika. |
+| `tools/gen-levels.mjs` | 1000 leveli yeniden üretir ve her birini çözücüyle doğrular. `node tools/gen-levels.mjs 1000 --jobs 8` ile 8 işleme bölünür: yaklaşık 30 dakika (tek işlemde 85 dakika). |
+| `tools/oynanis-analizi.mjs` | Leveller değişmez. En kısa çözümde kullanılmayan mekanik, kaya kullanımı, geri dönüş hamlesi ve doluluk oranını dilim dilim yazar. 2 saniye. |
 | `tools/zorluk-analizi.mjs` | Her level için derin zorluk ölçüsü: tuzak oranı, arama yükü, en kısa çözüm sayısı, dar geçitler. Çıktı `docs/denge/zorluk-analizi.json` (yaklaşık 1 dakika). |
 
 ### Tablonun sütunları
@@ -85,7 +86,7 @@ Aynı level numarası her zaman aynı tahtayı verir; üretim rastgele görünü
 
 ### Değişiklikten sonra
 
-1. Leveller etkilendiyse: `node tools/gen-levels.mjs 1000` (yaklaşık 3 dakika). Üretici çözülemeyen bir level üretirse hata verip durur.
+1. Leveller etkilendiyse: `node tools/gen-levels.mjs 1000 --jobs 8` (yaklaşık 30 dakika). Üretici çözülemeyen bir level üretirse hata verip durur.
 2. `node tools/level-stats.mjs` ile tabloyu ve grafiği yenile.
 3. Eğrinin yeni hâline bak; birkaç kritik leveli `?oyna=N` ile oyna.
 
@@ -200,6 +201,32 @@ Değerler ortanca.
 - Genel ortalama geç oyunda eskisinden düşük (900'ler 8,5 → 7,1): kolay ve orta leveller hafifledi. Oyun verisinde geç oyun fazla kolay görünürse ilk ayar `tierTarget` içindeki kolay ve orta üst sınırları.
 - Yarım kalan level kaydına tahta imzası eklendi; yeniden üretilen levelde eski hamleler oynatılmaz, level baştan açılır.
 
+## 8. Tahta temizliği: kolay ve orta levellerde kullanılmayan mekanik kalkar (2026-12-05)
+
+**Sorun (ölçüm, `tools/oynanis-analizi.mjs`):** 136'dan sonra levellerin yaklaşık %60'ında, en kısa çözümde hiç kullanılmayan bir mekanik vardı: dokunulmayan kasa, çekilmeyen kol, binilmeyen sal… Bu en çok kolay levellerde görülüyordu (%67). Oyuncu tahtadaki her nesnenin bir işi olduğunu varsayar; işe yaramayan bir nesne onu boşa düşündürür. Sebep: üretici yalnızca levelin zorunlu mekaniğinin kullanılmasını şart koşuyordu. Tasarım istişaresi öneri 1.2 (`docs/tasarim-istisaresi.md`).
+
+**Kural (`tidy`, `js/engine.js`):**
+- Yalnızca 136'dan sonraki **kolay ve orta** levellerde çalışır. Zor ve çok zorda kullanılmayan nesneler bilinçli yem (red herring) olarak kalır.
+- Hamle bandına giren adayda, en kısa çözümde kullanılmayan her mekanik tek tek kaldırılır: kayan nesne ve engeller kayaya, yüzey parçaları buza döner.
+- Kaldırma ancak şu koşullarda kalıcı olur: en kısa çözüm uzunluğu aynı kalmalı, zorunlu mekanik hâlâ kullanılmalı ve gerekli olmalı. Değilse nesne yerinde bırakılır.
+- Kar ve su zemin sayılır, temizlenmez.
+- Zorluk ölçümü (bölüm 7) temizlenmiş tahtada yapılır.
+
+**Sonuç (136-1000, 461 level değişti; 155'inde en kısa çözüm uzunluğu da değişti):**
+
+| Sınıf | Kullanılmayan mekaniği olan level | Tahtadaki mekaniklerin kullanılmayan payı | Puan (ortanca) |
+|---|---|---|---|
+| Kolay (356) | %67 → **%7** | %37 → %5 | 5,08 → 5,02 |
+| Orta (336) | %62 → **%7** | %32 → %4 | 6,86 → 6,81 |
+| Zor | %44 (değişmedi) | %26 | 9,10 |
+| Çok zor | %56 (değişmedi) | %30 | 9,99 |
+
+- Sınıfların ayrışması değişmedi: kolay olup en zor %30'a düşen 6, zor olup en kolay %30'a düşen 4.
+- 136 sonrası level başına ortalama mekanik 3,3-3,7'den 2,7-3,0'a indi.
+- Kalan %7: Bu nesneler kaldırılınca en kısa çözüm değişiyor, yani duvar gibi bir işleri var.
+- İlk 135 level ve zor/çok zor leveller aynen kaldı.
+
 ## Denge günlüğü
 
+- **2026-12-05:** Kolay ve orta levellerde tahta temizliği; 461 level değişti (bölüm 8). Zorluk sınıfları aynı kaldı.
 - **2026-11-09:** Zorluk sınıfları zorluk puanına bağlandı; 136-1000 yeniden üretildi (bölüm 7). Sonuç 2026-11-10'da ölçüldü: sınıflar ayrıştı, kolay/orta hafifledi, zor/çok zor tuzaklı ve daha derin.

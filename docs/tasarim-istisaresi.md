@@ -31,7 +31,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | Aşama | Konu | Durum |
 |---|---|---|
 | 0 | Bağlam ve hedefler | **Açık:** soruların cevabı bekleniyor |
-| 1 | Temel oynanış | **Ölçüldü:** önerilerin kararı bekleniyor |
+| 1 | Temel oynanış | 1.2 karar verildi ve uygulandı; 1.1 (oyun testi) cevap bekliyor |
 | 2 | Öğrenme eğrisi ve zorluk | sırada |
 | 3 | İlerleme ve köy metası | sırada |
 | 4 | Ekonomi ve para kazanma | sırada; Aşama 0 cevaplarına bağlı (hedef, pazar) |
@@ -154,13 +154,21 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 | 1.3 | 500 sonrasına yeni mekanik eklemek | **P3** | Veri yok; çoğu oyuncu oraya ulaşmayabilir. Durum belgesindeki K1 (1000 sonrası) ile birlikte soft launch verisinden sonra düşünülür. |
 | 1.4 | Yıldız, kaybetme ve geri al kurallarını değiştirmek | **Red** | Bir sorun bulunmadı; değişiklik yalnızca risk getirir. |
 
-**Bu aşamada senden beklenen karar**
-- **1.1 oyun testi:** Yapabilir miyiz, kim yapar?
-- **1.2 mekanik temizliği:** Kolay ve orta levellerde yapalım mı? Önerim: evet.
+**Kararlar**
+- **1.2 kabul edildi (2026-12-05) ve uygulandı.**
+  - Kolay ve orta levellerde kullanılmayan mekanik oranı %67 / %62'den %7'ye indi.
+  - Zorluk sınıfları değişmedi, ilk 135 level aynı kaldı.
+  - Ayrıntı: `docs/denge/denge-rehberi.md` bölüm 8.
+- **1.4 reddedildi:** yıldız, kaybetme ve geri al kuralları aynen kalıyor.
+
+**Cevap bekleyen**
+- **1.1 oyun testi:** Yapabilir miyiz, kim yapar, kiminle?
 
 ---
 
 ## Bekletilenler
+
+- **Öneri 1.3 (500 sonrası yeni mekanik):** P3, soft launch verisinden sonra.
 
 - **1000 sonrası içerik:** K1 (`docs/tasarim-durumu.md`) ve öneri 1.3. Soft launch verisinden sonra.
 - **Geniş Buzul Koyu zemini ve köy büyüme görselleri:** görsel oturumunda, maliyet onayıyla. Aşama 6'da değerlendirilecek.
