@@ -1,5 +1,5 @@
 // Hata günlüğü: oyunda yakalanan hatalar yalnızca bu cihazda tutulur (son 30 kayıt), sunucuya gitmez.
-// Oyuncu ya da test eden kişi Ayarlar > Hata kaydı'ndan metni kopyalayıp gönderir.
+// Oyuncu ya da test eden kişi Ayarlar > Sorun bildir'den metni kopyalayıp gönderir.
 // Aynı hata art arda gelirse yeni satır açılmaz, sayacı artar (kare döngüsünde tekrarlayan hata günlüğü doldurmasın).
 // main.js'te ilk import olarak yüklenir ki açılışta çıkan hatalar da yakalansın.
 const KEY = 'pofi.err.v1';

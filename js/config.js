@@ -826,7 +826,9 @@ export const MUSIC = {
   home: 'assets/music/menu_main.m4a',
   game: [
     { from: 1, src: 'assets/music/game_glacier.m4a' },
-    { from: 61, src: 'assets/music/game_ramp.m4a' },
+    // 61+ tek parça (89 sn) saatlerce dönüyordu: iki parça sırayla çalar (tasarım istişaresi 6.1a, 2026-12-06).
+    // Yeni oyun parçaları gelince buraya level aralığıyla eklenir; src tek parça ya da sırayla çalınacak liste olabilir.
+    { from: 61, src: ['assets/music/game_ramp.m4a', 'assets/music/game_glacier.m4a'] },
   ],
   village: { day: ['assets/music/village_day.m4a', 'assets/music/village_aurora.m4a'], night: 'assets/music/village_aurora.m4a' },
   jingles: { win: 'assets/music/jingle_win.m4a' },

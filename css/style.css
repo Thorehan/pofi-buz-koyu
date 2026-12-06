@@ -1,3 +1,10 @@
+/* Yazı tipleri oyunun içinde (tasarım istişaresi 6.2, 2026-12-06): çevrimdışı da aynı görünüm, Google'a istek gitmez.
+   Değişken yazı tipleri: tek dosya bütün kalınlıkları taşır. Türkçe harfler (ğ, ş, İ) latin-ext dosyasında, ı latin dosyasında.
+   Lisans: SIL OFL 1.1 (assets/fonts/OFL-*.txt). */
+@font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../assets/fonts/fredoka-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../assets/fonts/fredoka-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 800 900; font-display: swap; src: url(../assets/fonts/playfair-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 800 900; font-display: swap; src: url(../assets/fonts/playfair-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --ink: #1d3557;
   --ink-soft: #5a6f8c;
@@ -1251,13 +1258,18 @@ html.calm *, html.calm *::before, html.calm *::after {
 .vtab .ui { width: 20px; height: 20px; }
 .rs-chest .ui { width: 26px; height: 26px; }
 
-/* ---------- okunabilirlik ve dokunma alanı (360 px denetimi, 2026-11-08) ----------
-   Düğmeler en az 40 px yükseklikte, yazılar en az 12 px. Etkinlik süresi rozeti (11 px) bilerek küçük. */
-.btn { min-height: 40px; }
-.btn.link { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
-.vtab, .seg-btn { min-height: 40px; }
-.map-chest { min-height: 40px; }
-.vn-edit { width: 40px; height: 40px; margin: -9px -7px; background-clip: content-box; padding: 9px 7px; box-sizing: border-box; }
+/* ---------- okunabilirlik ve dokunma alanı (360 px denetimi 2026-11-08; 44 px'e çıkarıldı 2026-12-06, istişare 6.4) ----------
+   Düğmeler en az 44 px yükseklikte (Apple 44, Google 48 öneriyor), yazılar en az 12 px. Etkinlik süresi rozeti (11 px) bilerek küçük.
+   Kısa ekranlarda (yükseklik medya sorgusu) ana sayfa kartları yer kalsın diye daha alçak kalır. */
+.btn { min-height: 44px; }
+.btn.link { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.vtab, .seg-btn { min-height: 44px; }
+.map-chest { min-height: 44px; }
+.vn-edit { width: 44px; height: 44px; margin: -11px -9px; background-clip: content-box; padding: 11px 9px; box-sizing: border-box; }
+.icon-btn { min-width: 44px; min-height: 44px; }
+.set-row input:not(.switch):not(.vol) { min-height: 44px; box-sizing: border-box; }
+.set-row input.vol { height: 44px; }
+@media (min-height: 701px) { .home-actions .next-card, .home-actions .town-strip { min-height: 44px; } }
 .tabbar button { font-size: 12px; }
 .hbtn { font-size: 12px; }
 .hbtn .ev-time { font-size: 11px; }

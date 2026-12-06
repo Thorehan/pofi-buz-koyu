@@ -12,9 +12,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pofi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -226,7 +223,6 @@
       <label class="set-row"><span><i class="ui ui-music"></i>Müzik</span><input type="checkbox" id="setMusic" class="switch"></label>
       <label class="set-row vol-row" id="rowMusicVol"><span>Müzik düzeyi</span><input type="range" id="volMusic" class="vol" min="0" max="100" step="5" aria-label="Müzik düzeyi"><b id="volMusicVal" class="vol-val"></b></label>
       <label class="set-row"><span><i class="ui ui-sound"></i>Ortam sesi <small class="muted">(rüzgâr çanı)</small></span><input type="checkbox" id="setAmbient" class="switch"></label>
-      <label class="set-row"><span><i class="ui ui-photo"></i>Yeni görseller <small class="muted">(test)</small></span><input type="checkbox" id="setArt" class="switch"></label>
       <label class="set-row"><span><i class="ui ui-vibrate"></i>Titreşim</span><input type="checkbox" id="setHaptics" class="switch"></label>
       <label class="set-row"><span><i class="ui ui-photo" aria-hidden="true"></i>Hareketi azalt <small id="calmNote" class="muted"></small></span><input type="checkbox" id="setCalm" class="switch"></label>
       <div class="set-row"><span>Hesap</span><span id="setAccount" class="muted">Misafir</span></div>
@@ -235,8 +231,7 @@
       <button id="btnInstall" class="set-row action">Ana ekrana ekle <small class="muted">(uygulama gibi aç)</small></button>
       <button id="btnHowTo" class="set-row action">Nasıl oynanır <small class="muted">(kurallar ve mekanikler)</small></button>
       <button id="btnBackup" class="set-row action">Kayıt yedeği <small class="muted">(başka cihaza taşı)</small></button>
-      <button id="btnStats" class="set-row action">Oynanış verisi <small class="muted">(level istatistikleri)</small></button>
-      <button id="btnErrors" class="set-row action">Hata kaydı <small id="errCount" class="muted">(sorun bildirmek için)</small></button>
+      <button id="btnErrors" class="set-row action">Sorun bildir <small id="errCount" class="muted"></small></button>
       <button id="btnReplayIntro" class="set-row action">Tanıtımı tekrar izle</button>
       <button id="btnReset" class="set-row action danger">İlerlemeyi sıfırla</button>
     </div>

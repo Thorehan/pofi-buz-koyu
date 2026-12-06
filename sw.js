@@ -20,6 +20,8 @@ const CORE = [
   'data/goals.json', 'data/levels.json', 'data/masters.json',
 ];
 const CORE_MEDIA = [
+  'assets/fonts/fredoka-latin.woff2', 'assets/fonts/fredoka-latin-ext.woff2',
+  'assets/fonts/playfair-latin.woff2', 'assets/fonts/playfair-latin-ext.woff2',
   'assets/funday-morning-logo.webp', 'assets/icons/icon-192.png', 'assets/icons/apple-180.png',
   'assets/art/pofi_stand_front.webp', 'assets/art/pofi_stand_side.webp', 'assets/art/pofi_slide_side.webp',
   'assets/art/pofi_slide_front.webp', 'assets/art/pofi_slide_back.webp', 'assets/art/pofi_happy.webp',
@@ -69,7 +71,7 @@ self.addEventListener('activate', e => {
   })());
 });
 
-const isMedia = url => /\/assets\/.*\.(webp|png|jpg|svg)$/.test(url.pathname);
+const isMedia = url => /\/assets\/.*\.(webp|png|jpg|svg|woff2)$/.test(url.pathname);
 const isAudio = url => /\/assets\/music\/.*\.(m4a|mp3|ogg|wav)$/.test(url.pathname);
 
 // Tam dosyayı (Range'siz) indirip önbelleğe koyar. Aynı dosya için aynı anda tek indirme yapılır.
@@ -108,7 +110,7 @@ async function rangeResponse(full, range) {
 self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin) return; // yazı tipleri vb. tarayıcıya kalsın
+  if (req.method !== 'GET' || url.origin !== location.origin) return; // başka sitelerin dosyaları tarayıcıya kalsın (yazı tipleri artık oyunun içinde: assets/fonts)
   if (isAudio(url)) {
     e.respondWith((async () => {
       const full = await (await caches.open(AUDIO)).match(url.pathname);

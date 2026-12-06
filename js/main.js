@@ -48,7 +48,7 @@ onSaveFail(e => {
 });
 if (loadInfo.broken) {
   logError(`Kayıt bozuktu, ${loadInfo.from === 'backup' ? 'yedekten açıldı' : 'yedek de yoktu, yeni kayıt açıldı'}`);
-  setTimeout(() => toast(loadInfo.from === 'backup' ? 'Kayıt okunamadı; son yedekten açıldı.' : 'Kayıt okunamadı ve yedek yoktu. Ayarlar > Hata kaydı ile bize bildirebilirsin.', 4200), 3500);
+  setTimeout(() => toast(loadInfo.from === 'backup' ? 'Kayıt okunamadı; son yedekten açıldı.' : 'Kayıt okunamadı ve yedek yoktu. Ayarlar > Sorun bildir ile bize bildirebilirsin.', 4200), 3500);
 }
 // Askıya alınan güçlendiriciler (kazma, kürek, düdük): eldekiler mağaza fiyatı kadar coin olarak iade edilir.
 {
@@ -117,7 +117,9 @@ const volOf = k => Math.max(0, Math.min(100, Number.isFinite(P.settings[k]) ? P.
 const applySoundSettings = () => configureSound({ sfx: P.settings.sfx !== false, ambient: P.settings.ambient !== false, music: P.settings.music !== false, sfxLevel: volOf('sfxVol') / 100, musicLevel: volOf('musicVol') / 100 });
 applySoundSettings();
 loadArt();
-setArtEnabled(P.settings.art !== false);
+// Görselleri kapatmak (kodla çizilen eski görünüm) yalnızca test panelinde; eskiden Ayarlar'daydı ve oyuncuya bozuk
+// görünüyordu (tasarım istişaresi 6.3). Eski kayıtlardaki settings.art yok sayılır.
+setArtEnabled(!devState.noArt);
 document.addEventListener('pointerdown', unlock, true);
 document.addEventListener('keydown', unlock, true);
 $('app').addEventListener('click', e => {
@@ -3928,7 +3930,6 @@ function renderSettings() {
   $('setMusic').checked = P.settings.music !== false;
   renderVolumes();
   $('setMusic').closest('.set-row').classList.toggle('hidden', !MUSIC.home);
-  $('setArt').checked = P.settings.art !== false;
   $('setAccount').textContent = { guest: 'Misafir', google: 'Google', apple: 'Apple' }[P.profile?.method] || 'Misafir';
 }
 // ---------- telefona kurulum (PWA) ----------
@@ -3978,7 +3979,6 @@ $('setHaptics').onchange = () => {
   if (P.settings.haptics) navigator.vibrate?.(20);
 };
 $('setSfx').onchange = () => { P.settings.sfx = $('setSfx').checked; persist(); applySoundSettings(); sfx.ui(); renderVolumes(); };
-$('setArt').onchange = () => { P.settings.art = $('setArt').checked; persist(); setArtEnabled(P.settings.art); };
 $('setMusic').onchange = () => { P.settings.music = $('setMusic').checked; persist(); applySoundSettings(); renderVolumes(); };
 // Ses düzeyleri: sürüklerken anında uygulanır, bırakınca kaydedilir. Efekt düzeyinde örnek ses çalar.
 function renderVolumes() {
@@ -3996,7 +3996,7 @@ $('setAmbient').onchange = () => { P.settings.ambient = $('setAmbient').checked;
 $('btnReplayIntro').onclick = runIntro;
 
 // Gizli test paneli (Mustafa'nın denge testi için): Ayarlar'ın altındaki sürüm yazısına 3 sn içinde 7 dokunuş.
-// Yalnızca levele gitme, oyunun saatini ileri alma ve kaydı sıfırlama. Coin ya da eşya ekleme yok (her oyuncunun kodunda durur).
+// Levele gitme, oyunun saatini ileri alma, test satın alma, görselleri kapatma, oynanış verisi ve kaydı sıfırlama. Coin ya da eşya ekleme yok (her oyuncunun kodunda durur).
 let verTaps = [];
 if ($('aboutVer')) $('aboutVer').onclick = () => {
   const now = performance.now();
@@ -4023,6 +4023,9 @@ function showDevPanel() {
     <div class="dev-sec"><b>Satın alma</b><small>Test satın alma ${devState.iapTest ? 'açık' : 'kapalı'} · VIP ${P.vip ? 'var' : 'yok'}</small>
       <div class="dev-row"><button id="dvIap" class="btn secondary">Test satın almayı ${devState.iapTest ? 'kapat' : 'aç'}</button><button id="dvVip" class="btn secondary" ${P.vip || P.purchases.length ? '' : 'disabled'}>Satın alımları sil</button></div>
       <small>Açıkken mağazadaki paketler para almadan verilir. Yalnızca bu cihazda.</small></div>
+    <div class="dev-sec"><b>Görseller ve veri</b><small>Görseller ${devState.noArt ? 'kapalı (kodla çizilen görünüm)' : 'açık'}</small>
+      <div class="dev-row"><button id="dvArt" class="btn secondary">Görselleri ${devState.noArt ? 'aç' : 'kapat'}</button><button id="dvStats" class="btn secondary">Oynanış verisi</button></div>
+      <small>Oynanış verisi: bu cihazdaki level istatistikleri, CSV dosyası olarak.</small></div>
     <div class="dev-sec"><b>Kayıt</b><div class="dev-row"><button id="dvReset" class="btn secondary">Kaydı sıfırla…</button></div></div>
     <button id="dvClose" class="btn link">Kapat</button>`, 'dev');
   const lv = () => Math.max(1, Math.min(1000, Math.floor(+$('dvLevel').value || 0)));
@@ -4032,6 +4035,8 @@ function showDevPanel() {
   $('dvClock0').onclick = () => { setDev({ shift: 0 }); persist(); location.reload(); };
   $('dvReset').onclick = () => $('btnReset').click();
   $('dvIap').onclick = () => { setDev({ iapTest: !devState.iapTest }); showDevPanel(); };
+  $('dvArt').onclick = () => { setDev({ noArt: !devState.noArt }); setArtEnabled(!devState.noArt); showDevPanel(); };
+  $('dvStats').onclick = showStats;
   $('dvVip').onclick = () => { P.vip = false; P.purchases = []; persist(); updateWallet(); showDevPanel(); };
   $('dvClose').onclick = closeOverlay;
 }
@@ -4440,7 +4445,7 @@ async function showBackup() {
 }
 $('btnBackup').onclick = showBackup;
 
-// Oynanış verisi: cihazda toplanır, yalnızca oyuncu isteyince dosya olur.
+// Oynanış verisi: cihazda toplanır, yalnızca istenince dosya olur. Test panelinden açılır (6.3).
 function showStats() {
   const s = statSummary();
   openOverlay(`
@@ -4453,21 +4458,20 @@ function showStats() {
   $('stClose').onclick = closeOverlay;
   $('stDown').onclick = () => downloadFile(new Blob([statCsv()], { type: 'text/csv;charset=utf-8' }), `pofi-oynanis-${dateKey()}.csv`);
 }
-$('btnStats').onclick = showStats;
 
 // Hata kaydı: bu cihazda yakalanan hatalar (js/errlog.js). Kopyalanan metin test edene gönderilir.
 setErrContext(() => ({ ekran: screen, level: P?.level, oyun: run && !run.finished ? (run.def?.n ?? null) : null, ...(clockShift ? { saat: shiftText() } : {}) }));
 function renderErrCount() {
   const n = errList().length;
   if (!$('errCount')) return; // eski önbellekli HTML'de satır yoksa oyun yine açılsın
-  $('errCount').textContent = n ? `(${n} kayıt)` : '(sorun bildirmek için)';
+  $('errCount').textContent = n ? `(${n} hata kaydı)` : '';
 }
 function showErrors() {
   const list = errList();
   const rows = list.slice(-5).reverse().map(e => `<div class="err-row"><small>${new Date(e.t).toLocaleString('tr-TR')}${e.n > 1 ? ` · x${e.n}` : ''}${e.ekran ? ` · ${esc(e.ekran)}` : ''}</small><code>${esc(e.m)}</code></div>`).join('');
   openOverlay(`
-    <span class="new-tag">HATA KAYDI</span>
-    <h2>${list.length ? `${list.length} kayıt` : 'Kayıtlı hata yok'}</h2>
+    <span class="new-tag">SORUN BİLDİR</span>
+    <h2>${list.length ? `${list.length} hata kaydı` : 'Kayıtlı hata yok'}</h2>
     <p>${list.length ? 'Oyunda bir sorun yaşadıysan kaydı kopyalayıp bize gönder. Kayıt yalnızca bu cihazda durur.' : 'Oyunda bir hata yakalanırsa burada görünür. Kayıt yalnızca bu cihazda durur.'}</p>
     ${rows ? `<div class="err-list">${rows}</div>` : ''}
     <textarea id="errText" class="err-text hidden" readonly></textarea>

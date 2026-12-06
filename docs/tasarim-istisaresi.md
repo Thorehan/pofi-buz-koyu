@@ -36,7 +36,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
 | 4 | Ekonomi ve para kazanma | **Bitti:** 4.1, 4.2, 4.3, 4.7-4.9 uygulandı; ödeme altyapısı yayın kararlarıyla; hedef pazar ve yaş cevap bekliyor |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | 5.3 uygulandı; 5.1 ve yayın kararları (5.2, 5.5) cevap bekliyor |
-| 6 | Sunum: görsel, ses, arayüz, performans | Bulgular yazıldı; 6.1-6.4 cevap bekliyor |
+| 6 | Sunum: görsel, ses, arayüz, performans | **Bitti:** 6.1a, 6.2, 6.3, 6.4 uygulandı; 6.1b müzik isteği Mustafa'da |
 | 7 | Kapsam kilidi ve GDD v1.0 | en son |
 
 ---
@@ -660,11 +660,26 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 
 **Değişiklik önermediklerim:** performans, ses efektleri, "hareketi azalt", ayar anahtarları, uygulama simgesi.
 
-**Cevabını beklediğim kararlar**
-1. 6.1 (a) uygulansın mı? Mustafa'dan 2 oyun parçası istensin mi?
-2. 6.2: Yazı tipi dosyalarını Google Fonts'tan indirip oyunun içine koyayım mı? Dosyalar ücretsiz ve OFL lisanslı.
-3. 6.3 ve 6.4 uygulansın mı?
-4. Mağaza görselleri (ekran görüntüleri, öne çıkan görsel, video), yayın kararlarıyla birlikte Aşama 7'de mi ele alınsın?
+**Kararlar** (2026-12-06, "Hepsini uygula")
+- **6.1a uygulandı.** 61. levelden sonra `game_ramp` ve `game_glacier` sırayla çalıyor (`MUSIC.game`, `js/config.js`).
+- **6.1b istendi.** İstek dosyası: `docs/muzik-istegi-oyun-parcalari.md`.
+  - İki parça isteniyor: `game_aurora` (136+) ve `game_hard`. Tarifler `docs/muzik-suno.html` dosyasında (yerelde adı `docs/pofi-muzik-suno.html` olabilir).
+  - Parçalar gelince oyuna Claude bağlar. `game_hard` için zor levelleri seçen küçük bir kod değişikliği gerekecek.
+- **6.2 uygulandı.**
+  - Fredoka ve Playfair Display `assets/fonts/` klasöründe: Latin ve Latin-ext dosyaları, toplam 94 KB, OFL lisans metinleriyle.
+  - `index.html` içindeki Google bağlantıları kaldırıldı.
+  - Dosyalar önbellek listesinde (`sw.js` `CORE_MEDIA`), çevrimdışı ilk açılışta da yükleniyor.
+  - Tarayıcıda denendi: Google'a istek gitmiyor, Türkçe harfler (ğ, ş, İ, ı) Fredoka ile çiziliyor.
+- **6.3 uygulandı.**
+  - "Yeni görseller (test)" ve "Oynanış verisi" Ayarlar'dan gizli test paneline taşındı ("Görseller ve veri" bölümü).
+  - Görselleri kapatma bilgisi artık kayıtta değil, yalnızca test cihazında tutuluyor (`devState.noArt`). Eski kayıtlarda görselleri kapatmış oyuncular görselleri geri görür.
+  - "Hata kaydı"nın adı "Sorun bildir" oldu.
+  - Oyuncuya bir destek adresi (e-posta) göstermek yayın kararlarına kaldı.
+- **6.4 uygulandı.**
+  - Düğmeler, köy sekmeleri, geri düğmesi, köy adı düzenleme, ad kutusu ve ana sayfa kartları en az 44 piksel.
+  - Kısa ekranlarda (700 piksel ve altı) ana sayfa kartları yer kalsın diye eskisi gibi alçak kalıyor.
+  - Telefon boyutunda (375×812) ana sayfa, oyun, köy, mağaza ve ayarlarda 44 pikselden küçük dokunma alanı kalmadı.
+- **Mağaza görselleri** (ekran görüntüleri, öne çıkan görsel, video) yayın kararlarıyla birlikte Aşama 7'de.
 
 ---
 
