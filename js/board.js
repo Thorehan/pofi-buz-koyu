@@ -954,7 +954,7 @@ export class BoardView {
     ctx.clearRect(0, 0, this.W, this.H);
 
     roundRect(ctx, this.ox - 8, this.oy - 8, s * L.w + 16, s * L.h + 16, 18);
-    ctx.fillStyle = FRAME;
+    ctx.fillStyle = this.frame || FRAME; // bölge rengi (main.js, MAP_REGIONS.frame)
     ctx.fill();
     roundRect(ctx, this.ox - 2, this.oy - 2, s * L.w + 4, s * L.h + 4, 14);
     ctx.fillStyle = GAP;

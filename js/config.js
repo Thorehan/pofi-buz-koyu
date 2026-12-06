@@ -480,13 +480,15 @@ export const STAR_CHEST = {
 // Tekrar oynama: bitirilmiş bir level yeniden bitirilince yalnızca yeni kazanılan yıldızlar ödül verir.
 export const REPLAY = { coin: 5, perNewStar: 15, flakePerNewStar: 1, tokenPerNewStar: 3 };
 // Haritadaki bölgeler (level aralığı, ad, gökyüzü renkleri üst/alt, yol kenarı süsleri)
+// Bölgeler: haritada zemin rengi (top/bottom) ve süsler. Level ekranı da bölgenin rengini alır (görsel istişaresi 8.5):
+// game = ekran zemini [üst, alt], frame = tahta çerçevesi. Karoların rengi değişmez (okunurluk).
 export const MAP_REGIONS = [
-  { from: 1, name: 'Buzul Koyu', top: '#cfe8fb', bottom: '#eef7ff', deco: ['pine', 'snowballs', 'fence'] },
-  { from: 101, name: 'Kar Tepeleri', top: '#bcd9f4', bottom: '#e3f1fc', deco: ['pine', 'lantern', 'bench'] },
-  { from: 251, name: 'Kuzey Işıkları', top: '#b9b3ec', bottom: '#dfe3fb', deco: ['aurora', 'statue', 'pine'] },
-  { from: 451, name: 'Liman Kıyısı', top: '#a9dcea', bottom: '#e1f5f8', deco: ['flag', 'lantern', 'fence'] },
-  { from: 651, name: 'Çam Ormanı', top: '#b7e2cc', bottom: '#e6f6ec', deco: ['pine', 'pine', 'bench'] },
-  { from: 851, name: 'Kristal Zirve', top: '#d6c8f2', bottom: '#f1ecfb', deco: ['statue', 'aurora', 'snowballs'] },
+  { from: 1, name: 'Buzul Koyu', top: '#cfe8fb', bottom: '#eef7ff', game: ['#eef8ff', '#c7e4f7'], frame: '#2a5d8f', deco: ['pine', 'snowballs', 'fence'] },
+  { from: 101, name: 'Kar Tepeleri', top: '#bcd9f4', bottom: '#e3f1fc', game: ['#f2f7fd', '#c9dcf0'], frame: '#3a5f8c', deco: ['pine', 'lantern', 'bench'] },
+  { from: 251, name: 'Kuzey Işıkları', top: '#b9b3ec', bottom: '#dfe3fb', game: ['#f1effd', '#d3cdf2'], frame: '#4b3f8f', deco: ['aurora', 'statue', 'pine'] },
+  { from: 451, name: 'Liman Kıyısı', top: '#a9dcea', bottom: '#e1f5f8', game: ['#ecf9fb', '#bfe4ec'], frame: '#1f6577', deco: ['flag', 'lantern', 'fence'] },
+  { from: 651, name: 'Çam Ormanı', top: '#b7e2cc', bottom: '#e6f6ec', game: ['#eff9f3', '#c4e6d2'], frame: '#2c6a4c', deco: ['pine', 'pine', 'bench'] },
+  { from: 851, name: 'Kristal Zirve', top: '#d6c8f2', bottom: '#f1ecfb', game: ['#f7f3fe', '#ddd0f3'], frame: '#674a92', deco: ['statue', 'aurora', 'snowballs'] },
 ];
 // Pofi'nin yolu: her bölgenin son leveli ilk kez bitince bir hikâye kartı açılır (MAP_REGIONS ile aynı sıra).
 // Görevler ekranında bölge rozetine dokununca okunan bölüm yeniden açılır. Yalnızca yazı, yeni görsel gerekmez.

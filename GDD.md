@@ -281,6 +281,7 @@ Ayrıntı: denge rehberi bölüm 10-11.
   - Oyun ekranında 61. levelden sonra iki parça sırayla çalar (Karar 6.1a).
   - **Müzik üretimi bitti (6 Aralık 2026):** Yeni parça ve ses istişaresi yok. 6.1b isteği (`game_aurora`, `game_hard`) iptal edildi.
 - **Ses efektleri:** 25 efekt, hepsi kodla üretiliyor (dosya yok). Hafif ortam sesi (rüzgâr çanı) var.
+- **Level ekranı:** Zemin ve tahta çerçevesi bölgenin rengini alır (8.5); karolar her bölgede aynı.
 - **Arayüz:**
   - Alt menü: Mağaza, Gardırop, Ana sayfa, Köy, Ayarlar.
   - Dokunma alanları en az 44 piksel (Karar 6.4).
@@ -330,9 +331,10 @@ Bölüm 2-11'deki her şey. Özellik kilidi 6 Aralık 2026'da kabul edildi (7.1)
 | Bulut kaydı, giriş ve "Satın alımları geri yükle" (5.2) | **P1** | karar sende, uygulama bizde |
 | Gizlilik metni, yaş derecelendirmesi, hesap silme | **P0** | sen (yasal) + biz |
 | Gerçek cihaz testi: dokunma, çentik, performans | **P0** | biz |
-| 28 etkinlik temasının görsel paketi (5.1, ~$2) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda, onayınla |
-| Kâşif beresi görseli (~$0.03) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda |
-| Mağaza görselleri: ekran görüntüleri, öne çıkan görsel (1024×500), tanıtım videosu | **P1** | görsel istişaresi (biz), üretim görsel oturumunda |
+| 28 etkinlik temasının görsel paketi (5.1, 8.4, ~$1-1,5; 29 Mart 2027'den önce) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda, onayınla |
+| Kâşif beresi görseli (8.3, ~$0.03; paket satışa açılmadan önce) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda |
+| Mağaza paketi (8.1): oyun logosu, öne çıkan görsel (1024×500), App Store 1024 simgesi (~$0,15-0,20); ekran görüntüleri bizde. Tanıtım videosu isteğe bağlı. | **P0** | görsel istişaresi (biz), üretim görsel oturumunda |
+| Liman yapılarının Lv4-5 görselleri (8.2, 24 görsel, ~$0,30-0,35) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda, onayınla |
 | Destek adresi ("Sorun bildir" ekranında) | **P1** | sen |
 | Marka kontrolü | **P1** | sen |
 | Yerel bildirimler (5.5) | **P2** | karar sende |
@@ -399,4 +401,4 @@ Bunlar türün kabaca bilinen düzeyleri; kesin hedef pazara ve kitleye göre ko
   - 6.1a ve 6.2-6.4: müzik sırası, yazı tipleri oyunun içinde, test öğeleri test paneline taşındı, dokunma alanları büyütüldü.
   - 6.1b iptal: müzik üretimi bitti, yeni parça gelmeyecek.
   - 7.1: özellik kilidi. 7.2: Firebase Analytics bağlandı (proje anahtarları bekleniyor).
-  - Sıradaki istişare: görsel (biz yürütüyoruz; üretim görsel oturumunda, maliyet onayıyla).
+  - Aşama 8 (görsel): 8.5 uygulandı (level ekranı bölge rengini alıyor); 8.1-8.4 görsel oturumunda (`docs/gorsel-istek-asama8.md`).

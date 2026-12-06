@@ -190,7 +190,15 @@ function musicFor(name) {
   return ['home', 'intro', 'map', 'event', 'ach', 'wardrobe', 'shop', 'settings'].includes(name) ? MUSIC.home : null;
 }
 
+// Level ekranının bölge rengi: #app zemini (CSS değişkenleri) ve tahta çerçevesi. Başka ekrana geçince kalkar.
+function setGameTheme(reg) {
+  const st = $('app').style;
+  if (reg?.game) { st.setProperty('--bg1', reg.game[0]); st.setProperty('--bg2', reg.game[1]); } else { st.removeProperty('--bg1'); st.removeProperty('--bg2'); }
+  board.frame = reg?.frame || null;
+}
+
 function showScreen(name) {
+  if (name !== 'game') setGameTheme(null);
   screen = name;
   for (const s of SCREENS) $('screen' + s[0].toUpperCase() + s.slice(1)).classList.toggle('hidden', s !== name);
   $('app').dataset.screen = name;
@@ -424,6 +432,9 @@ function startLevel(n, daily = false, evk = null, master = null, side = null) {
   if (!resumed) statAdd(run.statKey, { tries: 1 }, { tier: def.tier, min: def.min });
   showScreen('game');
   board.dark = !!ev?.rule?.dark;
+  // Level ekranı bölgenin rengini alır (8.5). Etkinlik ve günlük bulmaca varsayılan renkte kalır.
+  const reg = master !== null ? MAP_REGIONS[master] : side !== null ? regionOf((side + 1) * SIDE_LEVELS.every) : !ev && !daily ? regionOf(def.n) : null;
+  setGameTheme(reg);
   board.outfit = P.outfit;
   board.setLevel(L, S);
   if (resumed) {

@@ -38,7 +38,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 5 | Geri dönme, canlı içerik, çevrimiçi | 5.3 uygulandı; 5.1 ve yayın kararları (5.2, 5.5) cevap bekliyor |
 | 6 | Sunum: görsel, ses, arayüz, performans | **Bitti:** 6.1a, 6.2, 6.3, 6.4 uygulandı; 6.1b iptal (müzik üretimi bitti, 2026-12-06) |
 | 7 | Kapsam kilidi ve GDD v1.0 | **Bitti:** GDD v1.0 yazıldı (`GDD.md`), 7.1 özellik kilidi kabul edildi, 7.2 Firebase Analytics bağlandı; GDD bölüm 14 cevap bekliyor |
-| 8 | Görsel istişaresi | **Açık:** bulgular ve öneriler 8.1-8.10 yazıldı, kararın bekleniyor |
+| 8 | Görsel istişaresi | 8.1-8.5 kabul edildi; 8.5 uygulandı, 8.1-8.4 görsel oturumunda (`docs/gorsel-istek-asama8.md`) |
 
 ---
 
@@ -783,7 +783,7 @@ Başlangıç: 6 Aralık 2026. Ses kapandı (müzik üretimi bitti); kilit kapsam
 | # | Öneri | Sınıf | Neden |
 |---|---|---|---|
 | 8.1 | **Mağaza paketi:** oyun logosu (ad + Pofi), 1024×500 öne çıkan görsel, App Store için 1024 simge. Ekran görüntüleri oyundan alınır, Türkçe başlıklar kodla eklenir (ücretsiz). Tahmini 6-8 görsel, **~$0,20**. | **P0** (yayından önce) | Bunlar olmadan mağaza sayfası açılamaz (filtre 1). Logo açılış ekranında da kullanılır. Maliyet çok düşük. |
-| 8.2 | **Liman yapıları Lv4-5:** 4 yapı × 3 stil × 2 seviye = 24 görsel, yapı başına bir sayfa (4 sayfa). **~$0,12-0,15.** İlk paneldeki Lv4-5 görselleriyle aynı yöntem (`BLD_Z2`). | **P1** | En pahalı yükseltmenin görünür karşılığı yok (filtre 1, 5). Köy metası oyunun ikinci ayağı. Kod değişikliği yok, yalnızca dosya. |
+| 8.2 | **Liman yapıları Lv4-5:** 4 yapı × 3 stil × 2 seviye = 24 görsel. **~$0,30-0,35** (ilk tahmin $0,12-0,15'ti; eski iş tanımına bakınca yapı-stil başına bir sayfa, yani 12 sayfa olduğu görüldü). İlk paneldeki Lv4-5 görselleriyle aynı yöntem (`BLD_Z2`, pofi-r4). | **P1** | En pahalı yükseltmenin görünür karşılığı yok (filtre 1, 5). Köy metası oyunun ikinci ayağı. Kod değişikliği yok, yalnızca dosya. |
 | 8.3 | **Kâşif beresi** (1 görsel, **~$0,03**). | **P1** (paket satışa açılmadan önce) | Parayla satılan pakette yer tutucu çizim olmaz (filtre 9). |
 | 8.4 | **28 etkinlik teması** (5.1): bayrak, jeton, ödül kıyafeti ve süs. **~$1,9-2,0.** Zamanlama soft launch tarihine bağlı: 29 Mart 2027'den önce oyunda olmalı. | **P1** | Etkinlikler haftalık geri dönme döngüsü (filtre 5). Görselsiz hafta, oyuncuya yarım iş gibi görünür. |
 | 8.5 | **Level ekranında bölge rengi:** oyun ekranının zemini ve tahta çerçevesi, haritadaki bölge renklerini alsın. Yalnızca kod, ücretsiz. Karoların ve nesnelerin rengi değişmez (okunurluk). | **P2** | Uzun oyunda ilerleme hissi (filtre 5) ve görsel yorgunluğa karşı ucuz bir çözüm. Bulmacanın okunurluğunu bozmamalı; ekran ekran bakılır. Yeni sistem değil, sunum. |
@@ -797,10 +797,17 @@ Başlangıç: 6 Aralık 2026. Ses kapandı (müzik üretimi bitti); kilit kapsam
 
 **Toplam tahmini maliyet:** P0-P1 (8.1-8.4) ~$2,3; P2 dahil ~$2,7. Pofi görsel harcaması bugüne kadar ~$5,57. Her iş görsel oturumunda ayrı ayrı onayınla başlar.
 
+**Kararlar** (2026-12-06, "8.1-8.5 uygula")
+- **8.5 uygulandı.** Level ekranının zemini ve tahta çerçevesi bölgenin rengini alıyor (`MAP_REGIONS.game` ve `.frame`, `js/config.js`; `setGameTheme`, `js/main.js`). Karolar değişmedi. Etkinlik levelleri ve günlük bulmaca varsayılan renkte. Altı bölge tarayıcıda denendi.
+- **8.1-8.4 kabul edildi, üretim görsel oturumunda.** İstek dosyası: `docs/gorsel-istek-asama8.md` (8.3 için `docs/gorsel-istek-kasif-beresi.md`). Her iş orada adet, görsel sayısı ve maliyetle ayrıca onayına sunulur.
+  - Sıra: 8.3 (bere) → 8.2 (liman yapıları) → 8.1 (logo, öne çıkan görsel, 1024 simge) → 8.4 (28 tema).
+  - Güncel tahminler: 8.1 ~$0,15-0,20; 8.2 ~$0,30-0,35; 8.3 ~$0,03; 8.4 ~$1,0-1,5 (ödül kıyafeti gerekmiyor). Toplam ~$1,5-2,1.
+  - Mağaza ekran görüntüleri bizde, ücretsiz; 8.2 ve 8.4 oyuna girince alınır.
+- **8.6 ve 8.7** (simge seçenekleri, hikâye görselleri) P2 olarak soft launch öncesi uygun zamana kaldı. **8.8, 8.9** bekletiliyor, **8.10** reddedildi.
+
 **Cevabını beklediğim kararlar**
-1. Hangi önerileri kabul ediyorsun? (Önerim: 8.1-8.5 şimdi, 8.6-8.7 soft launch öncesi uygun zamanda.)
-2. Soft launch tarihi 29 Mart 2027'den önce mi? (8.4'ün aciliyeti buna bağlı.)
-3. Mağaza görselleri yalnızca Türkçe mi olacak? (Hedef pazar cevabıyla birlikte.)
+1. Soft launch tarihi 29 Mart 2027'den önce mi? (8.4'ün son tarihi buna bağlı.)
+2. Mağaza görselleri yalnızca Türkçe mi olacak? (Hedef pazar cevabıyla birlikte.)
 
 ---
 
@@ -815,3 +822,6 @@ Başlangıç: 6 Aralık 2026. Ses kapandı (müzik üretimi bitti); kilit kapsam
 - **Öneri 4.10 (kar tanesi paketleri) ve 4.11 (sezon kartı):** Soft launch verisinden sonra.
 - **Öneri 5.4 (günlük iş listesi):** Oyun testinde (1.1), 2.5 ile birlikte.
 - **Öneri 7.3 (sistem azaltma adayları):** Oyun testinden (1.1) sonra. Adaylar: Foki görevleri, gazete bilmeceleri, evcil dost oyuncakları, tüccar. Gizlenir ya da geç açılır, silinmez.
+- **Öneri 8.6 (simge seçenekleri) ve 8.7 (hikâye görselleri, K5):** P2, soft launch öncesi uygun zamanda; görsel oturumunda, maliyet onayıyla.
+- **Öneri 8.8 (harita bölge zeminleri):** P3, soft launch verisinde harita kullanımı yüksekse.
+- **Öneri 8.9 (köylülere ayrı çizim):** P3, oyun testinde köylüler karıştırılırsa.
