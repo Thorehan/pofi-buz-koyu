@@ -32,7 +32,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 |---|---|---|
 | 0 | Bağlam ve hedefler | **Açık:** soruların cevabı bekleniyor |
 | 1 | Temel oynanış | 1.2 karar verildi ve uygulandı; 1.1 (oyun testi) cevap bekliyor |
-| 2 | Öğrenme eğrisi ve zorluk | sırada |
+| 2 | Öğrenme eğrisi ve ilk saat | **Ölçüldü:** önerilerin kararı bekleniyor |
 | 3 | İlerleme ve köy metası | sırada |
 | 4 | Ekonomi ve para kazanma | sırada; Aşama 0 cevaplarına bağlı (hedef, pazar) |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | sırada; Aşama 0 cevaplarına bağlı (yaş, platform) |
@@ -163,6 +163,101 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 
 **Cevap bekleyen**
 - **1.1 oyun testi:** Yapabilir miyiz, kim yapar, kiminle?
+
+---
+
+## Aşama 2 — Öğrenme eğrisi ve ilk saat
+
+**Ölçüm (2026-12-06)**
+- **`tools/ilk-saat.html`:** Boş kayıtla yeni bir oyuncu gibi başlar ve ilk 40 leveli en kısa çözümle oynar. Karşısına çıkan her pencereyi, ana sayfadaki bildirim noktalarını ve coin, kar tanesi ve ipucu durumunu kaydeder. Ödüllü reklam izlemez, bilgi kartlarında "Sonra" der, köye hiç gitmez.
+- **`docs/denge/zorluk-analizi.json`:** 1-135 zorluk eğrisi buradan çıkarıldı.
+- **Sınır:** Araç insan değil. Takılma, okuma süresi ve kafa karışıklığını yalnızca oyun testi (1.1) gösterir.
+
+**Bulgular**
+
+1. **İlk 40 levelde pencere yoğunluğu sorun değil.** Başta kurduğum "sistem fazlalığı" varsayımı ilk saatin level akışı için doğrulanmadı.
+   - Level sonu ekranı ve haritadaki level penceresi dışında 10 bilgi kartı çıktı:
+     - mekanik kartları: Kaydır, Kar, Kasa, Su, Çatlak buz, Kol
+     - özellik kartları: Günlük ödül, İlk yapı, Nadir balıklar (12), Yan yollar (16), Evcil dost (31)
+   - Yaklaşık 4 levelde bir kart düşüyor, bir levelde en fazla bir tane. Bu tempo iyi; değişiklik önermiyorum.
+
+2. **Tanıtım levelleri bloklarının en kolayı değil (en önemli bulgu).**
+   - Yeni mekaniğin ilk leveli oyuncuya kuralı öğretir; bloğunun en kolayı olmalı.
+   - Ölçüm: 11 tanıtım levelinden 6'sı bloğundaki 8 levelin en zor yarısında.
+
+     | Tanıtım | Mekanik | Bloktaki sıra (1 = en kolay) |
+     |---|---|---|
+     | 37 | Kol | **8/8** (en zor) |
+     | 61 | Rampa | 7/8 |
+     | 49 | Ok | 7/8 |
+     | 27 | Çatlak buz | 6/8 |
+     | 76 | Buz deliği | 6/8 |
+
+   - **Oyuncuya etkisi:** Oyuncu yeni kuralı ilk kez gördüğü anda en zor bulmacayla karşılaşıyor; kural ile zorluk aynı anda geliyor.
+
+3. **1-135 aralığında ani zorluk sıçramaları var.** Bu bölge 2026-11-09 dengesinde bilerek dışarıda bırakılmıştı.
+
+   | Level | Sınıf | Puan | Önceki 10 levelin ortancası |
+   |---|---|---|---|
+   | 11 | kolay | 6,4 | 2,6 |
+   | 35 | kolay | **8,0** (ilk 60'ın en zoru) | — |
+   | 43 | kolay | 7,1 | — |
+   | 65 | orta | — | +6,9 |
+   | 102 | kolay | — | +4,7 |
+
+   - İlk 30 levelin 9'unda tuzak (geri alma gerektiren çıkmaz) var. Geri almayı "Sıkıştın! Geri al" uyarısı öğretiyor; bu kısım çalışıyor.
+   - **Not:** Oyun henüz yayında değil. 1-135'i dokunulmaz tutmanın sebebi oyuncu ilerlemesini korumaktı; ortada korunacak bir ilerleme yok.
+
+4. **İlk hamleden önce 6 dokunuş gerekiyor:**
+   1. giriş ekranında "Misafir olarak oyna"
+   2. açılış ekranına dokunma
+   3. günlük ödül penceresi (oyun daha hiç oynanmadan)
+   4. "Oyna"
+   5. "Kaydır!" kartı
+   6. ardından ilk hamle
+
+   İlk dakikanın ilk penceresi bir ödül takvimi. Oyuncu ne için ödül aldığını bilmeden takvim görüyor.
+
+5. **Leveller arası akış her seferinde 3 dokunuş:**
+   - level sonu ekranı ("Hayır, teşekkürler" ancak 1,5 sn sonra görünüyor)
+   - "Devam"
+   - haritadaki level penceresinde "Oyna"
+
+   İlk 40 levelde ortalama 3,9 hamleye 3,45 oyun dışı dokunuş düşüyor: kısa levellerde menü neredeyse oyun kadar yer tutuyor. Haritadaki zıplama ilerleme hissi veriyor; bu yüzden kesin bir sorun mu, oyun testi göstermeli.
+
+6. **Ana sayfada 11. levelde 6 bildirim noktası aynı anda yanıyor:** bulmaca, gazete, harita, görevler, mağaza, köy. Her biri ayrı ayrı anlamlı, ama birlikte anlamını yitirebilir.
+
+7. **Köy kancası tek karta dayanmıyor.**
+   - Bot köye hiç gitmedi; 40. levelde elinde 80 kar tanesi ve 1825 coin birikti.
+   - "İlk yapını kur" kartı bir kez çıkıyor. Bunun yanında, yapı alınabildiği sürece her level sonu ekranında "Köye git" düğmesi duruyor. Değişiklik önermiyorum.
+   - Biriken coin ve kar tanesi Aşama 4'ün (ekonomi) konusu.
+
+**Öneriler**
+
+| # | Öneri | Sınıf | Neden |
+|---|---|---|---|
+| 2.1 | **1-135'i yeniden dengele.** Tanıtım levelleri bloğunun en kolayı olsun (tuzaksız, düşük puan); sınıf hedefleri 1-135'e de yayılsın. Önerilen hedefler aşağıda. | **P1** | İlk saat elde tutmanın en kritik dilimi ve sorun ölçülmüş (filtre 1, 4, 6). Yeni sistem yok (filtre 3, 8). **Maliyet:** üreticide hedef tablosu, ~10 dk yeniden üretim, ölçüm ve test. **Risk:** İlk leveller değişir; yayında oyuncu olmadığı için ilerleme kaybı yok. Mekaniklerin geliş levelleri ve grid büyümesi değişmez. |
+| 2.2 | **İlk açılışta günlük ödülü ertele:** Takvim 3. level bittikten sonra ilk kez çıksın. Oyuncu oyunun ne olduğunu görmeden ödül penceresi görmesin. | **P1** | Düşük maliyet (tek koşul). İlk dakikada oyuncuyu doğrudan oyuna sokar. **Risk:** yok denecek kadar az; ödül kaybolmaz, yalnızca ertelenir. |
+| 2.3 | İlk açılışta ana sayfayı atlayıp açılıştan sonra doğrudan level 1'e girmek | **P2** | İlk hamleye kadar 1 dokunuş kısalır. Giriş ve açılış ekranı stüdyo kuralın olduğu için kalır. Oyun testinden sonra karar verelim. |
+| 2.4 | Leveller arası akışı kısaltmak ("Devam" doğrudan sonraki levele geçsin, harita yalnızca bölge sonunda) | **P2** | Fayda olası ama harita zıplamasının ilerleme hissi kaybolabilir. Oyun testinde gözlenmeden değiştirilmemeli. |
+| 2.5 | Ana sayfadaki bildirim noktalarını sadeleştirmek (aynı anda en fazla 2-3 öncelikli nokta) | **P3** | Gerçek oyuncunun noktaları önemseyip önemsemediği bilinmiyor. Oyun testinde bakılacak. |
+| 2.6 | İlk saatte bilgi kartı temposunu değiştirmek | **Red** | Ölçümde sorun yok (yaklaşık 4 levelde bir kart). |
+
+**2.1 için önerilen hedefler (1-135).**
+- Puan ölçüsü bölüm 7'dekiyle aynı (`docs/denge/denge-rehberi.md`).
+- t = n / 135. Hedefler 136'da bugünkü hedeflere bağlanır.
+
+| Sınıf | Puan aralığı (1 → 135) | Tuzak oranı |
+|---|---|---|
+| Tanıtım leveli (4, 9, 17, 27, 37, 49, 61, 76, 91, 106, 121) | 0 ile 3,5 + 1,5t (3,5 → 5) | **%0** (tuzaksız) |
+| Kolay | 0 ile 3 + 2t (3 → 5) | %0 |
+| Orta | 3 + 2,5t ile 5 + 2,5t (3-5 → 5,5-7,5) | — |
+| Zor | 5 + 2,5t ile 8,5 + 2,5t | %8 ile %80 |
+| Çok zor | 5,5 + 3t ile 9 + 3,5t | %10 ile %85 |
+
+**Bu aşamada senden beklenen karar**
+- **2.1:** 1-135'i bu hedeflerle yeniden dengeleyelim mi? Önerim: evet. Uygulamadan önce sonuç tablosunu yine gösteririm.
+- **2.2:** Günlük ödülü ilk açılışta 3. level sonrasına erteleyelim mi? Önerim: evet.
 
 ---
 

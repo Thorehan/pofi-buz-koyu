@@ -11,6 +11,7 @@ Dengeyi artık biz yapıyoruz (2026-11-09; rehber önce Mustafa için yazılmı�
 | `tools/level-stats.mjs` | Tabloyu ve grafiği yeniden üretir (yaklaşık 15 saniye). |
 | `tools/gen-levels.mjs` | 1000 leveli yeniden üretir ve her birini çözücüyle doğrular. `node tools/gen-levels.mjs 1000 --jobs 8` ile 8 işleme bölünür: yaklaşık 30 dakika (tek işlemde 85 dakika). |
 | `tools/oynanis-analizi.mjs` | Leveller değişmez. En kısa çözümde kullanılmayan mekanik, kaya kullanımı, geri dönüş hamlesi ve doluluk oranını dilim dilim yazar. 2 saniye. |
+| `tools/ilk-saat.html` | Tarayıcıda (yerel sunucu). Boş kayıtla yeni oyuncu gibi ilk N leveli oynar; karşısına çıkan pencereleri, bildirim noktalarını ve coin/kar tanesi/ipucu durumunu level level yazar. 40 level yaklaşık 5 dakika. Oyuncunun kaydı sonunda geri yüklenir. |
 | `tools/zorluk-analizi.mjs` | Her level için derin zorluk ölçüsü: tuzak oranı, arama yükü, en kısa çözüm sayısı, dar geçitler. Çıktı `docs/denge/zorluk-analizi.json` (yaklaşık 1 dakika). |
 
 ### Tablonun sütunları
