@@ -33,7 +33,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 0 | Bağlam ve hedefler | **Açık:** soruların cevabı bekleniyor |
 | 1 | Temel oynanış | 1.2 karar verildi ve uygulandı; 1.1 (oyun testi) cevap bekliyor |
 | 2 | Öğrenme eğrisi ve ilk saat | 2.1 ve 2.2 karar verildi ve uygulandı; 2.3-2.5 oyun testine bağlı |
-| 3 | İlerleme ve köy metası | sırada |
+| 3 | İlerleme ve köy metası | Bulgular yazıldı; 3.1 ve 3.2 karar bekliyor |
 | 4 | Ekonomi ve para kazanma | sırada; Aşama 0 cevaplarına bağlı (hedef, pazar) |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | sırada; Aşama 0 cevaplarına bağlı (yaş, platform) |
 | 6 | Sunum: görsel, ses, arayüz, performans | sırada |
@@ -269,9 +269,90 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 
 ---
 
+## Aşama 3 — İlerleme ve köy metası
+
+**Bakılanlar.**
+- Kar tanesinin bütün kaynakları ve harcandığı yerler (`js/config.js`, `js/main.js`).
+- 1000 levellik ilerleme simülasyonu: `node tools/ilerleme-sim.mjs`.
+  - Üç tempo denendi: günde 8, 15 ve 30 level; 3 yıldız oranı %60, %80 ve %90.
+  - Etkin oyuncunun her gün görev, sandık, sipariş ve festival ödüllerini aldığı varsayıldı.
+  - Coin ile kar tanesi takası hesaba katılmadı. Katılırsa köy daha erken biter.
+- Yapı etkilerinin çekirdek döngüye dokunan kısmı: hamle limiti, ücretsiz "+5 hamle" ve ücretsiz ipucu.
+
+**Bulgular**
+
+1. **Kar tanesinin harcandığı tek yer yapı yükseltmesi.**
+   - 16 yapının hepsini Lv5'e çıkarmak toplam 752 kar tanesi tutuyor.
+   - Oyuncu 1000 levelde yaklaşık 2950 kar tanesi kazanıyor. Bunların 2200'ü harcanacak yer olmadan birikiyor.
+
+2. **Köy yaklaşık 255. levelde bitiyor; oyuncunun temposu sonucu değiştirmiyor.**
+
+   | Tempo | Köy Lv5 | Köy Lv8 | Köy Lv12 (son seviye) | Bütün yapılar Lv5 |
+   |---|---|---|---|---|
+   | Günde 8 level, %60 üç yıldız | 24. level | 64. level | 146. level | 254. level (32. gün) |
+   | Günde 15 level, %80 üç yıldız | 25. level | 65. level | 150. level | 257. level (18. gün) |
+   | Günde 30 level, %90 üç yıldız | 26. level | 66. level | 150. level | 260. level (9. gün) |
+
+   - Kar tanesinin çoğu levellerden geliyor, gün başı ödüller küçük bir pay. Bu yüzden köy günlere değil levellere bağlı ilerliyor.
+   - Levellerin dörtte üçünde (yaklaşık 255-1000) oyunun ikinci ayağı olan köy ilerlemesi yok.
+
+3. **Köy bitince kar tanesi anlamsız bir ödüle dönüşüyor.**
+   - Level sonu ekranı, yıldız sandığı, görev sandığı ve festival ödülleri kar tanesi vermeye devam ediyor.
+   - Balık pazarı coin karşılığı kar tanesi satmaya devam ediyor.
+   - Hata yok: köye çağıran düğme ve noktalar doğru biçimde susuyor. Ama oyuncuya "ödül" diye işe yaramayan bir şey gösteriliyor.
+
+4. **İki yapı tek kaybetme koşulunu (hamle limiti) yumuşatıyor.** Bu bilinçli bir "köy seni güçlendirir" tasarımı. Sorun olup olmadığı veri olmadan bilinemez.
+   - **Kardan adam:** Zor ve çok zor levellerde limit bugün en kısa çözümün 3-6 hamle üstünde. Kardan adam Lv5 bu payı 7-10 hamleye çıkarıyor. Günde 15 level senaryosunda Lv5'e 150. levelde ulaşılıyor.
+   - **Deniz feneri:** Lv5'te günde 5 ücretsiz "+5 hamle" veriyor. Günde 15 level senaryosunda 221. levelde ulaşılıyor.
+   - **Sonuç:** Orta oyundan sonra zor levellerde kaybetmek nadirleşebilir. Bu, ödüllü "+5 hamle" reklamına olan ihtiyacı da azaltır (Aşama 4).
+   - **Ölçmenin yolu:** `level_fail` olayı zaten kaydediliyor.
+
+5. **Coin veren yapı etkileri ayrıca var:**
+   - iglo +%50, balık iskelesi, balık pazarı, köy seviyesi başına +%3 (Lv12'de +%36).
+
+   Coin'in fazla olup olmadığı Aşama 4'ün (ekonomi) konusu; burada değişiklik önermiyorum.
+
+**Öneriler**
+
+| # | Öneri | Sınıf | Neden |
+|---|---|---|---|
+| 3.1 | **Köyün bitişini ileri al:** Yapıların yalnızca 4. ve 5. seviye maliyetlerini yükselt. 1-3. seviyeler ve köy Lv8'e kadarki tempo aynen kalır. Çarpan ve bitiş leveli için aşağıdaki tabloya bak. | **P1** | Levellerin dörtte üçünde metanın olmaması uzun vadeli elde tutmayı doğrudan etkiler (filtre 1, 2). Yeni sistem, görsel ya da para birimi yok; yalnızca config (filtre 3, 7). Sorun ölçülmüş (filtre 4). **Maliyet:** maliyet dizileri, simülasyon, denge günlüğü, kısa test. **Risk:** Geç yükseltmeler seyrekleşir. ×3'te tek yükseltme 10-20 level sürer. Yayında oyuncu olmadığı için kayıt göçü yok. |
+| 3.2 | **Köy tamamlanınca kar tanesini coin'e çevir:** Bütün yapılar Lv5 olunca kazanılan her kar tanesi sabit bir coin karşılığına dönüşsün. Balık pazarındaki takas kapansın. Köy ekranında "Köy tamamlandı" yazsın. | 3.1 kabul edilirse **P2**, edilmezse **P1** | İşe yaramayan ödülü dürüst hâle getirir (filtre 1, 6). Yeni para birimi ya da yeni sistem yok (filtre 3, 8). **Maliyet:** küçük (bir koşul, bir yazı, takasın kapanması). 3.1 kabul edilirse bu durum yalnızca ~575. levelden sonra oluşur. |
+| 3.3 | Kardan adam ve deniz feneri etkilerini kısmak | **Bekletilen (P2)** | Sorun henüz ölçülmedi. Önce oyun testinde ya da soft launch'ta `level_fail` oranına bakılmalı; Aşama 4'te reklam dengesiyle birlikte ele alınacak. |
+| 3.4 | Yeni bölge ya da yeni yapılarla köyü büyütmek | **P3** | Köy sonunu uzatır ama ücretli görsel, yeni denge ve yeni etkiler ister (filtre 7, 8). 3.1 aynı sorunu bedavaya çözüyor. 1000 sonrası içerikle (K1) birlikte düşünülmeli. |
+| 3.5 | Kar tanesi gelirini azaltmak (3 yıldız kar tanesini kaldırmak vb.) | **Red** | 3 yıldızın tek somut ödülü kaybolur; erken tempo da yavaşlar. 3.1 erken tempoya dokunmadan aynı sonucu veriyor. |
+
+**3.1 için seçenekler.**
+- Tablodaki değerler günde 15 level, %80 üç yıldız senaryosundan.
+- Komut: `node tools/ilerleme-sim.mjs --carpan X`.
+
+| 4-5. seviye maliyet çarpanı | Köy Lv12 | Bütün yapılar Lv5 | En pahalı tek yükseltme |
+|---|---|---|---|
+| ×1 (bugün) | 150. level | 257. level | 21 kar tanesi (~7 level) |
+| ×2 | 196. level | 420. level | 42 (~14 level) |
+| **×3 (önerim)** | 245. level | **578. level** | 63 (~21 level) |
+| ×4 | 289. level | 741. level | 84 (~28 level) |
+
+- Bütün seçeneklerde köy Lv5 ~25. levelde, köy Lv8 ~65. levelde kalıyor. İlk saat değişmiyor.
+- **Neden ×3'ü öneriyorum:**
+  - ×4'te tek yükseltme 28 level beklemek demek. Bu, ödül aralığı için fazla uzun.
+  - ×3'te köy, içeriğin yaklaşık %60'ına yayılıyor.
+  - Kalan kısım soft launch verisiyle (K1, 3.4) ele alınabilir.
+
+**Cevabını beklediğim kararlar**
+1. 3.1 kabul mü, kabulse hangi çarpan (×2, ×3, ×4)?
+2. 3.2 kabul mü? Kabulse kar tanesi başına kaç coin olsun?
+   - Takas fiyatını (400 coin) temel almıyorum: level başına ~2 kar tanesi geldiği için ekonomiyi şişirir.
+   - Level ödülü bugün yıldızlarla 35-65 coin. Önerim kar tanesi başına **10 coin**: level ödülüne ~%30-50 ekler.
+   - Coin'in genel dengesi Aşama 4'te yeniden ele alınacak.
+
+---
+
 ## Bekletilenler
 
 - **Öneri 1.3 (500 sonrası yeni mekanik):** P3, soft launch verisinden sonra.
 
 - **1000 sonrası içerik:** K1 (`docs/tasarim-durumu.md`) ve öneri 1.3. Soft launch verisinden sonra.
 - **Geniş Buzul Koyu zemini ve köy büyüme görselleri:** görsel oturumunda, maliyet onayıyla. Aşama 6'da değerlendirilecek.
+- **Öneri 3.3 (kardan adam / deniz feneri etkileri):** `level_fail` verisinden sonra, Aşama 4'te.
+- **Öneri 3.4 (köyü yeni bölgeyle büyütmek):** K1 ile birlikte, soft launch'tan sonra.
