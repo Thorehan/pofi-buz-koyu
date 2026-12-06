@@ -35,7 +35,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 2 | Öğrenme eğrisi ve ilk saat | 2.1 ve 2.2 karar verildi ve uygulandı; 2.3-2.5 oyun testine bağlı |
 | 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
 | 4 | Ekonomi ve para kazanma | **Bitti:** 4.1, 4.2, 4.3, 4.7-4.9 uygulandı; ödeme altyapısı yayın kararlarıyla; hedef pazar ve yaş cevap bekliyor |
-| 5 | Geri dönme, canlı içerik, çevrimiçi | sırada; Aşama 0 cevaplarına bağlı (yaş, platform) |
+| 5 | Geri dönme, canlı içerik, çevrimiçi | Bulgular yazıldı; 5.1-5.3 ve 5.5 karar bekliyor |
 | 6 | Sunum: görsel, ses, arayüz, performans | sırada |
 | 7 | Kapsam kilidi ve GDD v1.0 | en son |
 
@@ -515,6 +515,82 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 
 ---
 
+## Aşama 5 — Geri dönme, canlı içerik ve çevrimiçi
+
+**Bakılanlar.**
+- Günlük, haftalık ve aylık bütün sistemler (`js/config.js`, `js/main.js`).
+- Etkinlik takvimi ve görsel durumu.
+- Giriş, kayıt, paylaşım ve ziyaret akışı.
+
+**Bulgular**
+
+1. **Haftalık etkinliklerin yalnızca üçte biri hazır.**
+   - Takvimde 52 hafta, 41 farklı tema var. Bunların yalnızca 13'ünün (ilk çeyrek) görseli ve kıyafet ödülü var.
+   - Kalan 28 temada:
+     - banner, jeton ve hatıra süsü görseli yok;
+     - son ödül kıyafet yerine coin ve kar tanesi.
+   - Takvim sabit bir tarihten (28 Aralık 2026) başlıyor ve yılın haftasına göre dönüyor. Oyun yılın ortasında yayına girerse ilk haftalar hep görselsiz ve kıyafetsiz etkinliklerle geçer.
+   - Haftalık etkinlik, oyunun en güçlü "geri gel" sebebi.
+
+2. **İlerleme yalnızca cihazda; satın alımlar geri yüklenemiyor.**
+   - Kayıt yalnızca bu cihazda tutuluyor. Başka cihaza taşımak için elle yedek kodu kullanılıyor.
+   - Google ve Apple ile giriş düğmeleri yer tutucu ("yakında").
+   - Artık tek seferlik bir paket var (VIP). Mağazalar, özellikle App Store, böyle paketler için "Satın alımları geri yükle" ister. Telefonunu değiştiren oyuncu hem ilerlemesini hem VIP'ini kaybeder.
+
+3. **İki seri, kaçırılan bir günü cezalandırıyor.**
+   - **Günlük ödül takvimi:** Bir gün kaçırılınca 1. güne dönüyor; oyun bunu açıkça yazıyor ("seri baştan başlar").
+   - **Günlük bulmaca serisi:** Kaçırılan bir günde sıfırlanıyor.
+   - Oyunun başka yerleri bilinçli olarak cezasız: evcil dost beslenmezse yalnızca uykulu görünür; kaçırılan festival ödülleri ay sonunda kendiliğinden verilir.
+   - Rahat oyunlarda "serim bozuldu" anı, oyuncunun bıraktığı tipik anlardan biridir.
+
+4. **Günlük iş listesi uzun.** Her şeyi açmış bir oyuncunun her gün yapabileceği ayrı işler:
+   - takvim ödülü
+   - günlük bulmaca
+   - 3 görev ve görev sandığı
+   - köylü işi
+   - 3 sipariş
+   - kakao satışı
+   - evcil dostu beslemek
+   - Foki'nin işi
+   - köylülerle konuşmak (6 köylüye kadar)
+   - 3 köy ziyareti hediyesi
+   - etkinlik levelleri
+
+   Ayrıca haftalık gazete ile tüccar, aylık festival var.
+   - Her biri isteğe bağlı ve cezasız. Ama birlikte bir "yapılacaklar listesi" yükü oluşturabilir. Aşama 2'de 11. levelde 6 bildirim noktasının aynı anda yandığını görmüştük.
+   - Sorun olup olmadığı ancak oyun testinde görülür.
+
+5. **Bildirim yok.**
+   - Web sürümünde bildirim gönderilmiyor.
+   - Telefon sürümünde günde en fazla bir, oyuncunun izin verdiği yerel bildirim türün olağan geri çağırma aracı. Örnekler: "Kakao standın doldu", "Günlük ödülün hazır".
+
+6. **Sunucusuz sosyal taraf iyi çalışıyor.**
+   - Köy paylaşım bağlantısı ve ziyaret hediyesi sunucu gerektirmiyor.
+   - Sohbet ya da çok oyunculu mod olmadan "arkadaşımın köyü" hissini veriyor. Değişiklik önermiyorum.
+
+7. **Takvim yıllar içinde kayıyor.**
+   - 52 hafta 364 gün eder; tema haftaları her yıl bir gün geri kayar.
+   - Şeker Bayramı ve Paskalya (Yumurta Avı) gibi hareketli bayramlar her yıl başka haftaya düşer, ama takvimdeki yerleri sabit.
+
+**Öneriler**
+
+| # | Öneri | Sınıf | Neden |
+|---|---|---|---|
+| 5.1 | **Kalan 28 etkinlik teması için görsel paketi:** banner, jeton, kıyafet ve hatıra süsü. İlk çeyrek paketi (49 parça) $0,90 tutmuştu; 28 tema için kaba tahmin ~$2. Adet ve kesin maliyet görsel oturumunda, onayınla. | **P1** (yayından önce) | Geri dönmenin bel kemiği haftalık etkinlik. Yeni sistem yok, içerik eksik (filtre 1, 2). Maliyet düşük (filtre 7). |
+| 5.2 | **Bulut kaydı, giriş ve "Satın alımları geri yükle".** Seçenekler: Google Play Games kayıtları + iCloud, ya da Firebase gibi tek bir arka uç. | **P1** (yayın kararı) | Satın alma olan bir oyunda mağaza şartı ve oyuncu güveni (filtre 1, 6). Yayın kararlarına bağlı: hangi hizmet, gizlilik metni, hesap silme. |
+| 5.3 | **Serileri yumuşat:** Takvim, kaçırılan günde 1. güne dönmesin, kaldığı günden devam etsin. Günlük bulmaca serisi haftada bir kaçırılan günü affetsin. | **P2** | Oyunun "ceza yok" çizgisiyle tutarlı (filtre 9). Düşük maliyet. **Risk:** Her gün gelme isteği biraz azalabilir. Ödüller aynı kalır, yalnızca kayıp ortadan kalkar. |
+| 5.4 | Günlük iş listesini sadeleştirmek | **Bekletilen (P2)** | Sorun ölçülmedi. Oyun testinde (1.1) ve 2.5 ile birlikte bakılır. |
+| 5.5 | **Yerel bildirimler (telefon sürümü):** İzinle, günde en fazla 1, kapatılabilir. "Kakao doldu" ve "günlük ödül hazır". | **P1** (yayın kararı) | Türün olağan geri çağırma aracı. Az ve izinli olduğu için baskı yaratmaz. Hedef yaş cevabına bağlı: çocuk kitlesinde kurallar sıkı. |
+| 5.6 | Takvimi yıllık tabloya ya da uzaktan ayara (Remote Config) taşımak | **P3** | Kayma yavaş; ilk yıl sorun değil. Uzaktan ayar zaten planlı (`config.js` başı). |
+| 5.7 | Liderlik tablosu, sohbet, çok oyunculu | **Red** | Sunucu ve hile denetimi ister, rekabet baskısı rahat vizyona ters. Sohbet ve çok oyunculu mod daha önce reddedildi. |
+
+**Cevabını beklediğim kararlar**
+1. 5.1: Görsel oturumundan 28 temalık paket için teklif isteyeyim mi?
+2. 5.3 (serileri yumuşatmak) kabul mü?
+3. 5.2 ve 5.5 yayın kararları: bulut kaydı için hangi yol? Bildirimler olsun mu? Bunlar hedef yaş cevabına da bağlı.
+
+---
+
 ## Bekletilenler
 
 - **Öneri 1.3 (500 sonrası yeni mekanik):** P3, soft launch verisinden sonra.
@@ -524,3 +600,4 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 - **Öneri 3.3 (kardan adam / deniz feneri etkileri):** `level_fail` verisinden sonra, Aşama 4'te.
 - **Öneri 3.4 (köyü yeni bölgeyle büyütmek):** K1 ile birlikte, soft launch'tan sonra.
 - **Öneri 4.10 (kar tanesi paketleri) ve 4.11 (sezon kartı):** Soft launch verisinden sonra.
+- **Öneri 5.4 (günlük iş listesi):** Oyun testinde (1.1), 2.5 ile birlikte.
