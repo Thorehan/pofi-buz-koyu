@@ -34,7 +34,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 1 | Temel oynanış | 1.2 karar verildi ve uygulandı; 1.1 (oyun testi) cevap bekliyor |
 | 2 | Öğrenme eğrisi ve ilk saat | 2.1 ve 2.2 karar verildi ve uygulandı; 2.3-2.5 oyun testine bağlı |
 | 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
-| 4 | Ekonomi ve para kazanma | 4.1 ve 4.2 uygulandı; iş modeli sorusu cevap bekliyor (4.3, 4.4 ona bağlı) |
+| 4 | Ekonomi ve para kazanma | 4.1, 4.2 uygulandı; iş modeli seçildi; paket kataloğu (4.7-4.13) karar bekliyor |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | sırada; Aşama 0 cevaplarına bağlı (yaş, platform) |
 | 6 | Sunum: görsel, ses, arayüz, performans | sırada |
 | 7 | Kapsam kilidi ve GDD v1.0 | en son |
@@ -412,8 +412,8 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 |---|---|---|---|
 | 4.1 | **Kakao üretimini ¼'üne indir:** Kakao standının saatlik üretimi `[4, 8, 12, 16, 20]` yerine `[1, 2, 3, 4, 5]` olsun. Fiyat, tarifler ve stant sınırı aynı kalır. | **P1** | Coin'i oyuna geri bağlar. Tek seferlik harcamaların bitişini 15. günden 24. güne iter. Reklamların ve ödüllerin değerini korur (filtre 1, 2, 6). Yeni sistem yok, yalnızca config (filtre 3, 7). **Risk:** Siparişler ve festival kakao fincanı kullanıyor. Hesapta en küçük sipariş (4 fincan) Lv1 stantla hâlâ karşılanıyor; festivalde coin bağışı seçeneği duruyor. Uygulamada denenir. |
 | 4.2 | **Analitiğe ipucu ve devam bilgisi ekle:** `level_complete` ve `level_fail` olaylarına kullanılan ipucu, "+5 hamle" ve geri al sayısı eklensin. | **P2** | İpucu ekonomisi (bulgu 4) ve 3.3 için soft launch'ta veri sağlar. Oyuncu hiçbir şey görmez (filtre 8). **Maliyet:** birkaç satır. |
-| 4.3 | İpucu arzını kısmak (reklam başına 10 ipucu, ücretsiz günlük ipucu) | **Bekletilen (P2)** | Talep bilinmeden kısmak, takılan oyuncuyu bırakabilir. 4.2 verisinden ve iş modeli kararından sonra. |
-| 4.4 | Gerçek para paketlerini tasarlamak (VIP, başlangıç paketi, olası ipucu paketleri) | **Bekletilen** | İş modeli kararına bağlı (aşağıdaki soru). 4.1'den sonra coin paketlerinin değeri de yeniden hesaplanmalı. |
+| 4.3 | İpucu arzını kısmak (reklam başına 10 ipucu, ücretsiz günlük ipucu) | **Aşama 4b'de yeniden önerildi** | İş modeli kararıyla öne alındı: yalnızca reklam başına ipucu, aşağıda. |
+| 4.4 | Gerçek para paketlerini tasarlamak (VIP, başlangıç paketi, olası ipucu paketleri) | **Aşama 4b'ye taşındı** | İş modeli seçildi; katalog 4.7-4.13'te. |
 | 4.5 | Coin'i emmek için yeni harcama yerleri ya da yeni para birimi eklemek | **Red** | Sorunu kaynakta değil sonuçta çözer, yeni sistem ekler (filtre 3, 8). Yeni para birimi daha önce reddedildi. 4.1 aynı sorunu kaynakta çözüyor. |
 | 4.6 | Geç oyunda coin'in yine birikmesi | **P3** | 4.1'den sonra da harcamalar ~24. günde bitiyor. Rahat (cozy) bir oyunda geç oyunda coin'in bol olması kabul edilebilir. Soft launch verisiyle yeniden bakılır. |
 
@@ -441,13 +441,68 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
   - `level_fail` olayı ayrıca `moves` (yapılan hamle) yazıyor.
   - Bu sayaçlar yarıda kalan level kaydına da yazılıyor; oyuncu leveli sonra sürdürse de kaybolmuyor.
 
-**Cevabını beklediğim karar**
-1. **İş modeli (Aşama 0'dan, artık belirleyici):** oyun nasıl para kazanacak?
-   - Yalnızca ödüllü reklam.
-   - Ödüllü reklam ve gerçek para paketleri (VIP, başlangıç paketi vb.).
-   - Ücretli oyun.
+- **İş modeli seçildi (2026-12-06): ödüllü reklam ve gerçek para paketleri.** Ara reklam yine yok. Hedef pazar henüz cevaplanmadı.
 
-   Hedef pazar (yalnızca Türkiye mi, dünya mı) bu cevabın fiyatlarını da belirler.
+### Aşama 4b — Gerçek para paketleri
+
+**Bakılanlar.**
+- Mağazadaki iki yer tutucu (`renderShop`, `js/main.js`). Gerçek ödeme altyapısı yok; düğmeler yalnızca `iap_click` olayı yazıyor.
+- İpucu arzı.
+
+**Bulgular**
+
+1. **İpucu reklamı sınırsız ve her izlemede 10 ipucu veriyor.**
+   - İpucu bitince açılan çubuktaki reklam günlük sınırsız.
+   - Bu durumda satılacak bir ipucu paketinin oyuncu için değeri yok: 10 ipucu her zaman tek reklamla bedava.
+   - Reklam geliri açısından da zayıf: oyuncu bir reklamla 10 levellik ipucu alıp uzun süre reklam izlemiyor.
+
+2. **Reklamsız ipucu arzı da günde ~10.** Günde 15 level oynayan, orta oyundaki oyuncu için kaba tahmin:
+
+   | Kaynak | Günde ipucu |
+   |---|---|
+   | Fener dizisi (Lv3) | 3 |
+   | Görev sandığı | 2 |
+   | Yıldız sandığı | ~1,7 |
+   | Etkinlik yolu | ~1,4 |
+   | Yan yol ödülü | ~1 |
+   | Takvim | ~0,9 |
+
+   - Geç oyunda fener Lv5 ve saat kulesiyle ~13'e çıkıyor.
+   - Gerçek talebi 4.2 ile eklenen analitik gösterecek.
+
+3. **Başlangıç paketinin ($1.99) içeriği değersiz.**
+   - Paket 1000 coin, 5 ipucu ve taç veriyor.
+   - Taç dükkânda 250 coin'e satılıyor ve köy Lv8 ödülü olarak zaten bedava geliyor.
+   - 5 ipucu yarım reklam ediyor; 1000 coin ise kakao inmesinden sonra bile birkaç saatlik gelir.
+
+4. **VIP ($3.99, "reklamsız ödüller") iş modeline uygun.**
+   - Ara reklam olmadığı için "reklamları kaldır" satılamaz. Oyuncu bunun yerine reklam izlemeden ödülü almayı satın alıyor.
+   - Reklamdan en çok ödül alan, yani oyuna en bağlı oyuncuya hitap ediyor.
+
+**Öneriler**
+
+| # | Öneri | Sınıf | Neden |
+|---|---|---|---|
+| 4.3 | **İpucu reklamını 10'dan 3 ipucuya indir.** Günlük ücretsiz ipucu kaynakları aynen kalsın. (Daha önce veriye bekletilmişti; iş modeli kararıyla öne alındı.) | **P1** | Paketlerin bir değeri olsun ve reklam izlenme sayısı artsın (filtre 1, 2). Günde ~10 ücretsiz ipucu değişmediği için sıradan oyuncu etkilenmez. **Maliyet:** tek sayı. **Risk:** Çok ipucu kullanan oyuncu daha sık reklam izler. 4.2 verisiyle izlenir. |
+| 4.7 | **VIP — reklamsız ödüller, tek seferlik.** Bütün ödüllü reklam ödülleri reklamsız gelir. Çarpanda ibre yine döner ve durduğu yerin ödülü alınır. | **P1** | Mevcut yer tutucu; iş modeline birebir uyuyor. Yeni sistem değil, reklam akışında bir koşul. **Maliyet:** küçük (ödeme altyapısıyla birlikte). |
+| 4.8 | **Başlangıç paketini yeniden kur:** 20 ipucu, 15 kar tanesi ve yalnızca bu pakette olan bir kıyafet. Tek seferlik. Mağazada yaklaşık 20. levelden sonra görünür. Süre baskısı ("48 saat kaldı!") yok. | **P1** | Bugünkü içerik değersiz (bulgu 3). İpucu ve kar tanesi oyuncunun gerçekten istediği şeyler. Özel kıyafet satın alanı görünür kılar. **Maliyet:** özel kıyafet görseli görsel oturumunda (maliyet onayıyla). Görsel gelene kadar mevcut, satılmayan bir kıyafetle de başlanabilir. **Risk:** 15 kar tanesi köyü ~5 level hızlandırır; dengeyi bozmaz. |
+| 4.9 | **İpucu paketleri:** üç boy, örneğin 25 / 80 / 200 ipucu (0,99 / 2,99 / 5,99 $ basamağında). | **P2** | Yalnızca 4.3 ile anlamlı. Takılan oyuncuya doğrudan yardım; zorluğu satın aldırmaz, çünkü yıldızlar en kısa çözüme göre veriliyor. |
+| 4.10 | Kar tanesi paketleri | **Bekletilen (P3)** | Köy ilerlemesini satar; 3.1'de uzattığımız metayı kısaltır. Soft launch verisinden sonra. |
+| 4.11 | Etkinlik yolunda ücretli ikinci hat (sezon kartı) | **Bekletilen (P3)** | Türün en güçlü gelir aracı. Ama yeni sistem, çok görsel ve haftalık içerik ister (filtre 3, 7). Soft launch'tan sonra. |
+| 4.12 | Coin paketleri | **Red** | Coin bol (bulgu 4.2). Değeri olmayan bir şey satılmış olur. |
+| 4.13 | Can/enerji sistemi, süre baskılı teklifler | **Red** | Rahat (cozy) vizyona ve "baskı yok" kuralına ters. Çocuk kitlesi varsa mağaza kurallarıyla da çatışır. |
+
+**Fiyat notu.** Fiyatlar mağazanın fiyat basamaklarıyla verilir; mağaza her ülkede yerel fiyata çevirir. Basamak seçimi hedef pazara göre yapılmalı.
+
+**Cevabını beklediğim kararlar**
+1. 4.3 (ipucu reklamı 10 → 3) kabul mü?
+2. Katalog: 4.7 (VIP), 4.8 (yeni başlangıç paketi) ve 4.9 (ipucu paketleri) kabul mü? Kabulse:
+   - Mağaza ekranını ve paket içeriklerini şimdi hazırlarım.
+   - Gerçek ödeme altyapısı (Google Play / App Store) yayın kararlarıyla birlikte bağlanır.
+3. 4.8'deki özel kıyafet için görsel oturumundan teklif alayım mı (adet ve maliyet önce sana gelir)?
+4. **Aşama 0'dan, artık paketleri doğrudan etkileyenler:**
+   - **Hedef pazar:** yalnızca Türkiye mi, dünya mı?
+   - **Hedef yaş:** 13 yaş altını hedefliyor muyuz? Çocuk kitlesi, mağazaların reklam ve satın alma kurallarını değiştirir.
 
 ---
 
@@ -459,5 +514,4 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 - **Geniş Buzul Koyu zemini ve köy büyüme görselleri:** görsel oturumunda, maliyet onayıyla. Aşama 6'da değerlendirilecek.
 - **Öneri 3.3 (kardan adam / deniz feneri etkileri):** `level_fail` verisinden sonra, Aşama 4'te.
 - **Öneri 3.4 (köyü yeni bölgeyle büyütmek):** K1 ile birlikte, soft launch'tan sonra.
-- **Öneri 4.3 (ipucu arzı):** 4.2 verisinden ve iş modeli kararından sonra.
-- **Öneri 4.4 (gerçek para paketleri):** İş modeli kararından sonra.
+- **Öneri 4.10 (kar tanesi paketleri) ve 4.11 (sezon kartı):** Soft launch verisinden sonra.
