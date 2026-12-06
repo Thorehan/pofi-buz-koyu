@@ -323,6 +323,7 @@ Değerler ortanca.
 
 ## Denge günlüğü
 
+- **2026-12-06:** Günlük ödül takvimi kaçırılan günde başa dönmüyor; günlük bulmaca serisi 7 günde bir kaçırılan günü affediyor (`DAILY_PUZZLE.graceDays`, istişare 5.3).
 - **2026-12-06:** İpucu reklamı 10 yerine 3 ipucu veriyor (`ECON.hintAdAmount`). Gerçek para paketleri eklendi: VIP, başlangıç paketi, ipucu paketleri (`IAP`, istişare 4.7-4.9). Ödeme altyapısı henüz bağlı değil.
 - **2026-12-06:** Kakao üretimi ¼'üne indi; kakao coin gelirinin %70'i yerine %37'si (bölüm 11). Level analitiğine ipucu, "+5 hamle" ve geri al sayısı eklendi (istişare 4.2).
 - **2026-12-06:** Köy tamamlanınca kar tanesi 10 coin olarak gelir (`FLAKE_COIN`); takas kapanır (bölüm 10).

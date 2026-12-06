@@ -327,7 +327,12 @@ $('screenIntro').onclick = () => {
 
 // ---------- level ----------
 const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const yesterdayKey = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dateKey(d); };
+// İki tarih anahtarı arasındaki gün farkı (b - a); a boşsa sonsuz.
+const daysBetween = (a, b = dateKey()) => (a ? Math.round((new Date(`${b}T12:00`) - new Date(`${a}T12:00`)) / 864e5) : Infinity);
+// Günlük bulmaca serisi (istişare 5.3): dün oynandıysa sürer; tek gün kaçırıldıysa haftada bir kez affedilir.
+const graceFree = (day = dateKey()) => daysBetween(P.dailyPuzzleGrace, day) >= DAILY_PUZZLE.graceDays;
+const puzzleGap = (day = dateKey()) => daysBetween(P.dailyPuzzleDay, day);
+const puzzleAlive = (day = dateKey()) => puzzleGap(day) <= 1 || (puzzleGap(day) === 2 && graceFree(day));
 
 function levelDef(n) {
   return n <= LEVELS.length ? LEVELS[n - 1] : generateLevel(n);
@@ -646,7 +651,9 @@ function win() {
   statBest(run.statKey, run.moves, stars);
   let raw;
   if (run.daily) {
-    P.dailyPuzzleStreak = (P.dailyPuzzleDay === yesterdayKey() ? P.dailyPuzzleStreak : 0) + 1;
+    const day = run.def.daily, forgiven = puzzleGap(day) === 2 && graceFree(day);
+    P.dailyPuzzleStreak = (puzzleAlive(day) ? P.dailyPuzzleStreak : 0) + 1; // af hakkı harcanmadan önce bakılır
+    if (forgiven) { P.dailyPuzzleGrace = day; setTimeout(() => toast(`Dün kaçırdın ama serin korundu · haftada bir gün affedilir`, 3000), 1600); }
     P.dailyPuzzleDay = run.def.daily;
     P.ach.streak = Math.max(P.ach.streak || 0, P.dailyPuzzleStreak);
     raw = Math.round(dailyPuzzleCoins(P.dailyPuzzleStreak) * (1 + buff(P, 'puzzlePct')));
@@ -2734,7 +2741,7 @@ function gazetteNews() {
     // oyuncunun kendi verisinden haberler
     P.ach.orders > 0 && `Sipariş panosu hiç boş kalmıyor: Pofi bugüne dek köylülere ${fmt(P.ach.orders)} sipariş teslim etti.`,
     bestFriend() && `${bestFriend().name} ile Pofi'nin dostluğu dillere destan (${friendHearts(friendOf(bestFriend().id))}). İkisini en çok iskelede birlikte görüyoruz.`,
-    P.dailyPuzzleStreak >= 3 && P.dailyPuzzleDay >= yesterdayKey() && `Günün bulmacası serisi ${P.dailyPuzzleStreak} güne ulaştı. Bulmaca köşemizin en sadık okuru belli oldu.`,
+    dailyPuzzleState().streak >= 3 && `Günün bulmacası serisi ${P.dailyPuzzleStreak} güne ulaştı. Bulmaca köşemizin en sadık okuru belli oldu.`,
     P.pet && (P.ach.feeds || 0) > 0 && `${petInfo().name} bugüne dek ${fmt(P.ach.feeds)} kez beslendi; köyün en tombul dostu seçilmeye aday.`,
     (P.storySeen?.length || 0) > 0 && P.storySeen.length < STORY.length && `Pofi'nin haritasında sıradaki durak: ${MAP_REGIONS[P.storySeen.length].name}. Köylüler yol hikâyelerini merakla bekliyor.`,
     perfectCount() >= 10 && `Pofi ${fmt(perfectCount())} leveli kusursuz bitirdi. Buz pistinde ondan hızlısını gören olmadı.`,
@@ -3116,13 +3123,14 @@ function renderShop() {
 // ---------- günlük ödül ve günlük bulmaca ----------
 function dailyRewardState() {
   const claimedToday = P.dailyRewardDay === dateKey();
-  const day = claimedToday ? P.dailyRewardIdx : P.dailyRewardDay === yesterdayKey() ? (P.dailyRewardIdx % 7) + 1 : 1;
+  // Kaçırılan gün ceza değil: takvim kaldığı yerden devam eder (istişare 5.3, 2026-12-06).
+  const day = claimedToday ? P.dailyRewardIdx : P.dailyRewardDay ? (P.dailyRewardIdx % 7) + 1 : 1;
   return { claimedToday, day };
 }
 
 function dailyPuzzleState() {
   const done = P.dailyPuzzleDay === dateKey();
-  const alive = done || P.dailyPuzzleDay === yesterdayKey();
+  const alive = done || puzzleAlive();
   return { unlocked: P.level > DAILY_PUZZLE.unlockLevel, done, streak: alive ? P.dailyPuzzleStreak : 0 };
 }
 
@@ -3149,7 +3157,7 @@ function showDailyReward() {
   openOverlay(`
     <span class="new-tag">GÜNLÜK ÖDÜL</span>
     <h2>${st.claimedToday ? 'Yarın yine gel!' : `Gün ${st.day}`}</h2>
-    <p>${st.claimedToday ? `Yarın Gün ${(st.day % 7) + 1} ödülü seni bekliyor.` : 'Her gün gel, ödüller büyüsün. Bir gün kaçırırsan seri baştan başlar.'}</p>
+    <p>${st.claimedToday ? `Yarın Gün ${(st.day % 7) + 1} ödülü seni bekliyor.` : 'Her gün bir ödül. Bir gün kaçırırsan kaybolmaz, kaldığın yerden devam edersin.'}</p>
     <div class="daily-grid">${cells}</div>
     ${treePct && !st.claimedToday ? `<small class="breakdown">Çam ağacı: coin ödülü +%${Math.round(treePct * 100)}</small>` : ''}
     ${st.claimedToday

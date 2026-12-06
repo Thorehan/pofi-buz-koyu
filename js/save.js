@@ -62,6 +62,7 @@ function defaults() {
     dailyRewardIdx: 0,
     dailyPuzzleDay: '',
     dailyPuzzleStreak: 0,
+    dailyPuzzleGrace: '', // serinin affettiği son kaçırılan günün ertesi (haftada bir)
     // coin harcama yerleri (2026-11-04)
     lastSeen: null, // oyunun en son açık olduğu an ("Sen yokken" kartı için)
     pierFish: 0, // iskelenin tuttuğu balık (kesirli)

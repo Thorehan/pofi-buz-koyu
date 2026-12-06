@@ -35,7 +35,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 2 | Öğrenme eğrisi ve ilk saat | 2.1 ve 2.2 karar verildi ve uygulandı; 2.3-2.5 oyun testine bağlı |
 | 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
 | 4 | Ekonomi ve para kazanma | **Bitti:** 4.1, 4.2, 4.3, 4.7-4.9 uygulandı; ödeme altyapısı yayın kararlarıyla; hedef pazar ve yaş cevap bekliyor |
-| 5 | Geri dönme, canlı içerik, çevrimiçi | Bulgular yazıldı; 5.1-5.3 ve 5.5 karar bekliyor |
+| 5 | Geri dönme, canlı içerik, çevrimiçi | 5.3 uygulandı; 5.1 ve yayın kararları (5.2, 5.5) cevap bekliyor |
 | 6 | Sunum: görsel, ses, arayüz, performans | sırada |
 | 7 | Kapsam kilidi ve GDD v1.0 | en son |
 
@@ -584,10 +584,14 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 | 5.6 | Takvimi yıllık tabloya ya da uzaktan ayara (Remote Config) taşımak | **P3** | Kayma yavaş; ilk yıl sorun değil. Uzaktan ayar zaten planlı (`config.js` başı). |
 | 5.7 | Liderlik tablosu, sohbet, çok oyunculu | **Red** | Sunucu ve hile denetimi ister, rekabet baskısı rahat vizyona ters. Sohbet ve çok oyunculu mod daha önce reddedildi. |
 
+**Kararlar**
+- **5.3 kabul edildi (2026-12-06) ve uygulandı.**
+  - Günlük ödül takvimi kaçırılan günde 1. güne dönmüyor, kaldığı günden devam ediyor. Pencere bunu yazıyor: "Bir gün kaçırırsan kaybolmaz, kaldığın yerden devam edersin."
+  - Günlük bulmaca serisi tek bir kaçırılan günü 7 günde bir kez affediyor (`DAILY_PUZZLE.graceDays`). Affedilince oyuncuya "Dün kaçırdın ama serin korundu" bildirimi çıkıyor. Hakkın kullanıldığı gün kayıtta tutuluyor (`dailyPuzzleGrace`).
+
 **Cevabını beklediğim kararlar**
 1. 5.1: Görsel oturumundan 28 temalık paket için teklif isteyeyim mi?
-2. 5.3 (serileri yumuşatmak) kabul mü?
-3. 5.2 ve 5.5 yayın kararları: bulut kaydı için hangi yol? Bildirimler olsun mu? Bunlar hedef yaş cevabına da bağlı.
+2. 5.2 ve 5.5 yayın kararları: bulut kaydı için hangi yol? Bildirimler olsun mu? Bunlar hedef yaş cevabına da bağlı.
 
 ---
 

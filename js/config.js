@@ -105,7 +105,8 @@ export const DAILY_REWARDS = [
 // Günlük ödül penceresi bu levele gelmeden kendiliğinden açılmaz (istişare 2.2, 2026-12-06): yeni oyuncu
 // oyunu görmeden ödül takvimi görmesin. Ana sayfadaki Ödül düğmesi baştan açık, ödül kaybolmaz.
 export const DAILY_POPUP_FROM = 4;
-export const DAILY_PUZZLE = { unlockLevel: 5, coins: 100, streakBonus: 20 };
+// graceDays: seri, bu kadar günde bir kez tek bir kaçırılan günü affeder (istişare 5.3, 2026-12-06).
+export const DAILY_PUZZLE = { unlockLevel: 5, coins: 100, streakBonus: 20, graceDays: 7 };
 
 // ---------- Pofi'nin köyü (GDD 4) ----------
 // costs: [kurulum, Lv2, Lv3, Lv4, Lv5] kar tanesi; Lv4-5 Bölge 2'de açılır. values: seviye başına buff; base: yapı yokken.
