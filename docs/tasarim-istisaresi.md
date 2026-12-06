@@ -37,7 +37,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 4 | Ekonomi ve para kazanma | **Bitti:** 4.1, 4.2, 4.3, 4.7-4.9 uygulandı; ödeme altyapısı yayın kararlarıyla; hedef pazar ve yaş cevap bekliyor |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | 5.3 uygulandı; 5.1 ve yayın kararları (5.2, 5.5) cevap bekliyor |
 | 6 | Sunum: görsel, ses, arayüz, performans | **Bitti:** 6.1a, 6.2, 6.3, 6.4 uygulandı; 6.1b müzik isteği Mustafa'da |
-| 7 | Kapsam kilidi ve GDD v1.0 | en son |
+| 7 | Kapsam kilidi ve GDD v1.0 | GDD v1.0 yazıldı (`GDD.md`); 7.1-7.3 cevap bekliyor |
 
 ---
 
@@ -683,6 +683,51 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 
 ---
 
+## Aşama 7 — Kapsam kilidi ve GDD v1.0
+
+**Yapılanlar.**
+- `GDD.md` v0.2'den v1.0'a baştan yazıldı. Bütün aşamaların kararları tek belgede: oynanış, 21 mekanik, leveller, ilk saat, köy, ekonomi, para kazanma, geri dönme, hikâye, sunum, teknik.
+- Kapsam kilidi tablosu GDD bölüm 13'te; açık kararlar bölüm 14'te.
+- `docs/tasarim-durumu.md` tarihsel kayıt olarak işaretlendi.
+
+**Bulgular**
+
+1. **Oyun içerik olarak tamam.**
+   - Eksik olan yeni özellik değil:
+     - yayın altyapısı
+     - oyun testi
+     - içerik parçaları: 28 etkinlik teması, 2 müzik, mağaza görselleri
+   - Aşama 1-6'da önerilen yeni sistemlerin hiçbiri kabul edilmedi ya da önerilmedi. Kabul edilenlerin hepsi ayar, denge ya da düzeltme.
+2. **Analitik yalnızca konsola yazıyor.**
+   - `track()` (`js/ads.js`) olayları `console.debug` ile yazıyor. Olaylar iyi tanımlı: Aşama 4'te ipucu, devam ve geri al sayıları eklendi.
+   - Bir servise bağlanmazsa soft launch hiçbir şey ölçmez. Bekletilen kararların çoğu bu veriye bağlı: 3.3, 4.6, 4.10, 4.11.
+3. **Sistem yoğunluğu hâlâ ölçülmedi.**
+   - Durum belgesi (10 Kasım) oyunda yaklaşık 30 sistem olduğunu ve bunun hibrit-casual için fazla olduğunu söylemişti.
+   - İlk saat ölçümü (Aşama 2) level akışında sorun göstermedi. Ama köyün alt sistemleri bot tarafından hiç denenmedi.
+   - Bunu gerçek oyuncu gösterir (1.1).
+4. **Kapsamı belirleyen kararlar hâlâ açık:**
+   - hedef yaş ve pazar
+   - platform ve motor (Unity mi, web sarmalayıcı mı)
+   - çevrimiçi servis
+
+   Bunlar yayın işlerinin sırasını ve maliyetini doğrudan değiştiriyor. Tasarımı değiştirmiyorlar.
+
+**Öneriler**
+
+| # | Öneri | Sınıf | Neden |
+|---|---|---|---|
+| 7.1 | **Özellik kilidi:** Bugünden soft launch'a kadar yeni sistem yok. Yalnızca hata düzeltme, denge, içerik (görsel, müzik) ve yayın altyapısı. Yeni fikirler "Bekletilenler"e yazılır, soft launch verisiyle değerlendirilir. | **P0** | Bitmiş bir oyunu yayına götürmenin en büyük riski kapsamın sürekli büyümesi (filtre 7, 8). Durum belgesinin "çok fazla sistem" uyarısıyla tutarlı. |
+| 7.2 | **Analitiği gerçek bir servise bağlamak.** `track()` tek noktadan bağlanır; oyun kodu değişmez. Servis 5.2 ile birlikte seçilir: Firebase, Unity Gaming Services ya da başka. | **P0** (soft launch öncesi) | Soft launch'ın amacı ölçmek (filtre 1). Bekletilen kararların çoğu buna bağlı. Çocuk kitlesi seçilirse veri kuralları burada uygulanır. |
+| 7.3 | **Sistem azaltma adayları, oyun testine kadar bekletilsin.** Oyun testinde bunaltma görülürse önce şunlar ileri bir köy seviyesine kaydırılır ya da gizlenir: konuk Foki'nin görevleri, gazete bilmeceleri, evcil dost oyuncakları, tüccar. Silinmezler. | **Bekletilen (P2)** | Veri olmadan kesmek, çalışan bir şeyi bozabilir (ilke: "sorunu olmayanı değiştirme"). Ama aday listesi şimdiden hazır olursa test sonrası karar hızlı alınır. |
+| 7.4 | Soft launch öncesi yeni özellik (sezon kartı, liderlik tablosu, yeni mekanik vb.) | **Red** | 7.1 ile çelişir. Hepsi zaten "Bekletilenler"de ya da reddedildi. |
+
+**Cevabını beklediğim kararlar**
+1. 7.1 (özellik kilidi) kabul mü?
+2. 7.2 için servis tercihin var mı? Bu soru 5.2 (bulut kaydı) ve hedef yaş ile birlikte cevaplanabilir.
+3. GDD bölüm 14'teki açık kararlar: hedef kitle, platform ve motor, soft launch tarihi, oyun testi.
+
+---
+
 ## Bekletilenler
 
 - **Öneri 1.3 (500 sonrası yeni mekanik):** P3, soft launch verisinden sonra.
@@ -693,3 +738,4 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 - **Öneri 3.4 (köyü yeni bölgeyle büyütmek):** K1 ile birlikte, soft launch'tan sonra.
 - **Öneri 4.10 (kar tanesi paketleri) ve 4.11 (sezon kartı):** Soft launch verisinden sonra.
 - **Öneri 5.4 (günlük iş listesi):** Oyun testinde (1.1), 2.5 ile birlikte.
+- **Öneri 7.3 (sistem azaltma adayları):** Oyun testinden (1.1) sonra. Adaylar: Foki görevleri, gazete bilmeceleri, evcil dost oyuncakları, tüccar. Gizlenir ya da geç açılır, silinmez.

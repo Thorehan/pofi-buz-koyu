@@ -1,6 +1,6 @@
 # Pofi: Buz Köyü — Tasarım durumu ve bitirme planı
 
-Tarih: 10 Kasım 2026. Bu belge oyunun bugünkü hâlini alan alan özetler, eksikleri ve senden beklenen kararları listeler. `GDD.md` v0.2'de kaldı (köy süsleri dönemi). Kararlar alınınca GDD v1.0 bu belgeden yazılır ve tasarım "bitti" sayılır.
+Tarih: 10 Kasım 2026. **Bu belgenin yerini GDD v1.0 aldı (`GDD.md`, 6 Aralık 2026); kararların sonraki hâli istişare kaydında (`docs/tasarim-istisaresi.md`).** Aşağısı tarihsel kayıt olarak kalıyor.
 
 **Kısa özet:**
 - **Oyun içeriği bakımından bitmiş durumda:**
