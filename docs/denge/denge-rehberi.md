@@ -13,6 +13,7 @@ Dengeyi artık biz yapıyoruz (2026-11-09; rehber önce Mustafa için yazılmı�
 | `tools/oynanis-analizi.mjs` | Leveller değişmez. En kısa çözümde kullanılmayan mekanik, kaya kullanımı, geri dönüş hamlesi ve doluluk oranını dilim dilim yazar. 2 saniye. |
 | `tools/ilk-saat.html` | Tarayıcıda (yerel sunucu). Boş kayıtla yeni oyuncu gibi ilk N leveli oynar; karşısına çıkan pencereleri, bildirim noktalarını ve coin/kar tanesi/ipucu durumunu level level yazar. 40 level yaklaşık 5 dakika. Oyuncunun kaydı sonunda geri yüklenir. |
 | `tools/ilerleme-sim.mjs` | Oyun değişmez, yalnızca config okunur. Kar tanesi akışını 1000 level boyunca üç oyuncu temposunda simüle eder: köy Lv5, Lv8, Lv12 ve bütün yapıların Lv5 olduğu level, harcanmadan kalan kar tanesi. `--carpan X` yapıların 4. ve 5. seviye maliyetlerini X ile çarparak dener. 1 saniyeden kısa. |
+| `tools/ekonomi-sim.mjs` | Oyun değişmez. 1000 level boyunca coin gelirini kaynağa göre (level, kakao, günlük ödüller…) ve bütün tek seferlik coin harcamalarının toplamını yazar; reklamsız ve reklamlı iki senaryo. `--kakao X` kakao gelirini X ile çarparak dener. ~3 saniye. |
 | `tools/zorluk-analizi.mjs` | Her level için derin zorluk ölçüsü: tuzak oranı, arama yükü, en kısa çözüm sayısı, dar geçitler. Çıktı `docs/denge/zorluk-analizi.json` (yaklaşık 1 dakika). |
 
 ### Tablonun sütunları

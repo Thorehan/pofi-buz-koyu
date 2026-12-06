@@ -34,7 +34,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 1 | Temel oynanış | 1.2 karar verildi ve uygulandı; 1.1 (oyun testi) cevap bekliyor |
 | 2 | Öğrenme eğrisi ve ilk saat | 2.1 ve 2.2 karar verildi ve uygulandı; 2.3-2.5 oyun testine bağlı |
 | 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
-| 4 | Ekonomi ve para kazanma | sırada; Aşama 0 cevaplarına bağlı (hedef, pazar) |
+| 4 | Ekonomi ve para kazanma | Bulgular yazıldı; 4.1 ve 4.2 karar, iş modeli sorusu cevap bekliyor |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | sırada; Aşama 0 cevaplarına bağlı (yaş, platform) |
 | 6 | Sunum: görsel, ses, arayüz, performans | sırada |
 | 7 | Kapsam kilidi ve GDD v1.0 | en son |
@@ -355,6 +355,92 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 
 ---
 
+## Aşama 4 — Ekonomi ve para kazanma
+
+**Bakılanlar.**
+- Bütün coin kaynakları ve harcama yerleri (`js/config.js`).
+- 1000 levellik coin akışı simülasyonu: `node tools/ekonomi-sim.mjs`. Yapı seviyeleri `tools/ilerleme-sim.mjs`'ten gelir.
+  - Varsayım: günde 15 level, %80 üç yıldız. Etkin oyuncu her gün görev, günlük görev, günlük bulmaca, günlük ödül, sipariş ve etkinlik yolunu alıyor.
+  - Kakao: oyuncu günde iki kez stanta uğruyor; tarifler açılır açılmaz alınıyor.
+  - İki senaryo var:
+    - **Reklamsız:** hiç ödüllü reklam izlenmiyor.
+    - **Reklamlı:** level sonu çarpanı, kakao x2, günlük ödül x2, köy seviyesi x2 ve mağazadaki ücretsiz coin reklamları izleniyor.
+  - Hesaba katılmayanlar: arkadaş köyü hediyesi, başarımlar, albüm ve tüccar. Bunlarla gerçek gelir biraz daha yüksek.
+- Ödüllü reklam yerleri ve mağazadaki satın alma yer tutucuları.
+
+**Bulgular**
+
+1. **Coin gelirinin %70'i kakao standından geliyor, oyundan değil.**
+   - Kakao oyuncunun oynamasına değil geçen saate bağlı.
+   - Tam gelişmiş stant günde **11.520 coin** satıyor; reklamla 23.040.
+   - Aynı oyuncu günde 15 levelden yaklaşık 1.500 coin kazanıyor.
+
+   | 1000 levelde gelirin kaynağı (reklamsız) | Pay |
+   |---|---|
+   | Kakao | %70 |
+   | Level sonu ödülü | %12 |
+   | Günlük ödüller (görev, bulmaca, takvim, etkinlik) | %11 |
+   | Yıldız sandığı, siparişler, köy seviyesi, usta kaleleri | %7 |
+
+2. **Bütün tek seferlik coin harcamaları iki haftada bitiyor.**
+   - Arazi, proje, köylü, tarif, iç mekân, stil, renk, kıyafet, evcil dost ve süslerin toplamı **~124.000 coin**.
+   - Reklamsız oyuncu bu gelire **225. levelde (15. gün)** ulaşıyor, reklamlı oyuncu **135. levelde (9. gün)**.
+   - Kakao hiç olmasaydı bile 494. levelde (33. gün) ulaşırdı. Yani coin yapısal olarak bol; kakao bunu 2-4 kat hızlandırıyor.
+   - Karşılaştırma: köy (kar tanesi) artık ~578. levelde, yani ~39. günde bitiyor.
+
+3. **Coin anlamını yitirince oyunun tek geliri de zayıflıyor.**
+   - Oyun yalnızca ödüllü reklamdan para kazanıyor. 8 reklam yerinin 5'i coin veriyor: level sonu çarpanı, kakao x2, günlük ödül x2, köy seviyesi x2 ve ücretsiz coin.
+   - İki hafta sonra elinde her şeyi alacak coin olan oyuncu bu reklamları izlemek için bir sebep bulmaz.
+   - Görevlerin, sandıkların ve level sonu ödülünün coin kısmı da aynı anda değersizleşir.
+   - **Mağazadaki "Başlangıç paketi" ($1.99):** içindeki 1000 coin, geç oyundaki kakaonun 2 saatlik satışı ediyor.
+   - **İpucu fiyatı:** gün içinde her alımda iki katına çıkıyor, ama günde 11.000 coin kazanan oyuncuya bu sınır koymuyor.
+
+4. **İpucu arzı cömert; talebi ise bilinmiyor.**
+   - Tek bir ödüllü reklam 10 ipucu veriyor.
+   - Fener dizisi ve saat kulesi günde 6'ya kadar ücretsiz ipucu veriyor.
+   - Görev sandığı günde 2, takvim haftada 6 ipucu daha veriyor.
+   - Oyuncunun levelde kaç ipucu kullandığı analitiğe yazılmıyor. `level_complete` ve `level_fail` olaylarında bu bilgi yok.
+   - Bu yüzden ipucunun fazla mı az mı olduğu ölçülemiyor. Aynı eksiklik 3.3'ün (hamle limiti yumuşaması) ölçülmesini de zorlaştırıyor.
+
+5. **İş modeli henüz belirsiz.**
+   - Gerçek para ile satın alma yok; mağazada iki yer tutucu var: VIP $3.99 ("reklamsız ödüller") ve Başlangıç paketi $1.99.
+   - Bu aşamanın asıl kararları iş modeline bağlı. Aşama 0'daki pazar ve hedef soruları burada belirleyici oluyor.
+
+**Öneriler**
+
+| # | Öneri | Sınıf | Neden |
+|---|---|---|---|
+| 4.1 | **Kakao üretimini ¼'üne indir:** Kakao standının saatlik üretimi `[4, 8, 12, 16, 20]` yerine `[1, 2, 3, 4, 5]` olsun. Fiyat, tarifler ve stant sınırı aynı kalır. | **P1** | Coin'i oyuna geri bağlar. Tek seferlik harcamaların bitişini 15. günden 24. güne iter. Reklamların ve ödüllerin değerini korur (filtre 1, 2, 6). Yeni sistem yok, yalnızca config (filtre 3, 7). **Risk:** Siparişler ve festival kakao fincanı kullanıyor. Hesapta en küçük sipariş (4 fincan) Lv1 stantla hâlâ karşılanıyor; festivalde coin bağışı seçeneği duruyor. Uygulamada denenir. |
+| 4.2 | **Analitiğe ipucu ve devam bilgisi ekle:** `level_complete` ve `level_fail` olaylarına kullanılan ipucu, "+5 hamle" ve geri al sayısı eklensin. | **P2** | İpucu ekonomisi (bulgu 4) ve 3.3 için soft launch'ta veri sağlar. Oyuncu hiçbir şey görmez (filtre 8). **Maliyet:** birkaç satır. |
+| 4.3 | İpucu arzını kısmak (reklam başına 10 ipucu, ücretsiz günlük ipucu) | **Bekletilen (P2)** | Talep bilinmeden kısmak, takılan oyuncuyu bırakabilir. 4.2 verisinden ve iş modeli kararından sonra. |
+| 4.4 | Gerçek para paketlerini tasarlamak (VIP, başlangıç paketi, olası ipucu paketleri) | **Bekletilen** | İş modeli kararına bağlı (aşağıdaki soru). 4.1'den sonra coin paketlerinin değeri de yeniden hesaplanmalı. |
+| 4.5 | Coin'i emmek için yeni harcama yerleri ya da yeni para birimi eklemek | **Red** | Sorunu kaynakta değil sonuçta çözer, yeni sistem ekler (filtre 3, 8). Yeni para birimi daha önce reddedildi. 4.1 aynı sorunu kaynakta çözüyor. |
+| 4.6 | Geç oyunda coin'in yine birikmesi | **P3** | 4.1'den sonra da harcamalar ~24. günde bitiyor. Rahat (cozy) bir oyunda geç oyunda coin'in bol olması kabul edilebilir. Soft launch verisiyle yeniden bakılır. |
+
+**4.1 için seçenekler** (reklamsız; günde 15 level, %80 üç yıldız). Komut: `node tools/ekonomi-sim.mjs --kakao X`.
+
+| Kakao çarpanı | Geç oyunda günlük kakao | 1000 levelde kakao payı | Bütün harcamalar karşılanıyor |
+|---|---|---|---|
+| ×1 (bugün) | 11.520 | %70 | 225. level (15. gün) |
+| ×0,5 | 5.760 | %54 | 285. level (19. gün) |
+| **×0,25 (önerim)** | **2.880** | **%37** | **360. level (24. gün)** |
+| ×0 (kakao coin vermese) | 0 | %0 | 494. level (33. gün) |
+
+- ×0,25'te reklamlı oyuncu bu noktaya 204. levelde (14. gün) ulaşıyor.
+- ×0'ı önermiyorum: kakao köyün canlı bir parçası, siparişlere ve festivale fincan veriyor.
+
+**Cevabını beklediğim kararlar**
+1. 4.1 kabul mü, kabulse hangi çarpan (×0,25 / ×0,5)?
+2. 4.2 kabul mü?
+3. **İş modeli (Aşama 0'dan, artık belirleyici):** oyun nasıl para kazanacak?
+   - Yalnızca ödüllü reklam.
+   - Ödüllü reklam ve gerçek para paketleri (VIP, başlangıç paketi vb.).
+   - Ücretli oyun.
+
+   Hedef pazar (yalnızca Türkiye mi, dünya mı) bu cevabın fiyatlarını da belirler.
+
+---
+
 ## Bekletilenler
 
 - **Öneri 1.3 (500 sonrası yeni mekanik):** P3, soft launch verisinden sonra.
@@ -363,3 +449,5 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 - **Geniş Buzul Koyu zemini ve köy büyüme görselleri:** görsel oturumunda, maliyet onayıyla. Aşama 6'da değerlendirilecek.
 - **Öneri 3.3 (kardan adam / deniz feneri etkileri):** `level_fail` verisinden sonra, Aşama 4'te.
 - **Öneri 3.4 (köyü yeni bölgeyle büyütmek):** K1 ile birlikte, soft launch'tan sonra.
+- **Öneri 4.3 (ipucu arzı):** 4.2 verisinden ve iş modeli kararından sonra.
+- **Öneri 4.4 (gerçek para paketleri):** İş modeli kararından sonra.

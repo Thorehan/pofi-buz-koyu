@@ -20,7 +20,8 @@ const ci = process.argv.indexOf('--carpan');
 const mult = ci > 0 ? +process.argv[ci + 1] : 1;
 const BUILDINGS = C.BUILDINGS.map(b => ({ ...b, costs: b.costs.map((c, i) => (i >= 3 ? Math.round(c * mult) : c)) }));
 
-function sim(perDay, threeStar) {
+// onLevel(n, lv, vl, three): her level sonunda çağrılır (ekonomi-sim.mjs yapı seviyelerini buradan alır).
+export function sim(perDay, threeStar, onLevel) {
   const lv = Object.fromEntries(BUILDINGS.map(b => [b.id, 0]));
   let flakes = 0, built = 0, stars = 0, chests = 0, earned = 0, spent = 0;
   const vl = () => VILLAGE_LEVELS.reduce((v, x) => (built >= x.need ? x.lv : v), 1);
@@ -58,20 +59,25 @@ function sim(perDay, threeStar) {
     if (!marks['Lv' + v]) marks['Lv' + v] = n;
     if (!marks.snow5 && lv.snowman === 5) marks.snow5 = n; // zor levellerde +4 hamle
     if (!marks.light5 && lv.lighthouse === 5) marks.light5 = n; // günde 5 ücretsiz +5 hamle
+    if (onLevel) onLevel(n, lv, v, three);
     if (built === BUILDINGS.reduce((a, b) => a + b.costs.length, 0) && !marks.max) marks.max = n;
   }
   return { marks, left: Math.round(flakes), earned: Math.round(earned), spent };
 }
 
-const total = BUILDINGS.reduce((a, b) => a + b.costs.reduce((x, y) => x + y, 0), 0);
-console.log(`Köyün tamamı: ${BUILDINGS.length} yapı × 5 seviye = ${total} kar tanesi\n`);
-console.log('senaryo                      | köy Lv5 | köy Lv8 | köy Lv12 (son) | bütün yapılar Lv5 | 1000\'de kazanılan | harcanmadan kalan');
-for (const [d, r] of [[8, 0.6], [15, 0.8], [30, 0.9]]) {
-  const x = sim(d, r);
-  const day = n => (n ? `${n} (gün ${Math.ceil(n / d)})` : '—');
-  console.log(`günde ${String(d).padStart(2)} level, %${Math.round(r * 100)} 3 yıldız`.padEnd(29), '|', day(x.marks.Lv5).padEnd(8), '|', day(x.marks.Lv8).padEnd(8), '|',
-    day(x.marks.Lv12).padEnd(15), '|', day(x.marks.max).padEnd(18), '|', String(x.earned).padEnd(18), '|', x.left);
+if (import.meta.url === pathToFileURL(process.argv[1]).href) main();
+
+function main() {
+  const total = BUILDINGS.reduce((a, b) => a + b.costs.reduce((x, y) => x + y, 0), 0);
+  console.log(`Köyün tamamı: ${BUILDINGS.length} yapı × 5 seviye = ${total} kar tanesi\n`);
+  console.log('senaryo                      | köy Lv5 | köy Lv8 | köy Lv12 (son) | bütün yapılar Lv5 | 1000\'de kazanılan | harcanmadan kalan');
+  for (const [d, r] of [[8, 0.6], [15, 0.8], [30, 0.9]]) {
+    const x = sim(d, r);
+    const day = n => (n ? `${n} (gün ${Math.ceil(n / d)})` : '—');
+    console.log(`günde ${String(d).padStart(2)} level, %${Math.round(r * 100)} 3 yıldız`.padEnd(29), '|', day(x.marks.Lv5).padEnd(8), '|', day(x.marks.Lv8).padEnd(8), '|',
+      day(x.marks.Lv12).padEnd(15), '|', day(x.marks.max).padEnd(18), '|', String(x.earned).padEnd(18), '|', x.left);
+  }
+  const x = sim(15, 0.8);
+  console.log(`
+  Günde 15 level senaryosunda kardan adam Lv5 (zor levellerde +4 hamle): level ${x.marks.snow5}, deniz feneri Lv5 (günde 5 ücretsiz "+5 hamle"): level ${x.marks.light5}`);
 }
-const x = sim(15, 0.8);
-console.log(`
-Günde 15 level senaryosunda kardan adam Lv5 (zor levellerde +4 hamle): level ${x.marks.snow5}, deniz feneri Lv5 (günde 5 ücretsiz "+5 hamle"): level ${x.marks.light5}`);
