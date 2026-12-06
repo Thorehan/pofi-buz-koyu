@@ -678,6 +678,9 @@ export const WARDROBE = {
 // Balık pazarı: coin ile kar tanesi. Gün içinde her alımda fiyat artar, gün dönünce başa döner (P.flakeTrade).
 // Coin'i yapı ilerlemesine bağlayan tek yol; artan fiyat ilerlemenin patlamasını önler.
 export const FLAKE_TRADE = { base: 400, mult: 1.5, round: 50 };
+// Bütün yapılar en yüksek seviyedeyken kar tanesinin harcanacak yeri kalmaz: kazanılan her kar tanesi bu kadar coin olarak gelir,
+// pazar ve tüccar kar tanesi satmaz (tasarım istişaresi 3.2, 2026-12-06).
+export const FLAKE_COIN = 10;
 
 // Hafif idle: iskele sen yokken balık tutar, balıklar yalnızca evcil dostu beslemeye yarar (coin vermez).
 // Saatte iskele seviyesi × perLevel balık, capHours saatlik üretimde durur; kaçırmanın cezası yok.

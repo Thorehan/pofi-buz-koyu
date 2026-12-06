@@ -1,10 +1,14 @@
 // Köy hesapları: yapı seviyeleri, buff'lar, köy seviyesi, indirimli fiyatlar.
-import { BUILDINGS, VILLAGE_LEVELS, VILLAGE_BONUS_PCT, ZONES, COCOA, DISTRICTS, INTERIOR } from './config.js';
+import { BUILDINGS, VILLAGE_LEVELS, VILLAGE_BONUS_PCT, ZONES, COCOA, DISTRICTS, INTERIOR, FLAKE_COIN } from './config.js';
 import { projectBonus } from './town.js';
 
 export const building = id => BUILDINGS.find(b => b.id === id);
 export const bLevel = (P, id) => P.village[id]?.lv || 0;
 export const totalLevels = P => BUILDINGS.reduce((s, b) => s + bLevel(P, b.id), 0);
+
+// Köy tamamlandı mı: bütün yapılar son seviyede. Bundan sonra kar tanesi ödülleri coin olarak verilir (FLAKE_COIN).
+export const villageDone = P => BUILDINGS.every(b => bLevel(P, b.id) >= b.costs.length);
+export const asCoins = (P, r) => (r && r.flakes && villageDone(P) ? { ...r, coins: (r.coins || 0) + r.flakes * FLAKE_COIN, flakes: 0 } : r);
 
 export function villageLevel(P) {
   const t = totalLevels(P);

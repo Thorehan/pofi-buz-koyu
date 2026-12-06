@@ -33,7 +33,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 0 | Bağlam ve hedefler | **Açık:** soruların cevabı bekleniyor |
 | 1 | Temel oynanış | 1.2 karar verildi ve uygulandı; 1.1 (oyun testi) cevap bekliyor |
 | 2 | Öğrenme eğrisi ve ilk saat | 2.1 ve 2.2 karar verildi ve uygulandı; 2.3-2.5 oyun testine bağlı |
-| 3 | İlerleme ve köy metası | 3.1 karar verildi ve uygulandı (×3); 3.2 cevap bekliyor |
+| 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
 | 4 | Ekonomi ve para kazanma | sırada; Aşama 0 cevaplarına bağlı (hedef, pazar) |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | sırada; Aşama 0 cevaplarına bağlı (yaş, platform) |
 | 6 | Sunum: görsel, ses, arayüz, performans | sırada |
@@ -345,11 +345,13 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
   - Köy artık ~578. levelde tamamlanıyor; köy Lv5 ve Lv8 temposu aynı kaldı.
   - Ayrıntı: `docs/denge/denge-rehberi.md` bölüm 10.
 
-**Cevabını beklediğim karar**
-- 3.2 kabul mü? (3.1 kabul edildiği için artık P2.) Kabulse kar tanesi başına kaç coin olsun?
-   - Takas fiyatını (400 coin) temel almıyorum: level başına ~2 kar tanesi geldiği için ekonomiyi şişirir.
-   - Level ödülü bugün yıldızlarla 35-65 coin. Önerim kar tanesi başına **10 coin**: level ödülüne ~%30-50 ekler.
-   - Coin'in genel dengesi Aşama 4'te yeniden ele alınacak.
+- **3.2 kabul edildi (2026-12-06) ve uygulandı.**
+  - Bütün yapılar Lv5 olunca kazanılan her kar tanesi 10 coin olarak gelir (`FLAKE_COIN`, `js/config.js`). Bu, level sonu, sandıklar, görevler, siparişler, günlük ödül, tüccar paketi ve evcil dost hediyesi için geçerli.
+  - Son yükseltmede elde kalan kar tanesi de coin'e döner.
+  - Balık pazarı takası ve tüccarın kar tanesi satışı köy tamamlanınca kalkar.
+  - Köy kartında ve ana sayfada "Köy tamamlandı" yazar.
+  - **Ek düzeltme 1:** Köy Lv12'ye ulaşıldığında kart "Köy tamamen kuruldu" diyordu, oysa yapıların seviyeleri henüz bitmemişti (3.1'den sonra ~245. ile ~578. level arası). Artık kalan yapı seviyesi sayısını gösteriyor.
+  - **Ek düzeltme 2:** Günlük "yapı kur ya da geliştir" görevi yalnızca o gün kar tanesi bir yükseltmeye yetiyorsa çıkıyor. 3.1'den sonra geç oyunda bir yükseltme ~20 level sürüyor; köy bitince de hiç yükseltme kalmıyor.
 
 ---
 

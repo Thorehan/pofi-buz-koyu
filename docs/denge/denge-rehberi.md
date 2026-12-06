@@ -291,8 +291,11 @@ Değerler ortanca.
 - Maliyet dizilerini değiştir.
 - Farklı bir çarpanın etkisini önceden görmek için: `node tools/ilerleme-sim.mjs --carpan X`. Çarpan, o anki config üzerine uygulanır.
 
+**Köy tamamlanınca (istişare 3.2):** kazanılan her kar tanesi `FLAKE_COIN` (10) coin olarak gelir. Coin dengesine etkisi: level başına yaklaşık +20 coin (~2 kar tanesi). Pazar ve tüccar kar tanesi satmaz. "Yapı kur" günlük görevi yalnızca o gün bir yükseltmeye yetecek kar tanesi varsa çıkar.
+
 ## Denge günlüğü
 
+- **2026-12-06:** Köy tamamlanınca kar tanesi 10 coin olarak gelir (`FLAKE_COIN`); takas kapanır (bölüm 10).
 - **2026-12-06:** Yapıların 4-5. seviye maliyetleri ×3; köy ~257. yerine ~578. levelde tamamlanıyor, erken tempo aynı (bölüm 10).
 - **2026-12-06:** 1-135 tanıtım dönemi dengelendi; tanıtım levelleri ve kolaylar tuzaksız (bölüm 9). İlk açılışta günlük ödül penceresi 4. levele ertelendi (`DAILY_POPUP_FROM`).
 - **2026-12-05:** Kolay ve orta levellerde tahta temizliği; 461 level değişti (bölüm 8). Zorluk sınıfları aynı kaldı.

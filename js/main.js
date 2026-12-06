@@ -16,7 +16,7 @@ import { statAdd, statBest, statSummary, statCsv } from './stats.js';
 import {
   building, bLevel, totalLevels, villageLevel, nextVillageLevel, isUnlocked, maxLevel, nextCost,
   buff, villageBonusPct, coinBonusPct, discounted, canAffordAny, suggestion, zone, cupPrice, nextRecipe,
-  nextDistrict, landOf, slotTier, interiorReady,
+  nextDistrict, landOf, slotTier, interiorReady, villageDone, asCoins,
 } from './meta.js';
 import { drawRoom, drawItemIcon } from './interior.js';
 import { drawPofi, drawFish, roundRect } from './draw.js';
@@ -33,7 +33,7 @@ import {
   BUILDINGS, BUFF_TEXT, VILLAGE_LEVELS, COLORS, COLOR_PRICE, COCOA, DISTRICTS, INTERIOR,
   VILLAGERS, VILLAGE_PHASES, VILLAGER_LINES, DAILY_TASKS, TASK_REWARD, FRIEND, VILLAGER_LIFE, DECOR_ITEMS, DECOR_SLOTS,
   VILLAGE_RENAME_PRICE, VILLAGE_NAME_MAX, VILLAGE_NAME_IDEAS,
-  SIDE_LEVELS, SIDE_REWARD, GOALS, ORDERS, FESTIVAL, PIER_CATCH, AWAY_MIN, MUSIC, FLAKE_TRADE, MERCHANT, PET, PET_TOYS, PROJECTS, PROJECT_STAGES, PROJECT_STEPS, GAZETTE, RIDDLES, DYE_PRICE, EMOTES, PRICE_RAMP,
+  SIDE_LEVELS, SIDE_REWARD, GOALS, ORDERS, FESTIVAL, PIER_CATCH, AWAY_MIN, MUSIC, FLAKE_TRADE, MERCHANT, PET, PET_TOYS, PROJECTS, PROJECT_STAGES, PROJECT_STEPS, GAZETTE, RIDDLES, DYE_PRICE, EMOTES, PRICE_RAMP, FLAKE_COIN,
 } from './config.js';
 import { sfx, unlock, configure as configureSound, setAmbient, setMusic, playJingle, preloadJingle } from './sound.js';
 
@@ -131,6 +131,14 @@ const ui = id => `<i class="ui ui-${id}" aria-hidden="true"></i>`; // çizilmiş
 // Fiyat simgeleri ekran okuyucuda okunur: "coin 120" (yalnızca "120" değil).
 const coinIco = '<i class="ico coin" role="img" aria-label="coin"></i>';
 const flakeIco = '<i class="ico flake" role="img" aria-label="kar tanesi"></i>';
+// Kar tanesi kazancı: köy tamamlandıysa coin olarak gelir (FLAKE_COIN). Döndürdüğü metin bildirimlerde kullanılır.
+function gainFlakes(n) {
+  if (!n) return '';
+  if (villageDone(P)) { P.coins += n * FLAKE_COIN; return `${n * FLAKE_COIN} coin`; }
+  P.flakes += n;
+  return `${n} kar tanesi`;
+}
+const flakeNote = n => (villageDone(P) ? `+${n * FLAKE_COIN} coin` : `+${n} ❄`);
 const hintIco = '<i class="ico hint" role="img" aria-label="ipucu"></i>';
 const popcount = m => { let c = 0; while (m) { c += m & 1; m >>= 1; } return c; };
 
@@ -686,7 +694,8 @@ function win() {
   P.fishDay = { day: dateKey(), n: fishToday(P) + run.L.fishCells.length };
   if (P.bait > 0) P.bait--;
   const caught = run.rare ? albumAdd(run.rare.f) : null;
-  P.flakes += flakes;
+  const flakeCoins = villageDone(P); // köy tamamsa kar tanesi coin olarak gelir
+  gainFlakes(flakes);
   persist();
   setTimeout(() => {
     board.burst(run.st.p, '#ffd166', 24, board.s * 5, 1, board.s * 4);
@@ -709,16 +718,17 @@ function win() {
   const notes = [
     pct > 0 && `Köy bonusu +%${Math.round(pct * 100)}`,
     fishCoins > 0 && `Balık +${fishCoins}`,
-    !run.replay && stars === 3 && '3 yıldız +1 ❄',
-    !run.replay && lucky && 'Şanslı ağ +1 ❄',
+    !run.replay && stars === 3 && `3 yıldız ${flakeNote(ECON.starFlake)}`,
+    !run.replay && lucky && `Şanslı ağ ${flakeNote(1)}`,
+    flakeCoins && flakes > 0 && `Köy tamam: kar tanesi yerine coin`,
     run.replay && (run.gained ? `Tekrar · yeni yıldız +${run.gained}` : 'Tekrar · yeni yıldız yok'),
     caught && caught.text,
-    run.sideFirst && `🪧 Yan yol ödülü: +${SIDE_REWARD.flakes} ❄, +${SIDE_REWARD.hints} ipucu`,
+    run.sideFirst && `🪧 Yan yol ödülü: ${flakeNote(SIDE_REWARD.flakes)}, +${SIDE_REWARD.hints} ipucu`,
     run.hardBonus && `📰 Haftanın zor leveli +${GAZETTE.hardBonus} coin`,
-    run.masterFirst && `🏰 ${MAP_REGIONS[run.master].name} rozeti · +${MASTER_REWARD.coins} coin, +${MASTER_REWARD.hints} ipucu, +${MASTER_REWARD.flakes} ❄`,
+    run.masterFirst && `🏰 ${MAP_REGIONS[run.master].name} rozeti · +${MASTER_REWARD.coins} coin, +${MASTER_REWARD.hints} ipucu, ${flakeNote(MASTER_REWARD.flakes)}`,
     `${ev.token} +${evPts} jeton`,
   ].filter(Boolean).join(' · ');
-  setTimeout(() => showResult(stars, base, flakes, notes), 1100);
+  setTimeout(() => showResult(stars, base, flakes, notes, flakeCoins), 1100);
 }
 
 // Buz pisti x5 bölgesini genişletir; fark iki uçtaki x2 bölgelerinden düşülür.
@@ -748,7 +758,7 @@ function resultProgress() {
     ${run.achNew ? `<div class="rs-ach">${ui('quests')} Başarım ödülü hazır!</div>` : ''}`;
 }
 
-function showResult(stars, base, flakes, notes) {
+function showResult(stars, base, flakes, notes, flakeCoins = false) {
   const zones = multZones();
   const head = run.daily
     ? `<span class="new-tag">GÜNLÜK BULMACA · SERİ ${P.dailyPuzzleStreak}</span><h2>Bugünkü tamam!</h2>`
@@ -762,7 +772,7 @@ function showResult(stars, base, flakes, notes) {
     ${resultProgress()}
     <div class="reward-row">
       <span class="pill big">${coinIco}<b id="rwCoins">${base}</b></span>
-      <span class="pill big">${flakeIco}<b>+${flakes}</b></span>
+      ${flakeCoins ? (flakes ? `<span class="pill big">${coinIco}<b>+${flakes * FLAKE_COIN}</b></span>` : '') : `<span class="pill big">${flakeIco}<b>+${flakes}</b></span>`}
     </div>
     ${notes ? `<small class="breakdown">${notes}</small>` : ''}
     <div id="claimArea">
@@ -1168,8 +1178,7 @@ function deliverOrder(i) {
   let bonus = '';
   if (!P.orders.bonus && P.orders.list.every(x => x.done)) {
     P.orders.bonus = true;
-    P.flakes += ORDERS.bonusFlakes;
-    bonus = ` · günün siparişleri tamam, +${ORDERS.bonusFlakes} ❄`;
+    bonus = ` · günün siparişleri tamam, +${gainFlakes(ORDERS.bonusFlakes)}`;
   }
   friendAdd(o.giver, ORDERS.friendPts);
   save(P);
@@ -1263,7 +1272,7 @@ function festClaim(i) {
   if (screen === 'village') renderVillage();
   showFestival();
 }
-const rewardText = r => [r.coins && `${r.coins} coin`, r.hints && `${r.hints} ipucu`, r.flakes && `${r.flakes} kar tanesi`].filter(Boolean).join(', ');
+const rewardText = r0 => { const r = asCoins(P, r0); return [r.coins && `${r.coins} coin`, r.hints && `${r.hints} ipucu`, r.flakes && `${r.flakes} kar tanesi`].filter(Boolean).join(', '); };
 function showFestival() {
   const F = ensureFestival();
   if (!F) return;
@@ -1534,6 +1543,13 @@ function showVillageName() {
   };
 }
 
+// Köy seviyesi en yüksekteyken: yapıların hepsi bitmediyse kalan seviye sayısı, bittiyse kar tanesinin coin'e dönüştüğü.
+function vlDoneText(tot) {
+  const all = BUILDINGS.reduce((a, b) => a + b.costs.length, 0);
+  return villageDone(P) ? `Köy tamamlandı! Bütün yapılar son seviyede; kazandığın her kar tanesi artık ${FLAKE_COIN} coin olarak gelir.`
+    : `Köy en yüksek seviyede. Yapılarda ${all - tot} seviye daha var; hepsi bitince köy tamamlanır.`;
+}
+
 function renderVlCard() {
   const vl = villageLevel(P), next = nextVillageLevel(P), tot = totalLevels(P);
   const cur = VILLAGE_LEVELS.find(v => v.lv === vl);
@@ -1542,7 +1558,7 @@ function renderVlCard() {
   $('vlCard').innerHTML = `
     <div class="vl-top"><span class="vl-num">${vl}</span><div><b class="vname">${P.villageName ? `${esc(P.villageName)} · ` : ''}Köy seviyesi ${vl}<button id="vnEdit" class="vn-edit" aria-label="Köy ismini değiştir">✎</button></b><small>Köy bonusu: tüm level coin'lerine +%${Math.round(villageBonusPct(P) * 100)}</small></div></div>
     <div class="progress"><div style="width:${prog * 100}%;height:100%;background:var(--blue)"></div></div>
-    <small>${next ? `Lv${next.lv} için ${next.need - tot} yapı seviyesi daha · ${next.visual}${extra}` : 'Köy tamamen kuruldu! Bütün yapılar en yüksek seviyede.'}</small>`;
+    <small>${next ? `Lv${next.lv} için ${next.need - tot} yapı seviyesi daha · ${next.visual}${extra}` : vlDoneText(tot)}</small>`;
   $('vnEdit').onclick = showVillageName;
 }
 
@@ -1669,7 +1685,14 @@ function upgrade(id) {
   track('village_upgrade', { building: id, level: P.village[id].lv });
   village.sparkle(id);
   sfx.task();
-  toast(`${b.name} Lv${P.village[id].lv}: ${BUFF_TEXT[b.buff](b.values[P.village[id].lv - 1])}`, 2400);
+  if (villageDone(P)) { // son yükseltme: artan kar tanesi de coin'e döner
+    const left = P.flakes;
+    P.flakes = 0;
+    gainFlakes(left);
+    persist();
+    track('village_done', { level: P.level });
+    toast(`Köy tamamlandı! ${left ? `Kalan ${left} kar tanesi ${left * FLAKE_COIN} coin oldu. ` : ''}Bundan sonra kar tanesi coin olarak gelir.`, 3600);
+  } else toast(`${b.name} Lv${P.village[id].lv}: ${BUFF_TEXT[b.buff](b.values[P.village[id].lv - 1])}`, 2400);
   renderVillage();
   renderSheet();
   if (villageLevel(P) > vlBefore) setTimeout(celebrateVillage, 900);
@@ -1726,6 +1749,10 @@ function celebrateVillage() {
 function renderNextCard() {
   const s = suggestion(P);
   const card = $('nextCard');
+  if (villageDone(P)) {
+    card.innerHTML = `${coinIco}<span class="nc-text"><b>Köy tamamlandı!</b><small>Kar tanesi artık ${FLAKE_COIN} coin olarak geliyor</small></span>`;
+    return;
+  }
   if (!s) {
     card.innerHTML = `${flakeIco}<span class="nc-text"><b>Köy tamamen kuruldu!</b><small>Yeni bölgeler yakında</small></span>`;
     return;
@@ -2038,7 +2065,7 @@ function showTask() {
     <h2>${v.name}</h2>
     <p>${done ? life.thanks : `${life.ask} <b>${def.text}</b>.`}</p>
     <div class="progress"><div style="width:${Math.round((t.have / t.need) * 100)}%;height:100%;background:var(--green)"></div></div>
-    <small class="breakdown">${t.have}/${t.need} · ödül ${coinIco}${TASK_REWARD.coins} + ${flakeIco}${TASK_REWARD.flakes}</small>
+    <small class="breakdown">${t.have}/${t.need} · ödül ${rewardHtml(TASK_REWARD)}</small>
     ${done ? '<button id="tkClaim" class="btn green">Ödülü al</button>' : ''}
     <button id="tkFriend" class="btn link">Dostluk · ${friendHearts(friendOf(v.id))}</button>
     <button id="tkClose" class="btn link">Kapat</button>`);
@@ -2049,15 +2076,15 @@ function showTask() {
     if (t.claimed || t.have < t.need) return;
     t.claimed = true;
     friendAdd(t.giver, FRIEND.taskPts);
-    P.coins += TASK_REWARD.coins;
-    P.flakes += TASK_REWARD.flakes;
+    const got = rewardText(TASK_REWARD);
+    giveReward(TASK_REWARD);
     const ev = ensureEvent(P);
     addTokens(P, EVENT_TOKENS.task);
     persist();
     closeOverlay();
     sfx.reward();
     track('task_claim', { type: t.type, giver: t.giver });
-    toast(`+${TASK_REWARD.coins} coin, +${TASK_REWARD.flakes} kar tanesi, ${ev.token} +${EVENT_TOKENS.task} jeton`);
+    toast(`+${got}, ${ev.token} +${EVENT_TOKENS.task} jeton`);
   };
 }
 
@@ -2335,7 +2362,7 @@ function townCards() {
   const nm = nextMerchant(), here = !!merchantToday();
   if (P.level > 5) cards.push(`<button class="b-card district town" data-town="gazette"><b>${ui('gazette')} Köy Gazetesi · Sayı ${gazetteIssue()}</b><small>${land >= 2 ? (here ? 'Gezgin tüccar bugün limanda' : nm ? `Tüccar ${dayName(nm)} günü geliyor` : '') : 'Haftanın haberleri, zor leveli ve bilmecesi'}</small><span class="act">${gazetteUnread() ? 'Yeni sayı!' : 'Oku'}</span>${gazetteUnread() ? '<i class="dot"></i>' : ''}</button>`);
   if (land >= 2) cards.push(`<button class="b-card district town${here ? ' ready' : ''}" data-town="merchant"><b>${ui('merchant')} Gezgin tüccar</b><small>${here ? 'Kaptan Mors limanda! Nadir kıyafet, süs ve gizemli paket' : 'Haftada 1-2 gün limana uğrar; günü gazetede'}</small><span class="act">${here ? 'Tezgâha git' : nm ? `${dayName(nm)} gelir` : 'Yolda'}</span>${here ? '<i class="dot"></i>' : ''}</button>`);
-  if (P.village.market) cards.push(`<button class="b-card district town" data-town="market"><b>${ui('market')} Balık pazarı · kar tanesi</b><small>Coin ile kar tanesi; fiyat bugün aldıkça artar</small><span class="act">1 ${flakeIco} = ${coinIco}${fmt(flakePrice(tradeN(P)))}</span></button>`);
+  if (P.village.market && !villageDone(P)) cards.push(`<button class="b-card district town" data-town="market"><b>${ui('market')} Balık pazarı · kar tanesi</b><small>Coin ile kar tanesi; fiyat bugün aldıkça artar</small><span class="act">1 ${flakeIco} = ${coinIco}${fmt(flakePrice(tradeN(P)))}</span></button>`);
   if (ordersOn()) {
     const list = orderList(), left = list.filter(o => !o.done).length, rd = ordersReady();
     const first = list.find(o => !o.done), fv = first && VILLAGERS.find(x => x.id === first.giver);
@@ -2530,6 +2557,7 @@ function renderTownStrip() {
 
 // Balık pazarı: coin → 1 kar tanesi. Gün içinde her alımda FLAKE_TRADE.mult kat pahalanır.
 function showMarket() {
+  if (villageDone(P)) { closeOverlay(); return; } // köy tamam: takas kapalı
   const n = tradeN(P), price = flakePrice(n);
   openOverlay(`
     <span class="new-tag">BALIK PAZARI</span>
@@ -2573,7 +2601,7 @@ function showMerchant() {
     return;
   }
   if (P.merchant?.visit !== m.visit) P.merchant = { visit: m.visit, bought: {} };
-  const stock = merchantStock(m.no, P);
+  const stock = merchantStock(m.no, P).filter(it => it.kind !== 'flakes' || !villageDone(P)); // köy tamamsa kar tanesi satılmaz
   const rows = stock.map(it => {
     const n = P.merchant.bought[it.key] || 0, left = it.max - n;
     const sub = it.needPet ? 'Önce bir evcil dost sahiplen' : it.kind === 'flakes' ? `${MC_SUB.flakes} · ${left}/${it.max}` : it.kind === 'bait' && P.bait ? `${MC_SUB.bait} · ${P.bait} level kaldı` : MC_SUB[it.kind];
@@ -2614,7 +2642,7 @@ function buyMerchant(it) {
   else if (it.kind === 'decor') { P.decorOwned.push(it.id); msg = `${it.name} süs listesinde, istediğin yere koy`; }
   else if (it.kind === 'toy') { P.pet.toys.push(it.id); P.pet.toy = it.id; msg = `${petInfo().name} yeni oyuncağına bayıldı!`; }
   else if (it.kind === 'bait') { P.bait += MERCHANT.bait.levels; msg = `Balık yemi: ${P.bait} level boyunca nadir balık daha sık`; }
-  else if (it.kind === 'flakes') { P.flakes += 1; msg = `+1 kar tanesi · elinde ${P.flakes}`; }
+  else if (it.kind === 'flakes') { gainFlakes(1); msg = `+1 kar tanesi · elinde ${P.flakes}`; }
   else if (it.kind === 'mystery') msg = openMystery();
   persist();
   sfx.coin();
@@ -2642,8 +2670,7 @@ function openMystery() {
   }
   if (r < 0.68) {
     const n = 3 + Math.floor(Math.random() * 3);
-    P.flakes += n;
-    return `🎁 Paketten ${n} kar tanesi çıktı`;
+    return `🎁 Paketten ${gainFlakes(n)} çıktı`;
   }
   const h = 4 + Math.floor(Math.random() * 2);
   P.hints += h;
@@ -2837,7 +2864,7 @@ function showPet() {
     let text;
     if (pick.coins) { const n = span(pick.coins); P.coins += n; text = `${n} coin`; }
     else if (pick.hints) { const n = span(pick.hints); P.hints += n; text = `${n} ipucu`; }
-    else { const n = span(pick.flakes); P.flakes += n; text = `${n} kar tanesi`; }
+    else text = gainFlakes(span(pick.flakes));
     p.fedDay = dateKey();
     p.gift = text;
     persist();
@@ -3062,7 +3089,8 @@ function dailyPuzzleState() {
 
 const dailyPuzzleCoins = streak => DAILY_PUZZLE.coins + (Math.min(Math.max(streak, 1), 7) - 1) * DAILY_PUZZLE.streakBonus;
 
-function rewardHtml(r, mult = 1) {
+function rewardHtml(r0, mult = 1) {
+  const r = asCoins(P, r0);
   return [
     r.coins && `<span class="rw">${coinIco}${r.coins * mult}</span>`,
     r.hints && `<span class="rw">${hintIco}${r.hints * mult}</span>`,
@@ -3092,7 +3120,7 @@ function showDailyReward() {
   const take = mult => {
     P.coins += Math.round((r.coins || 0) * (1 + treePct)) * mult;
     P.hints += (r.hints || 0) * mult;
-    P.flakes += (r.flakes || 0) * mult;
+    gainFlakes((r.flakes || 0) * mult);
     P.dailyRewardDay = dateKey();
     P.dailyRewardIdx = st.day;
     persist();
@@ -3693,7 +3721,9 @@ function showLevelPopup(n) {
 function ensureQuests() {
   const day = dateKey();
   if (P.quests?.day === day) return P.quests;
-  const pool = DAILY_QUESTS.filter(q => !q.needs || (q.needs === 'dailyPuzzle' ? P.level > DAILY_PUZZLE.unlockLevel : P.village[q.needs]));
+  // "Yapı kur" görevi yalnızca o an kar tanesi bir yükseltmeye yetiyorsa çıkar: geç oyunda yükseltmeler pahalı (3.1), köy bitince hiç yok (3.2).
+  const pool = DAILY_QUESTS.filter(q => (!q.needs || (q.needs === 'dailyPuzzle' ? P.level > DAILY_PUZZLE.unlockLevel : P.village[q.needs]))
+    && (q.type !== 'build' || canAffordAny(P)));
   let seed = [...day].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
   const list = [];
@@ -3979,7 +4009,7 @@ const evPrizeReward = ev => (prizeOf(ev) ? null : EVENT_PRIZE_FALLBACK);
 function giveReward(r) {
   P.coins += r.coins || 0;
   P.hints += r.hints || 0;
-  P.flakes += r.flakes || 0;
+  gainFlakes(r.flakes || 0);
 }
 
 function renderEventScreen() {
