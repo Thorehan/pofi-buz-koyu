@@ -1,5 +1,8 @@
 # Müzik isteği: iki oyun parçası (tasarım istişaresi 6.1b)
 
+> **İPTAL (2026-12-06):** Kullanıcı bildirdi: Mustafa'nın yapay zekâ ile müzik üretimi bitti; yeni parça gelmeyecek, ses konusunda istişare de yapılmayacak.
+> Oyun eldeki 6 parça ve kazanma jingle'ıyla çıkar. 61. levelden sonra `game_ramp` ve `game_glacier` sırayla çalar (6.1a). Aşağısı yalnızca kayıt için duruyor.
+
 Kullanıcı onayı: ana sohbet, 2026-12-06 ("Hepsini uygula").
 Kime: Mustafa (müzik).
 

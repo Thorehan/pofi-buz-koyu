@@ -3,10 +3,9 @@
 // Oyunda ara reklam yok: yalnızca oyuncunun kendi seçtiği ödüllü reklamlar (kullanıcı kararı).
 import { ADS } from './config.js';
 import { holdMusic } from './sound.js';
+import { track } from './analytics.js';
 
-export function track(name, params = {}) {
-  console.debug('[analytics]', name, params);
-}
+export { track }; // oyun kodu track'i buradan alıyor; gönderim js/analytics.js'te (Firebase)
 
 const layer = () => document.getElementById('adLayer');
 

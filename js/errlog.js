@@ -1,10 +1,14 @@
-// Hata günlüğü: oyunda yakalanan hatalar yalnızca bu cihazda tutulur (son 30 kayıt), sunucuya gitmez.
+// Hata günlüğü: oyunda yakalanan hatalar bu cihazda tutulur (son 30 kayıt).
 // Oyuncu ya da test eden kişi Ayarlar > Sorun bildir'den metni kopyalayıp gönderir.
+// Ayrıca her yeni hatanın kısa özeti analitiğe 'js_error' olayı olarak gider (oturumda en çok 5; oyuncu veri paylaşımını kapattıysa gitmez).
 // Aynı hata art arda gelirse yeni satır açılmaz, sayacı artar (kare döngüsünde tekrarlayan hata günlüğü doldurmasın).
 // main.js'te ilk import olarak yüklenir ki açılışta çıkan hatalar da yakalansın.
+import { track } from './analytics.js';
+
 const KEY = 'pofi.err.v1';
 const MAX = 30;
 let context = () => ({});
+let sentErr = 0;
 
 function read() {
   try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
@@ -28,6 +32,7 @@ export function logError(message, stack = '', count = 1) {
     let c = {};
     try { c = context() || {}; } catch { /* bağlam alınamazsa boş kalır */ }
     list.push({ t: Date.now(), m, s, n: count, ...c });
+    if (sentErr++ < 5) track('js_error', { msg: m.slice(0, 100), at: s.split(' | ')[0]?.slice(-100) || '', screen: c.ekran || '', level: c.level || 0 });
     while (list.length > MAX) list.shift();
   }
   write(list);

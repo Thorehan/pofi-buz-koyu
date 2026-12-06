@@ -8,7 +8,7 @@
   - Kararların gerekçeleri: `docs/tasarim-istisaresi.md`.
   - Bütün sayılar: `docs/denge/denge-rehberi.md` ve `js/config.js`.
   - Bu belge sayıları yalnızca özetler; çelişki olursa `js/config.js` geçerlidir.
-- **Kapsam kilidi (karar 7.1, 6 Aralık 2026):** Soft launch'a kadar yeni sistem eklenmez. Yalnızca hata düzeltme, denge, içerik (görsel, müzik) ve yayın altyapısı yapılır. Yeni fikirler istişare kaydının "Bekletilenler" bölümüne yazılır. Ayrıntı bölüm 13'te.
+- **Kapsam kilidi (karar 7.1, 6 Aralık 2026):** Soft launch'a kadar yeni sistem eklenmez. Yalnızca hata düzeltme, denge, içerik (görsel) ve yayın altyapısı yapılır. Müzik üretimi bitti (yeni parça gelmeyecek). Yeni fikirler istişare kaydının "Bekletilenler" bölümüne yazılır. Ayrıntı bölüm 13'te.
 
 > **Kısa döngü:** Pofi'yi kaydır. Buzda bir şeye çarpana kadar kayar, çarptığı şey tepki verir. Bütün balıkları topla.
 > **Uzun döngü:** Kazandığın kar taneleriyle Pofi'nin köyünü kur. Coin'le köyü ve Pofi'yi süsle. Köylülerle dost ol, haritanın sonundaki Kristal Zirve'ye çık.
@@ -279,7 +279,7 @@ Ayrıntı: denge rehberi bölüm 10-11.
 - **Müzik:**
   - 6 parça ve kazanma jingle'ı.
   - Oyun ekranında 61. levelden sonra iki parça sırayla çalar (Karar 6.1a).
-  - İstendi: `game_aurora` ve `game_hard` (6.1b, `docs/muzik-istegi-oyun-parcalari.md`).
+  - **Müzik üretimi bitti (6 Aralık 2026):** Yeni parça ve ses istişaresi yok. 6.1b isteği (`game_aurora`, `game_hard`) iptal edildi.
 - **Ses efektleri:** 25 efekt, hepsi kodla üretiliyor (dosya yok). Hafif ortam sesi (rüzgâr çanı) var.
 - **Arayüz:**
   - Alt menü: Mağaza, Gardırop, Ana sayfa, Köy, Ayarlar.
@@ -302,7 +302,10 @@ Ayrıntı: denge rehberi bölüm 10-11.
   - Cihazda tutulur (`pofi.v1`); son sağlam kaydın bir yedeği de tutulur.
   - Yarım kalan level kaldığı yerden sürer.
   - Başka cihaza taşımak için yedek kodu kullanılır.
-- **Analitik:** Olaylar tanımlı (`track()`): level_complete ve level_fail (ipucu, devam, geri al sayılarıyla), rv_*, iap_* ve diğerleri. **Bugün yalnızca konsola yazılıyor.**
+- **Analitik:** Firebase Analytics (GA4) bağlı (7.2, `js/analytics.js`, kurulum ve olay listesi `docs/analitik.md`).
+  - Olaylar `track()` ile: level_complete ve level_fail (ipucu, devam, geri al sayılarıyla), rv_*, iap_*, js_error ve diğerleri.
+  - Reklam kişiselleştirme kapalı; oyuncu Ayarlar > Kullanım verisi paylaş'tan kapatabilir.
+  - **Firebase projesi açılıp anahtarlar `js/config.js`'e yazılana kadar veri gitmez.**
 - **Test araçları:**
   - Gizli test paneli: sürüm yazısına 7 dokunuş.
   - Duman testi: `tools/smoke.mjs`.
@@ -322,19 +325,18 @@ Bölüm 2-11'deki her şey. Özellik kilidi 6 Aralık 2026'da kabul edildi (7.1)
 | İş | Sınıf | Kimde |
 |---|---|---|
 | Oyun testi: 5-8 kişi, ilk 30 dakika (1.1) | **P0** | sen + biz |
-| Gerçek analitik servisi: `track()` bir servise bağlanmalı. Bağlanmazsa soft launch hiçbir şey ölçmez (7.2). | **P0** | biz (servis seçimi seninle) |
+| Analitik: Firebase bağlandı (7.2). Kalan: Firebase projesini açıp anahtarları vermek, sonra DebugView ile doğrulamak (`docs/analitik.md`). | **P0** | sen (proje) + biz |
 | Gerçek reklam SDK'sı ve satın alma (Google Play Billing / StoreKit) | **P0** | biz |
 | Bulut kaydı, giriş ve "Satın alımları geri yükle" (5.2) | **P1** | karar sende, uygulama bizde |
 | Gizlilik metni, yaş derecelendirmesi, hesap silme | **P0** | sen (yasal) + biz |
 | Gerçek cihaz testi: dokunma, çentik, performans | **P0** | biz |
-| 28 etkinlik temasının görsel paketi (5.1, ~$2) | **P1** | görsel oturumu, onayınla |
-| Kâşif beresi görseli (~$0.03) | **P1** | görsel oturumu |
-| İki oyun müziği (6.1b) | **P1** | Mustafa |
-| Mağaza görselleri: ekran görüntüleri, öne çıkan görsel (1024×500), tanıtım videosu | **P1** | görsel oturumu + biz |
+| 28 etkinlik temasının görsel paketi (5.1, ~$2) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda, onayınla |
+| Kâşif beresi görseli (~$0.03) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda |
+| Mağaza görselleri: ekran görüntüleri, öne çıkan görsel (1024×500), tanıtım videosu | **P1** | görsel istişaresi (biz), üretim görsel oturumunda |
 | Destek adresi ("Sorun bildir" ekranında) | **P1** | sen |
 | Marka kontrolü | **P1** | sen |
 | Yerel bildirimler (5.5) | **P2** | karar sende |
-| Hikâye görselleri (K5, ~$0.30) | **P2** | görsel oturumu, onayınla |
+| Hikâye görselleri (K5, ~$0.30) | **P2** | görsel istişaresi (biz), üretim görsel oturumunda, onayınla |
 
 ### 13.3 Soft launch verisinden sonra (bekletilenler)
 - **Oyun testine bağlı:**
@@ -367,7 +369,7 @@ Bölüm 2-11'deki her şey. Özellik kilidi 6 Aralık 2026'da kabul edildi (7.1)
 
 1. **Hedef kitle:** Yaş (13 altı dahil mi?) ve pazar (yalnızca Türkiye mi?).
 2. **Platform ve motor:** Önce Android mı? Unity'ye taşıma kararı geçerli mi, yoksa web sürümü bir sarmalayıcıyla mağazaya mı çıkacak?
-3. **Çevrimiçi servis:** Giriş, bulut kaydı, analitik ve uzaktan ayar için hangi yol? Unity Gaming Services, Firebase ya da platform servisleri (5.2).
+3. ~~Çevrimiçi servis~~ **Karar (6 Aralık 2026): Firebase.** Analitik bağlandı. Giriş, bulut kaydı ve uzaktan ayar (5.2) da aynı Firebase projesiyle yapılabilir; ne zaman yapılacağı sende.
 4. **Başarının tanımı ve soft launch tarihi.** Ölçütler için öneri aşağıda.
 5. **Oyun testi (1.1):** Kim yapacak, kiminle?
 6. **Aşama 0'ın kalan soruları:** ekip, zaman, ideal oturum, değişmez kurallar.
@@ -395,3 +397,6 @@ Bunlar türün kabaca bilinen düzeyleri; kesin hedef pazara ve kitleye göre ko
   - 4.1-4.3 ve 4.7-4.9: kakao azaltıldı, analitik genişletildi, ipucu reklamı 3 ipucu, paket kataloğu kuruldu.
   - 5.3: seriler yumuşatıldı.
   - 6.1a ve 6.2-6.4: müzik sırası, yazı tipleri oyunun içinde, test öğeleri test paneline taşındı, dokunma alanları büyütüldü.
+  - 6.1b iptal: müzik üretimi bitti, yeni parça gelmeyecek.
+  - 7.1: özellik kilidi. 7.2: Firebase Analytics bağlandı (proje anahtarları bekleniyor).
+  - Sıradaki istişare: görsel (biz yürütüyoruz; üretim görsel oturumunda, maliyet onayıyla).

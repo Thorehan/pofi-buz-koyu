@@ -27,6 +27,7 @@ import { ek } from './tr.js';
 import { applyMotion, osPrefersReduced } from './motion.js';
 import { watchUpdates } from './update.js';
 import { showRewarded, track } from './ads.js';
+import { startAnalytics, setAnalyticsEnabled, analyticsInfo } from './analytics.js';
 import { purchase, iapOpen } from './iap.js';
 import {
   ECON, ADS, TIER_LABEL, MULT_ZONES, INTRO, DAILY_REWARDS, DAILY_PUZZLE, DAILY_POPUP_FROM, WARDROBE, EVENT_TRACK, EVENT_SHOP, EVENT_LEVELS, EVENT_TOKENS, EVENT_BONUS, EVENT_PRIZE_FALLBACK, GUEST_TASKS, GUEST_REWARD, VISIT_GIFT,
@@ -120,6 +121,7 @@ loadArt();
 // Görselleri kapatmak (kodla çizilen eski görünüm) yalnızca test panelinde; eskiden Ayarlar'daydı ve oyuncuya bozuk
 // görünüyordu (tasarım istişaresi 6.3). Eski kayıtlardaki settings.art yok sayılır.
 setArtEnabled(!devState.noArt);
+startAnalytics(P.settings.analytics !== false);
 document.addEventListener('pointerdown', unlock, true);
 document.addEventListener('keydown', unlock, true);
 $('app').addEventListener('click', e => {
@@ -3928,6 +3930,7 @@ function renderSettings() {
   $('setSfx').checked = P.settings.sfx !== false;
   $('setAmbient').checked = P.settings.ambient !== false;
   $('setMusic').checked = P.settings.music !== false;
+  $('setAnalytics').checked = P.settings.analytics !== false;
   renderVolumes();
   $('setMusic').closest('.set-row').classList.toggle('hidden', !MUSIC.home);
   $('setAccount').textContent = { guest: 'Misafir', google: 'Google', apple: 'Apple' }[P.profile?.method] || 'Misafir';
@@ -3992,6 +3995,13 @@ for (const [id, key] of [['Sfx', 'sfxVol'], ['Music', 'musicVol']]) {
   $('vol' + id).oninput = () => { P.settings[key] = +$('vol' + id).value; $('vol' + id + 'Val').textContent = `%${P.settings[key]}`; applySoundSettings(); };
   $('vol' + id).onchange = () => { persist(); if (id === 'Sfx') sfx.ui(); track('volume', { kind: key, v: P.settings[key] }); };
 }
+// Oyuncu kapatınca hiçbir şey gönderilmez (kapatma olayı da); yeniden açınca bir kez 'analytics_on' gider.
+$('setAnalytics').onchange = () => {
+  P.settings.analytics = $('setAnalytics').checked;
+  persist();
+  setAnalyticsEnabled(P.settings.analytics);
+  if (P.settings.analytics) track('analytics_on');
+};
 $('setAmbient').onchange = () => { P.settings.ambient = $('setAmbient').checked; persist(); applySoundSettings(); };
 $('btnReplayIntro').onclick = runIntro;
 
@@ -4026,6 +4036,9 @@ function showDevPanel() {
     <div class="dev-sec"><b>Görseller ve veri</b><small>Görseller ${devState.noArt ? 'kapalı (kodla çizilen görünüm)' : 'açık'}</small>
       <div class="dev-row"><button id="dvArt" class="btn secondary">Görselleri ${devState.noArt ? 'aç' : 'kapat'}</button><button id="dvStats" class="btn secondary">Oynanış verisi</button></div>
       <small>Oynanış verisi: bu cihazdaki level istatistikleri, CSV dosyası olarak.</small></div>
+    <div class="dev-sec"><b>Analitik (Firebase)</b><small>Durum: ${analyticsInfo.state} · bu oturumda ${analyticsInfo.sent} olay${analyticsInfo.last ? ` · son: ${analyticsInfo.last}` : ''}</small>
+      <div class="dev-row"><button id="dvFa" class="btn secondary">${devState.faDebug ? 'Analitik denemesini kapat' : 'Analitiği bu cihazda dene'}</button></div>
+      <small>Geliştirme makinesinde veri gitmez. Deneme açıkken olaylar Firebase konsolu > DebugView'da görünür. Değişince oyun yenilenir.</small></div>
     <div class="dev-sec"><b>Kayıt</b><div class="dev-row"><button id="dvReset" class="btn secondary">Kaydı sıfırla…</button></div></div>
     <button id="dvClose" class="btn link">Kapat</button>`, 'dev');
   const lv = () => Math.max(1, Math.min(1000, Math.floor(+$('dvLevel').value || 0)));
@@ -4037,6 +4050,7 @@ function showDevPanel() {
   $('dvIap').onclick = () => { setDev({ iapTest: !devState.iapTest }); showDevPanel(); };
   $('dvArt').onclick = () => { setDev({ noArt: !devState.noArt }); setArtEnabled(!devState.noArt); showDevPanel(); };
   $('dvStats').onclick = showStats;
+  $('dvFa').onclick = () => { setDev({ faDebug: !devState.faDebug }); persist(); location.reload(); };
   $('dvVip').onclick = () => { P.vip = false; P.purchases = []; persist(); updateWallet(); showDevPanel(); };
   $('dvClose').onclick = closeOverlay;
 }

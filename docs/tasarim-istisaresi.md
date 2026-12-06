@@ -36,8 +36,9 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
 | 4 | Ekonomi ve para kazanma | **Bitti:** 4.1, 4.2, 4.3, 4.7-4.9 uygulandı; ödeme altyapısı yayın kararlarıyla; hedef pazar ve yaş cevap bekliyor |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | 5.3 uygulandı; 5.1 ve yayın kararları (5.2, 5.5) cevap bekliyor |
-| 6 | Sunum: görsel, ses, arayüz, performans | **Bitti:** 6.1a, 6.2, 6.3, 6.4 uygulandı; 6.1b müzik isteği Mustafa'da |
-| 7 | Kapsam kilidi ve GDD v1.0 | **Bitti:** GDD v1.0 yazıldı (`GDD.md`), 7.1 özellik kilidi kabul edildi; 7.2 servis seçimi ve GDD bölüm 14 cevap bekliyor |
+| 6 | Sunum: görsel, ses, arayüz, performans | **Bitti:** 6.1a, 6.2, 6.3, 6.4 uygulandı; 6.1b iptal (müzik üretimi bitti, 2026-12-06) |
+| 7 | Kapsam kilidi ve GDD v1.0 | **Bitti:** GDD v1.0 yazıldı (`GDD.md`), 7.1 özellik kilidi kabul edildi, 7.2 Firebase Analytics bağlandı; GDD bölüm 14 cevap bekliyor |
+| 8 | Görsel istişaresi | **Sırada:** görsel kararları burada (biz) istişare edilir; üretim görsel oturumunda, maliyet onayıyla |
 
 ---
 
@@ -662,7 +663,7 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 
 **Kararlar** (2026-12-06, "Hepsini uygula")
 - **6.1a uygulandı.** 61. levelden sonra `game_ramp` ve `game_glacier` sırayla çalıyor (`MUSIC.game`, `js/config.js`).
-- **6.1b istendi.** İstek dosyası: `docs/muzik-istegi-oyun-parcalari.md`.
+- **6.1b istendi, sonra iptal edildi (2026-12-06).** Kullanıcı: Mustafa'nın yapay zekâ ile müzik üretimi bitti; yeni parça ve ses istişaresi olmayacak. Oyun eldeki 6 parça ve jingle ile çıkar. İstek dosyası kayıt için duruyor: `docs/muzik-istegi-oyun-parcalari.md`.
   - İki parça isteniyor: `game_aurora` (136+) ve `game_hard`. Tarifler `docs/muzik-suno.html` dosyasında (yerelde adı `docs/pofi-muzik-suno.html` olabilir).
   - Parçalar gelince oyuna Claude bağlar. `game_hard` için zor levelleri seçen küçük bir kod değişikliği gerekecek.
 - **6.2 uygulandı.**
@@ -724,12 +725,19 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 **Kararlar**
 - **7.1 kabul edildi (2026-12-06): özellik kilidi.**
   - Soft launch'a kadar yeni sistem eklenmez.
-  - Yapılabilecekler: hata düzeltme, denge, içerik (görsel, müzik) ve yayın altyapısı.
+  - Yapılabilecekler: hata düzeltme, denge, içerik (görsel, müzik) ve yayın altyapısı. (Müzik 2026-12-06'da kapandı.)
   - Yeni fikirler "Bekletilenler"e yazılır ve soft launch verisiyle değerlendirilir.
 - **7.4 reddedildi:** 7.1 ile birlikte.
+- **7.2 uygulandı (2026-12-06, "Firebase kullanalım, analitiği bağla").**
+  - Çevrimiçi servis Firebase (GDD 14.3). `track()` artık `js/analytics.js` üzerinden Firebase Analytics'e gider.
+  - Reklam kişiselleştirme ve Google sinyalleri kapalı. Ayarlar'a "Kullanım verisi paylaş" anahtarı eklendi (varsayılan açık).
+  - Yakalanan hatalar kısa özetle `js_error` olayı olarak gider (oturumda en çok 5).
+  - Firebase projesi açılıp anahtarlar `js/config.js`'e yazılana kadar veri gitmez. Kurulum adımları: `docs/analitik.md`.
+- **Ses kapandı (2026-12-06):** Müzik üretimi bitti; ses konusunda yeni istişare ve içerik yok. Kilit kapsamındaki "içerik" artık yalnızca görsel.
+- **Görsel istişaresi:** Görsel kararları burada, tasarım istişaresi gibi yürütülür (Aşama 8). Üretim görsel oturumunda, her işte adet, görsel sayısı ve maliyet onayıyla.
 
 **Cevabını beklediğim kararlar**
-1. 7.2 için servis tercihin var mı? Bu soru 5.2 (bulut kaydı) ve hedef yaş ile birlikte cevaplanabilir.
+1. Firebase projesini açıp web uygulaması yapılandırmasını vermen (`docs/analitik.md`, adım 1-4).
 2. GDD bölüm 14'teki açık kararlar: hedef kitle, platform ve motor, soft launch tarihi, oyun testi.
 
 ---

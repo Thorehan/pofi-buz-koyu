@@ -1,5 +1,19 @@
 // Tüm denge değerleri burada. İleride Remote Config'ten gelecek.
 
+// Firebase (analitik, kullanıcı kararı 7.2). Değerler Firebase konsolu > Proje ayarları > Web uygulaması'ndan kopyalanır.
+// Bu değerler gizli değildir (her web sitesinde açıkça görünür); API anahtarı Google Cloud'da alan adına kısıtlanmalı.
+// apiKey boş kaldıkça analitik kapalıdır, olaylar yalnızca konsola yazılır. Kurulum: docs/analitik.md.
+export const FIREBASE = {
+  sdk: '13.4.0', // gstatic CDN sürümü
+  apiKey: '',
+  authDomain: '',
+  projectId: '',
+  storageBucket: '',
+  messagingSenderId: '',
+  appId: '',
+  measurementId: '', // G-XXXXXXX (Google Analytics bağlanınca)
+};
+
 export const TIER_LABEL = { easy: '', medium: '', hard: 'ZOR', veryhard: 'ÇOK ZOR' };
 
 export const ECON = {
