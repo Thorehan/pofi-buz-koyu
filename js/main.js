@@ -341,7 +341,7 @@ function readRunSnap() {
 function saveRunSnap() {
   if (!run || run.finished || !run.dirs.length) { clearRunSnap(); return; }
   try {
-    localStorage.setItem(RUN_KEY, JSON.stringify({ key: run.key, dirs: run.dirs, limit: run.limit, rare: run.rare || null, hintsUsed: run.hintsUsed, boosts: run.boosts || 0, at: Date.now() }));
+    localStorage.setItem(RUN_KEY, JSON.stringify({ key: run.key, dirs: run.dirs, limit: run.limit, rare: run.rare || null, hintsUsed: run.hintsUsed, boosts: run.boosts || 0, undos: run.undos || 0, extra: run.extra || 0, at: Date.now() }));
   } catch { /* yer yoksa yarım level tutulmaz */ }
 }
 function clearRunSnap() {
@@ -365,6 +365,8 @@ function replayRun(snap) {
   if (run.limit && run.moves >= run.limit) return false;
   run.hintsUsed = snap.hintsUsed || 0;
   run.boosts = snap.boosts || 0;
+  run.undos = snap.undos || 0;
+  run.extra = snap.extra || 0;
   if (snap.rare) { run.rare = snap.rare; board.rare = run.rare; }
   return true;
 }
@@ -579,11 +581,15 @@ board.onSettled = () => {
   }, 30);
 };
 
+// Analitik (istişare 4.2): levelde alınan yardım. hints: ipucu ve rota, extra: "+5 hamle" (devam ya da güçlendirici), undos: geri al.
+const helpStats = () => ({ hints: run.hintsUsed || 0, extra: run.extra || 0, undos: run.undos || 0, limit: run.limit || null });
+
 function undo() {
   if (!run || run.finished || board.anim || !run.history.length) return;
   run.route = null;
   run.st = run.history.pop();
   run.moves = Math.max(0, run.moves - 1);
+  run.undos = (run.undos || 0) + 1;
   run.dirs.pop();
   saveRunSnap();
   run.stuck = false;
@@ -670,7 +676,7 @@ function win() {
     P.stars[run.def.n] = Math.max(prev, stars);
     run.starGain = run.replay ? run.gained : stars;
     P.level = Math.max(P.level, run.def.n + 1);
-    track('level_complete', { level: run.def.n, moves: run.moves, min: run.def.min, stars });
+    track('level_complete', { level: run.def.n, moves: run.moves, min: run.def.min, stars, ...helpStats() });
   }
   // Köy buff'ları: iglo + köy bonusu yüzdesi, iskele balık başına coin, kulübe şanslı kar tanesi.
   const pct = coinBonusPct(P);
@@ -864,7 +870,7 @@ function fail() {
   if (won(run.L, run.st)) return;
   clearRunSnap();
   statAdd(run.statKey, { fails: 1 });
-  track('level_fail', { level: run.def.n, fish: popcount(run.st.fish) });
+  track('level_fail', { level: run.def.n, fish: popcount(run.st.fish), moves: run.moves, ...helpStats() });
   sfx.fail();
   const free = freeLeft('cont'), contPrice = boostPrice(BOOSTERS.find(b => b.id === 'moves5'));
   openOverlay(`
@@ -877,7 +883,7 @@ function fail() {
     <button id="fRetry" class="btn link">Baştan başla</button>`);
   $('fCoin').disabled = P.coins < contPrice;
   // Ek hamle nereden gelirse gelsin yardım sayılır (Yardımsız usta başarımı).
-  const resume = () => { statAdd(run.statKey, { extra: 1 }); run.limit += ECON.continueMoves; run.boosts = (run.boosts || 0) + 1; run.finished = false; closeOverlay(); renderHud(); };
+  const resume = () => { statAdd(run.statKey, { extra: 1 }); run.limit += ECON.continueMoves; run.extra = (run.extra || 0) + 1; run.boosts = (run.boosts || 0) + 1; run.finished = false; closeOverlay(); renderHud(); };
   if (free > 0) $('fFree').onclick = () => { P.daily.cont++; persist(); resume(); };
   if ($('fBoost')) $('fBoost').onclick = () => { P.boosters.moves5--; persist(); track('booster_used', { type: 'moves5', level: run.def.n }); resume(); };
   $('fAd').onclick = async () => { if (await showRewarded('continue')) resume(); };
@@ -1019,6 +1025,7 @@ function useBoost(kind) {
   if (kind === 'moves5') {
     if (!run.limit) return;
     run.limit += ECON.continueMoves;
+    run.extra = (run.extra || 0) + 1;
     spendBoost(kind);
     sfx.reward();
     toast(`+${ECON.continueMoves} hamle`);

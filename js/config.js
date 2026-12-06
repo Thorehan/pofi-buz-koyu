@@ -114,7 +114,7 @@ export const BUILDINGS = [
   { id: 'igloo', name: 'İglo', costs: [1, 3, 6, 27, 36], unlock: 1, styles: ['Klasik', 'Kristal', 'Kar evi'], stylePrice: 120, buff: 'coinPct', values: [0.1, 0.2, 0.3, 0.4, 0.5] },
   { id: 'pier', name: 'Balık iskelesi', costs: [2, 3, 6, 27, 36], unlock: 1, styles: ['Meşe', 'Kızıl ahşap', 'Gri taş'], stylePrice: 100, buff: 'fishCoin', values: [1, 2, 3, 4, 5] },
   { id: 'snowman', name: 'Kardan adam', costs: [2, 4, 7, 33, 42], unlock: 1, styles: ['Havuç burunlu', 'Atkılı', 'Silindir şapkalı'], stylePrice: 100, buff: 'hardMoves', values: [1, 2, 3, 3, 4] },
-  { id: 'cocoa', name: 'Kakao standı', costs: [2, 4, 7, 33, 42], unlock: 1, styles: ['Tenteli', 'Kulübe', 'Karavan'], stylePrice: 120, buff: 'cocoa', values: [4, 8, 12, 16, 20] },
+  { id: 'cocoa', name: 'Kakao standı', costs: [2, 4, 7, 33, 42], unlock: 1, styles: ['Tenteli', 'Kulübe', 'Karavan'], stylePrice: 120, buff: 'cocoa', values: [1, 2, 3, 4, 5] },
   { id: 'lights', name: 'Fener dizisi', costs: [3, 4, 7, 33, 42], unlock: 1, styles: ['Sıcak sarı', 'Renkli', 'Buz mavisi'], stylePrice: 120, buff: 'freeHints', values: [1, 2, 3, 4, 5] },
   { id: 'tree', name: 'Çam ağacı', costs: [3, 5, 8, 36, 48], unlock: 1, styles: ['Sade', 'Süslü', 'Karlı'], stylePrice: 120, buff: 'dailyPct', values: [0.25, 0.5, 1, 1.5, 2] },
   { id: 'rink', name: 'Buz pisti', costs: [3, 5, 8, 36, 48], unlock: 1, styles: ['Buz', 'Gökkuşağı', 'Gece'], stylePrice: 150, buff: 'x5', base: 10, values: [14, 18, 22, 26, 30] },

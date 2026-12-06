@@ -294,8 +294,36 @@ Değerler ortanca.
 
 **Köy tamamlanınca (istişare 3.2):** kazanılan her kar tanesi `FLAKE_COIN` (10) coin olarak gelir. Coin dengesine etkisi: level başına yaklaşık +20 coin (~2 kar tanesi). Pazar ve tüccar kar tanesi satmaz. "Yapı kur" günlük görevi yalnızca o gün bir yükseltmeye yetecek kar tanesi varsa çıkar.
 
+## 11. Kakao üretimi ¼'üne indi (2026-12-06)
+
+**Sorun (ölçüm, `tools/ekonomi-sim.mjs`):**
+- Coin gelirinin %70'i kakao standından geliyordu. Tam stant günde 11.520 coin satıyordu; level geliri ise günde ~1.500 coin.
+- Bütün tek seferlik coin harcamaları (~124.000) reklamsız oyuncuda 15. günde bitiyordu.
+- Coin oyundan koptuğu için ödüllü reklamların ve coin ödüllerinin değeri erken düşüyordu.
+- Tasarım istişaresi öneri 4.1.
+
+**Değişiklik:**
+- `BUILDINGS` içinde kakao standının `values` dizisi (saatte fincan) `[4, 8, 12, 16, 20]` → `[1, 2, 3, 4, 5]` oldu.
+- Fincan fiyatı, tarifler, yolcu teknesi (+%), gözlem noktası (birikim saati) ve sipariş ödülü aynı kaldı.
+
+**Sonuç** (reklamsız; günde 15 level, %80 üç yıldız):
+
+| | Önce | Sonra |
+|---|---|---|
+| Geç oyunda günlük kakao satışı | 11.520 coin | 2.880 coin |
+| 1000 levelde kakao payı | %70 | %37 |
+| Bütün tek seferlik harcamalar karşılanıyor | 225. level (15. gün) | 360. level (24. gün) |
+| Reklamlı oyuncuda aynı nokta | 135. level (9. gün) | 204. level (14. gün) |
+
+**Yan etkiler:**
+- Siparişler: en küçük kakao siparişi 4 fincan. Lv1 stantın sınırı 8 fincan (saatte 1 × 8 saat), yani sipariş hâlâ karşılanabiliyor.
+- Festival: kakaodan gelen puan azalır. Balık ve coin bağışı aynı kaldığı için aşamalara ulaşılabiliyor.
+
+**Geri almak ya da ayarlamak için:** `values` dizisini değiştir. Etkisini önceden görmek için: `node tools/ekonomi-sim.mjs --kakao X`. Çarpan, o anki config üzerine uygulanır.
+
 ## Denge günlüğü
 
+- **2026-12-06:** Kakao üretimi ¼'üne indi; kakao coin gelirinin %70'i yerine %37'si (bölüm 11). Level analitiğine ipucu, "+5 hamle" ve geri al sayısı eklendi (istişare 4.2).
 - **2026-12-06:** Köy tamamlanınca kar tanesi 10 coin olarak gelir (`FLAKE_COIN`); takas kapanır (bölüm 10).
 - **2026-12-06:** Yapıların 4-5. seviye maliyetleri ×3; köy ~257. yerine ~578. levelde tamamlanıyor, erken tempo aynı (bölüm 10).
 - **2026-12-06:** 1-135 tanıtım dönemi dengelendi; tanıtım levelleri ve kolaylar tuzaksız (bölüm 9). İlk açılışta günlük ödül penceresi 4. levele ertelendi (`DAILY_POPUP_FROM`).

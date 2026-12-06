@@ -34,7 +34,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 1 | Temel oynanış | 1.2 karar verildi ve uygulandı; 1.1 (oyun testi) cevap bekliyor |
 | 2 | Öğrenme eğrisi ve ilk saat | 2.1 ve 2.2 karar verildi ve uygulandı; 2.3-2.5 oyun testine bağlı |
 | 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
-| 4 | Ekonomi ve para kazanma | Bulgular yazıldı; 4.1 ve 4.2 karar, iş modeli sorusu cevap bekliyor |
+| 4 | Ekonomi ve para kazanma | 4.1 ve 4.2 uygulandı; iş modeli sorusu cevap bekliyor (4.3, 4.4 ona bağlı) |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | sırada; Aşama 0 cevaplarına bağlı (yaş, platform) |
 | 6 | Sunum: görsel, ses, arayüz, performans | sırada |
 | 7 | Kapsam kilidi ve GDD v1.0 | en son |
@@ -429,10 +429,20 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 - ×0,25'te reklamlı oyuncu bu noktaya 204. levelde (14. gün) ulaşıyor.
 - ×0'ı önermiyorum: kakao köyün canlı bir parçası, siparişlere ve festivale fincan veriyor.
 
-**Cevabını beklediğim kararlar**
-1. 4.1 kabul mü, kabulse hangi çarpan (×0,25 / ×0,5)?
-2. 4.2 kabul mü?
-3. **İş modeli (Aşama 0'dan, artık belirleyici):** oyun nasıl para kazanacak?
+**Kararlar**
+- **4.1 kabul edildi (2026-12-06), ×0,25 uygulandı.**
+  - Kakao standının saatlik üretimi artık `[1, 2, 3, 4, 5]`.
+  - Kakaonun coin payı %70'ten %37'ye indi.
+  - Tek seferlik harcamalar reklamsız oyuncuda 225. yerine 360. levelde (24. gün) karşılanıyor.
+  - En küçük sipariş (4 fincan) Lv1 stantla karşılanabiliyor (stant sınırı 8).
+  - Ayrıntı: `docs/denge/denge-rehberi.md` bölüm 11.
+- **4.2 kabul edildi (2026-12-06) ve uygulandı.**
+  - `level_complete` ve `level_fail` olayları artık şunları da yazıyor: `hints` (ipucu ve rota), `extra` ("+5 hamle", devam ya da güçlendirici), `undos` (geri al), `limit` (o anki hamle sınırı).
+  - `level_fail` olayı ayrıca `moves` (yapılan hamle) yazıyor.
+  - Bu sayaçlar yarıda kalan level kaydına da yazılıyor; oyuncu leveli sonra sürdürse de kaybolmuyor.
+
+**Cevabını beklediğim karar**
+1. **İş modeli (Aşama 0'dan, artık belirleyici):** oyun nasıl para kazanacak?
    - Yalnızca ödüllü reklam.
    - Ödüllü reklam ve gerçek para paketleri (VIP, başlangıç paketi vb.).
    - Ücretli oyun.
