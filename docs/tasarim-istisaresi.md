@@ -36,7 +36,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
 | 4 | Ekonomi ve para kazanma | **Bitti:** 4.1, 4.2, 4.3, 4.7-4.9 uygulandı; ödeme altyapısı yayın kararlarıyla; hedef pazar ve yaş cevap bekliyor |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | 5.3 uygulandı; 5.1 ve yayın kararları (5.2, 5.5) cevap bekliyor |
-| 6 | Sunum: görsel, ses, arayüz, performans | sırada |
+| 6 | Sunum: görsel, ses, arayüz, performans | Bulgular yazıldı; 6.1-6.4 cevap bekliyor |
 | 7 | Kapsam kilidi ve GDD v1.0 | en son |
 
 ---
@@ -595,12 +595,85 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 
 ---
 
+## Aşama 6 — Sunum: görsel, ses, arayüz, performans
+
+**Bakılanlar.**
+- Dosya boyutları ve görsel envanteri (`assets/`).
+- Müzik ayarı (`MUSIC`, `js/config.js`), parça süreleri ve ses efektleri (`js/sound.js`).
+- Tarayıcıda 375×812 telefon boyutunda ana sayfa, oyun, köy, mağaza ve ayarlar ekranları. Ölçülenler: dokunma alanları ve 12 pikselden küçük yazılar.
+- Kare başına işlem süresi ve bellek. Masaüstü işlemcide ölçüldü. Gerçek telefon ölçümü oyun testine (1.1) kalıyor.
+
+**Bulgular**
+
+1. **Oyun müziği 1000 levelde iki parça.**
+   - 1-60. levellerde `game_glacier` (2 dk 26 sn) çalıyor.
+   - 61. levelden 1000'e kadar yalnızca `game_ramp` (1 dk 29 sn) çalıyor. Günde 15 level oynayan oyuncu aynı 89 saniyelik döngüyü saatlerce dinler.
+   - Köy gündüz müziği de kısa (59 sn), ama gece müziğiyle sırayla çalıyor.
+   - Müzik listesinde eksik kalanlar: `game_aurora` (136+), `game_hard`, `daily_puzzle`, 4 etkinlik teması, 2 jingle (`jingle_levelup`, `jingle_fail`) ve Funday açılış sesi.
+   - Uzun oturumlu bulmaca oyunlarında tekrar eden kısa müzik, oyuncunun müziği kapatmasının en olağan sebebidir.
+2. **Yazı tipleri Google'ın sunucusundan geliyor.**
+   - Fredoka ve gazetedeki Playfair Display her açılışta `fonts.googleapis.com` üzerinden yükleniyor.
+   - Servis çalışanı başka sitelerden gelen dosyaları önbelleğe almıyor (`sw.js`). Uçak modunda oyun sistem yazı tipiyle açılıyor ve görünüm değişiyor.
+   - Her açılışta oyuncunun IP adresi Google'a gidiyor. Avrupa'da bu, Google Fonts yüzünden dava konusu olmuş bir durum. Çocuk kitlesi seçilirse kurallar daha da sıkı.
+   - İki yazı tipinin lisansı (SIL OFL) oyunun içine koymaya izin veriyor.
+3. **Ayarlarda oyuncuya görünen test öğeleri var.**
+   - **"Yeni görseller (test)":** Kapatılırsa oyun kodla çizilen eski görsellere döner; oyuncuya bozuk görünür.
+   - **"Oynanış verisi (level istatistikleri)":** Test için dosya indiriyor.
+   - **"Hata kaydı":** Destek için faydalı, ama adı teknik.
+4. **Dokunma alanları neredeyse yeterli.**
+   - Apple 44, Google 48 birim öneriyor.
+   - Oyundaki bütün düğmeler bu sınırın üstünde. Ayar anahtarları satırın tamamıyla seçilebiliyor; sorun yok.
+   - Sınırın biraz altında kalanlar:
+     - oyundaki geri düğmesi: 42
+     - mağaza fiyat düğmeleri ve ücretsiz coin: 42 yükseklik
+     - köy sekmeleri ve köy adı düzenleme: 40
+     - ana sayfadaki gazete şeridi: 42
+     - ayarlardaki ad kutusu: 40
+   - 12 pikselden küçük yazı yalnızca iki etikette var (11 piksel "LEVEL" ve süre etiketi).
+5. **Performans iyi; değişiklik gerekmiyor.**
+   - Kare başına çizim süresi ortalama: ana sayfa 0,5 ms, oyun 0,6 ms, köy 0,8 ms. Köyde en kötü %5'lik dilim 1,2 ms.
+   - Orta seviye bir telefon 4-6 kat yavaş olsa bile 16 ms'lik kare süresinin çok altında kalır.
+   - Kod belleği 4 MB.
+   - Bu ekranlar için ilk açılışta yaklaşık 5,3 MB indiriliyor: 127 dosya, 67'si görsel. Sonraki açılışlar önbellekten geliyor.
+   - Toplam boyut: görseller 15 MB, müzik 8 MB. Mağaza paketi için sorun değil.
+6. **Görsel eksikleri zaten listede.**
+   - 28 etkinlik teması (5.1).
+   - Kâşif beresi (istendi). Gelene kadar kodla çizilen yedek görünüyor.
+   - Geniş köy zemini (bekletiliyor).
+   - Diğer bütün şapkaların görseli var. Uygulama simgesi var (192, 512, maskable, Apple 180).
+   - Mağaza sayfası için ekran görüntüleri, öne çıkan görsel (1024×500) ve tanıtım videosu henüz yok. Bunlar yayın işleri.
+7. **Ses efektleri tutarlı.**
+   - 25 efekt kodla üretiliyor (dosya yok, boyut sıfır). Hepsi aynı yumuşak çan ve ton ailesinden.
+   - "Hareketi azalt" ayarı var ve oyuncu seçmediyse cihaz ayarına uyuyor. Konfeti ve parçacıklar bu ayara uyuyor.
+
+**Öneriler**
+
+| # | Öneri | Sınıf | Neden |
+|---|---|---|---|
+| 6.1 | **Oyun müziğini çoğaltmak.** (a) Hemen ve ücretsiz: 61. levelden sonra iki oyun parçası her oturumda sırayla çalsın, yalnızca `game_ramp` değil. (b) Sonra: Mustafa'dan eksik listedeki 2 oyun parçası istensin (`game_aurora`, `game_hard`); 136+ bölgelerine dağıtılsın. | **P1** (b), **P2** (a) | Oyuncunun en çok vakit geçirdiği yer level ekranı (filtre 1, 6). (a) tek satırlık ayar. Risk: glacier parçası ilk 60 levelin "tanıtım" havasını taşıyorsa erken levellere özgülüğü azalır. |
+| 6.2 | **Yazı tiplerini oyunun içine almak.** Fredoka (4 kalınlık) ve Playfair Display (2 kalınlık), yalnızca Latin ve Türkçe karakterler. Toplam ~100-150 KB `woff2`. Önbellek listesine eklenir, Google bağlantısı kalkar. | **P1** (yayından önce) | Çevrimdışı açılışta görünüm bozulmasın (filtre 1). Gizlilik ve çocuk kitlesi kuralları (filtre 9). Maliyet düşük. Yazı tipi dosyalarının indirilmesi için onayın gerekiyor. |
+| 6.3 | **Ayarlardaki test öğelerini ayıklamak.** "Yeni görseller (test)" ve "Oynanış verisi" gizli test paneline taşınsın. "Hata kaydı" oyuncu için "Sorun bildir" adıyla kalsın. | **P2** | Oyuncuya bozuk görünüm seçeneği sunulmasın (filtre 6). Kod değişikliği küçük; test aracı kaybolmaz. |
+| 6.4 | **Dokunma alanlarını en az 44'e çıkarmak.** Yalnızca CSS'te `min-height` ve geri düğmesinin boyutu değişir. | **P3** | Fark 2-4 piksel. Küçük çocuk elleri için yararlı olabilir (hedef yaş cevabı). Yerleşimi kaydırma riski az ama ekran ekran bakılmalı. |
+| 6.5 | Görsel sıkıştırma ya da kodu paketleme (build adımı) | **Red** | Ölçülen bir sorun yok (filtre 8). Projeye bir derleme adımı ekler ve "derlemesiz" yapıyı bozar. Mağaza paketi büyüklüğü sorun olursa tekrar bakılır. |
+| 6.6 | Yazı boyutu ayarı, karanlık mod | **Red** | Küçük yazı neredeyse yok. Karanlık mod bütün görsellerin ikinci bir sürümünü ister; maliyet değerine değmez (filtre 7). |
+| 6.7 | Geniş köy zemini görseli | **Bekletilen (P3)** | Köy bugün düzgün görünüyor. 3.4 (köyü büyütmek) ile birlikte ele alınır. |
+
+**Değişiklik önermediklerim:** performans, ses efektleri, "hareketi azalt", ayar anahtarları, uygulama simgesi.
+
+**Cevabını beklediğim kararlar**
+1. 6.1 (a) uygulansın mı? Mustafa'dan 2 oyun parçası istensin mi?
+2. 6.2: Yazı tipi dosyalarını Google Fonts'tan indirip oyunun içine koyayım mı? Dosyalar ücretsiz ve OFL lisanslı.
+3. 6.3 ve 6.4 uygulansın mı?
+4. Mağaza görselleri (ekran görüntüleri, öne çıkan görsel, video), yayın kararlarıyla birlikte Aşama 7'de mi ele alınsın?
+
+---
+
 ## Bekletilenler
 
 - **Öneri 1.3 (500 sonrası yeni mekanik):** P3, soft launch verisinden sonra.
 
 - **1000 sonrası içerik:** K1 (`docs/tasarim-durumu.md`) ve öneri 1.3. Soft launch verisinden sonra.
-- **Geniş Buzul Koyu zemini ve köy büyüme görselleri:** görsel oturumunda, maliyet onayıyla. Aşama 6'da değerlendirilecek.
+- **Geniş Buzul Koyu zemini ve köy büyüme görselleri (6.7):** P3, öneri 3.4 ile birlikte. Görsel oturumunda, maliyet onayıyla.
 - **Öneri 3.3 (kardan adam / deniz feneri etkileri):** `level_fail` verisinden sonra, Aşama 4'te.
 - **Öneri 3.4 (köyü yeni bölgeyle büyütmek):** K1 ile birlikte, soft launch'tan sonra.
 - **Öneri 4.10 (kar tanesi paketleri) ve 4.11 (sezon kartı):** Soft launch verisinden sonra.
