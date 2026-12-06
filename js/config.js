@@ -8,7 +8,7 @@ export const ECON = {
   hintBase: 50, // tek ipucu: gün içinde her alımda 2 katı (50, 100, 200, 400…), gün dönünce baştan
   hintGameMult: 1.5, // oyun içinden almak mağazadan bu kadar pahalı
   hintGamePack5: 300, // oyun içi 5'li paket (mağazada hintPack5Cost)
-  hintAdAmount: 10, // ödüllü reklam bu kadar ipucu verir
+  hintAdAmount: 3, // ödüllü reklam bu kadar ipucu verir (10'du; istişare 4.3, 2026-12-06: ipucu paketlerine yer açar)
 
   continueMoves: 5,
   startCoins: 100,
@@ -51,6 +51,20 @@ export const COCOA = {
 export const ADS = {
   rewardedSec: 3, // simülasyon süresi
   noThanksDelayMs: 1500,
+};
+
+// Gerçek para paketleri (tasarım istişaresi 4.7-4.9, 2026-12-06). price: mağaza fiyat basamağı (USD); mağaza yerel
+// fiyata çevirir. live false iken satın alma kapalı; test panelinden "Test satın alma" açılabilir (js/iap.js).
+// vip: bütün ödüllü reklam ödülleri reklamsız gelir. once: tek seferlik. fromLevel: mağazada bu levelden sonra görünür.
+export const IAP = {
+  live: false,
+  products: [
+    { id: 'vip', kind: 'vip', price: '$3.99', name: 'VIP · Reklamsız ödüller', text: 'Reklam izlemeden bütün ödülleri doğrudan al. Tek seferlik.', once: true },
+    { id: 'starter', kind: 'bundle', price: '$1.99', name: 'Başlangıç paketi', text: '20 ipucu, 15 kar tanesi ve yalnızca bu pakette olan Kâşif beresi. Tek seferlik.', reward: { hints: 20, flakes: 15, hat: 'explorer' }, once: true, fromLevel: 20 },
+    { id: 'hints25', kind: 'bundle', price: '$0.99', name: 'İpucu kesesi', text: '25 ipucu', reward: { hints: 25 } },
+    { id: 'hints80', kind: 'bundle', price: '$2.99', name: 'İpucu sandığı', text: '80 ipucu', reward: { hints: 80 } },
+    { id: 'hints200', kind: 'bundle', price: '$5.99', name: 'İpucu hazinesi', text: '200 ipucu', reward: { hints: 200 } },
+  ],
 };
 
 export const MULT_ZONES = [
@@ -645,6 +659,8 @@ export const WARDROBE = {
     { id: 'bearears', name: 'Ayı kulaklı bere', price: 0, event: 'polarbear' },
     { id: 'tulip', name: 'Lale şapkası', price: 0, event: 'spring' },
     { id: 'eggshell', name: 'Yumurta kabuğu', price: 0, event: 'eggs' },
+    // yalnızca gerçek para paketinde (iap: paket kimliği, IAP.products)
+    { id: 'explorer', name: 'Kâşif beresi', price: 0, iap: 'starter' },
     // gezgin tüccarın getirdikleri (merchant: tüccardaki fiyat)
     { id: 'captain', name: 'Kaptan şapkası', price: 0, merchant: 3000 },
     { id: 'furcap', name: 'Kürk kalpak', price: 0, merchant: 2500 },

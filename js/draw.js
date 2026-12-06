@@ -26,7 +26,7 @@ const SCARF = { red: '#e5484d', blue: '#3d7bd9', green: '#3fae5a', yellow: '#f5b
 // Kıyafet boyası (gardırop): outfit.hatDye / outfit.scarfDye bir COLORS kimliği. Görselde yalnızca renkli kısım boyanır.
 const dyeHex = id => (id ? COLORS.find(c => c.id === id)?.hex || null : null);
 // Görseli olmayan tüccar şapkaları için kod çiziminde renk
-const HAT_FALLBACK = { captain: '#1d3557', furcap: '#8e5a2b', pompom: '#e5484d', icehelm: '#9fd3ff', beret: '#8f5bd6', flowercrown: '#ff95b2' };
+const HAT_FALLBACK = { explorer: '#f08a24', captain: '#1d3557', furcap: '#8e5a2b', pompom: '#e5484d', icehelm: '#9fd3ff', beret: '#8f5bd6', flowercrown: '#ff95b2' };
 
 // Pofi: (x, y) ayakların ortası, size ≈ boy. o: { face: -1|0|1, lean, squash, blink, outfit, wave }
 export function drawPofi(ctx, x, y, size, o = {}) {

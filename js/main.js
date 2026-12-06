@@ -1,4 +1,4 @@
-import { clockShift, setDev, shiftText } from './clock.js'; // önce yüklenir: test saati kayması varsa bütün modüller onu görür
+import { clockShift, setDev, shiftText, devState } from './clock.js'; // önce yüklenir: test saati kayması varsa bütün modüller onu görür
 import { setErrContext, errList, errText, clearErrors, logError } from './errlog.js'; // önce yüklenir: açılış hataları da yakalanır
 import { parseLevel, simulate, solve, won, generateLevel, starsFor, T, tileOf } from './engine.js';
 import { BoardView, paintTile } from './board.js';
@@ -27,13 +27,14 @@ import { ek } from './tr.js';
 import { applyMotion, osPrefersReduced } from './motion.js';
 import { watchUpdates } from './update.js';
 import { showRewarded, track } from './ads.js';
+import { purchase, iapOpen } from './iap.js';
 import {
   ECON, ADS, TIER_LABEL, MULT_ZONES, INTRO, DAILY_REWARDS, DAILY_PUZZLE, DAILY_POPUP_FROM, WARDROBE, EVENT_TRACK, EVENT_SHOP, EVENT_LEVELS, EVENT_TOKENS, EVENT_BONUS, EVENT_PRIZE_FALLBACK, GUEST_TASKS, GUEST_REWARD, VISIT_GIFT,
   STAR_CHEST, REPLAY, MAP_REGIONS, STORY, ACHIEVEMENTS, ACH_REWARD, DAILY_QUESTS, QUEST_REWARD, QUEST_CHEST, MASTER_LEVELS, MASTER_REWARD, BOOSTERS, ACTIVE_BOOSTERS, WHISTLE_MOVES, FISH_SETS, ALBUM,
   BUILDINGS, BUFF_TEXT, VILLAGE_LEVELS, COLORS, COLOR_PRICE, COCOA, DISTRICTS, INTERIOR,
   VILLAGERS, VILLAGE_PHASES, VILLAGER_LINES, DAILY_TASKS, TASK_REWARD, FRIEND, VILLAGER_LIFE, DECOR_ITEMS, DECOR_SLOTS,
   VILLAGE_RENAME_PRICE, VILLAGE_NAME_MAX, VILLAGE_NAME_IDEAS,
-  SIDE_LEVELS, SIDE_REWARD, GOALS, ORDERS, FESTIVAL, PIER_CATCH, AWAY_MIN, MUSIC, FLAKE_TRADE, MERCHANT, PET, PET_TOYS, PROJECTS, PROJECT_STAGES, PROJECT_STEPS, GAZETTE, RIDDLES, DYE_PRICE, EMOTES, PRICE_RAMP, FLAKE_COIN,
+  SIDE_LEVELS, SIDE_REWARD, GOALS, ORDERS, FESTIVAL, PIER_CATCH, AWAY_MIN, MUSIC, FLAKE_TRADE, MERCHANT, PET, PET_TOYS, PROJECTS, PROJECT_STAGES, PROJECT_STEPS, GAZETTE, RIDDLES, DYE_PRICE, EMOTES, PRICE_RAMP, FLAKE_COIN, IAP,
 } from './config.js';
 import { sfx, unlock, configure as configureSound, setAmbient, setMusic, playJingle, preloadJingle } from './sound.js';
 
@@ -149,7 +150,14 @@ function upgradeHint() {
   const s = suggestion(P);
   return s && s.lv > 0 && P.flakes >= s.cost ? [s.b.id] : [];
 }
+// Ödüllü reklam; VIP (gerçek para) varsa reklamsız onaylanır.
+function rewarded(placement) {
+  if (P.vip) { track('rv_vip', { placement }); return Promise.resolve(true); }
+  return showRewarded(placement);
+}
+
 function updateWallet() {
+  document.body.classList.toggle('vip', !!P.vip);
   $('coins').textContent = P.coins;
   $('flakes').textContent = P.flakes;
   $('playLevel').textContent = P.level;
@@ -848,7 +856,7 @@ function showResult(stars, base, flakes, notes, flakeCoins = false) {
     const m = multAt(zones, pos);
     $('btnMult').disabled = true;
     $('btnNoThanks').disabled = true;
-    const ok = await showRewarded('level_end_multiplier');
+    const ok = await rewarded('level_end_multiplier');
     track('multiplier_result', { mult: m, watched: ok });
     if (ok) sfx.reward();
     claim(ok ? base * m : base);
@@ -886,7 +894,7 @@ function fail() {
   const resume = () => { statAdd(run.statKey, { extra: 1 }); run.limit += ECON.continueMoves; run.extra = (run.extra || 0) + 1; run.boosts = (run.boosts || 0) + 1; run.finished = false; closeOverlay(); renderHud(); };
   if (free > 0) $('fFree').onclick = () => { P.daily.cont++; persist(); resume(); };
   if ($('fBoost')) $('fBoost').onclick = () => { P.boosters.moves5--; persist(); track('booster_used', { type: 'moves5', level: run.def.n }); resume(); };
-  $('fAd').onclick = async () => { if (await showRewarded('continue')) resume(); };
+  $('fAd').onclick = async () => { if (await rewarded('continue')) resume(); };
   $('fCoin').onclick = () => { P.coins -= contPrice; rampUp('moves5'); persist(); resume(); };
   $('fRetry').onclick = () => { closeOverlay(); restartRun(); };
 }
@@ -995,7 +1003,7 @@ function showBoostBar() {
   });
   bar.querySelectorAll('[data-ad]').forEach(btn => {
     btn.onclick = async () => {
-      if (!(await showRewarded('booster'))) return;
+      if (!(await rewarded('booster'))) return;
       P.boosters[btn.dataset.ad] = (P.boosters[btn.dataset.ad] || 0) + 1;
       persist();
       renderHud();
@@ -1091,7 +1099,7 @@ function showHintBar() {
   const done = n => { bar.classList.add('hidden'); toast(`+${n} ipucu`); useHint(); };
   bar.querySelector('.hb-x').onclick = () => bar.classList.add('hidden');
   $('hbAd').onclick = async () => {
-    if (!(await showRewarded('free_hint'))) return;
+    if (!(await rewarded('free_hint'))) return;
     P.hints += ECON.hintAdAmount;
     persist();
     done(ECON.hintAdAmount);
@@ -1749,7 +1757,7 @@ function celebrateVillage() {
     renderVillage();
     if (P.vlClaimed < villageLevel(P)) setTimeout(celebrateVillage, 400);
   };
-  if (r.coins) $('vlAd').onclick = async () => take((await showRewarded('village_level_x2')) ? 2 : 1);
+  if (r.coins) $('vlAd').onclick = async () => take((await rewarded('village_level_x2')) ? 2 : 1);
   $('vlTake').onclick = () => take(1);
 }
 
@@ -1825,7 +1833,7 @@ function renderWardrobe() {
   const sorted = [...items.filter(it => owned.includes(it.id)), ...items.filter(it => !owned.includes(it.id))];
   $('wardrobeList').innerHTML = sorted.map(it => {
     const on = P.outfit[wardrobeCat] === it.id, have = owned.includes(it.id), sel = wardrobeDraft === it.id;
-    const label = on ? 'Giyili' : have ? 'Sahip' : it.reward ? `Köy Lv${it.reward}` : it.event ? 'Etkinlik' : it.merchant ? 'Gezgin tüccar' : `${coinIco}${discounted(P, it.price)}`;
+    const label = on ? 'Giyili' : have ? 'Sahip' : it.reward ? `Köy Lv${it.reward}` : it.event ? 'Etkinlik' : it.merchant ? 'Gezgin tüccar' : it.iap ? 'Paket' : `${coinIco}${discounted(P, it.price)}`;
     return `<button class="w-item${on ? ' on' : ''}${sel ? ' sel' : ''}${have ? '' : ' locked'}" data-w="${it.id}"><canvas></canvas><span>${it.name}</span><span class="price">${label}</span></button>`;
   }).join('');
   $('wardrobeList').querySelectorAll('[data-w]').forEach(btn => {
@@ -1845,6 +1853,7 @@ function renderWardrobe() {
     : it.reward ? `<button class="btn primary" disabled>Köy Lv${it.reward} ödülü</button>`
     : it.event ? `<button class="btn primary" disabled>Haftalık etkinlik ödülü</button>`
     : it.merchant ? `<button class="btn primary" disabled>Gezgin tüccar getirir</button>`
+    : it.iap ? `<button class="btn primary" disabled>Başlangıç paketinde</button>`
     : `<button id="wBuy" class="btn primary" ${P.coins < price ? 'disabled' : ''}>${P.coins < price ? 'Yetersiz · ' : 'Al ve giy · '}${coinIco}${price}</button>`;
   $('wardrobeAction').innerHTML = `<button id="wCancel" class="btn link">Vazgeç</button>${btn}`;
   $('wCancel').onclick = () => { wardrobeDraft = null; renderWardrobe(); };
@@ -3019,6 +3028,25 @@ function freeCoinsLeft() {
   return P.freeCoinDay === today() ? ECON.freeCoinPerDay - P.freeCoinCount : ECON.freeCoinPerDay;
 }
 
+// Gerçek para paketleri: VIP her zaman; başlangıç paketi fromLevel'den sonra ve alınana kadar; ipucu paketleri her zaman.
+const shopProducts = () => IAP.products.filter(p => (p.kind === 'vip' || !p.once || !P.purchases.includes(p.id)) && P.level >= (p.fromLevel || 0));
+function grantProduct(p) {
+  if (p.once && !P.purchases.includes(p.id)) P.purchases.push(p.id);
+  let msg;
+  if (p.kind === 'vip') { P.vip = true; msg = 'VIP aktif: ödüller artık reklamsız geliyor'; }
+  else {
+    const r = p.reward, got = rewardText({ hints: r.hints, flakes: r.flakes });
+    giveReward({ hints: r.hints, flakes: r.flakes });
+    if (r.hat && !P.owned.hat.includes(r.hat)) P.owned.hat.push(r.hat);
+    msg = `${p.name}: +${got}${r.hat ? ` ve ${WARDROBE.hat.find(h => h.id === r.hat).name}` : ''}`;
+  }
+  persist();
+  sfx.reward();
+  updateWallet();
+  renderShop();
+  toast(msg, 2800);
+}
+
 function renderShop() {
   const left = freeCoinsLeft();
   const item = (icon, title, sub, button) =>
@@ -3035,15 +3063,14 @@ function renderShop() {
     ...ACTIVE_BOOSTERS.map(b => item(['boost', boostIcon(b)], b.name, `${b.text} · elinde ${P.boosters[b.id] || 0} · bugün aldıkça pahalanır`,
       `<button class="btn green" data-boost="${b.id}" ${P.coins < boostPrice(b, false) ? 'disabled' : ''}>${coinIco}${boostPrice(b, false)}</button>`)),
     '<h3>Paketler</h3>',
-    item(['noads', 'VIP'], 'Reklamsız ödüller', 'Ödüllü reklam izlemeden x2 ödülleri ve çarpanı doğrudan al',
-      '<button class="btn secondary" data-iap="vip">$3.99</button>'),
-    item(['starter', '★'], 'Başlangıç paketi', '1000 coin + 5 ipucu + taç',
-      '<button class="btn secondary" data-iap="starter">$1.99</button>'),
+    ...shopProducts().map(p => item(p.kind === 'vip' ? ['noads', 'VIP'] : p.id === 'starter' ? ['starter', '★'] : ['hint', `${ui('hint')}<small>×${p.reward.hints}</small>`], p.name,
+      p.kind === 'vip' && P.vip ? 'Aktif · reklamlı ödüller artık reklamsız geliyor' : p.text,
+      p.kind === 'vip' && P.vip ? '<span class="check">✓</span>' : `<button class="btn secondary" data-iap="${p.id}">${p.price}</button>`)),
   ].join('');
 
   $('btnFreeCoin').onclick = async () => {
     if (freeCoinsLeft() <= 0) return;
-    if (!(await showRewarded('shop_free_coins'))) return;
+    if (!(await rewarded('shop_free_coins'))) return;
     if (P.freeCoinDay !== today()) { P.freeCoinDay = today(); P.freeCoinCount = 0; }
     P.freeCoinCount++;
     P.coins += ECON.freeCoinAmount;
@@ -3077,7 +3104,12 @@ function renderShop() {
     };
   });
   $('shopList').querySelectorAll('[data-iap]').forEach(b => {
-    b.onclick = () => { track('iap_click', { item: b.dataset.iap }); toast('Mağaza satın alımları yakında açılacak'); };
+    b.onclick = async () => {
+      const p = IAP.products.find(x => x.id === b.dataset.iap);
+      track('iap_click', { item: p.id });
+      if (!iapOpen()) { toast('Mağaza satın alımları yakında açılacak'); return; }
+      if (await purchase(p)) grantProduct(p);
+    };
   });
 }
 
@@ -3137,7 +3169,7 @@ function showDailyReward() {
     toast(`Gün ${st.day} ödülü alındı${mult > 1 ? ' · x2' : ''}`);
     setTimeout(showAway, 500);
   };
-  $('drAd').onclick = async () => take((await showRewarded('daily_reward_x2')) ? 2 : 1);
+  $('drAd').onclick = async () => take((await rewarded('daily_reward_x2')) ? 2 : 1);
   $('drTake').onclick = () => take(1);
 }
 
@@ -3980,6 +4012,9 @@ function showDevPanel() {
       <div class="dev-row">${[['+1 saat', 36e5], ['+6 saat', 216e5], ['+1 gün', 864e5], ['+7 gün', 6048e5]].map(([t, ms]) => `<button class="btn secondary" data-shift="${ms}">${t}</button>`).join('')}</div>
       <div class="dev-row"><button id="dvClock0" class="btn secondary" ${clockShift ? '' : 'disabled'}>Gerçek saate dön</button></div>
       <small>Günlük ödül, sipariş, festival, tüccar, gece/gündüz ve kakao birikimi bu saate göre çalışır. Değişince oyun yenilenir.</small></div>
+    <div class="dev-sec"><b>Satın alma</b><small>Test satın alma ${devState.iapTest ? 'açık' : 'kapalı'} · VIP ${P.vip ? 'var' : 'yok'}</small>
+      <div class="dev-row"><button id="dvIap" class="btn secondary">Test satın almayı ${devState.iapTest ? 'kapat' : 'aç'}</button><button id="dvVip" class="btn secondary" ${P.vip || P.purchases.length ? '' : 'disabled'}>Satın alımları sil</button></div>
+      <small>Açıkken mağazadaki paketler para almadan verilir. Yalnızca bu cihazda.</small></div>
     <div class="dev-sec"><b>Kayıt</b><div class="dev-row"><button id="dvReset" class="btn secondary">Kaydı sıfırla…</button></div></div>
     <button id="dvClose" class="btn link">Kapat</button>`, 'dev');
   const lv = () => Math.max(1, Math.min(1000, Math.floor(+$('dvLevel').value || 0)));
@@ -3988,6 +4023,8 @@ function showDevPanel() {
   $('overlayCard').querySelectorAll('[data-shift]').forEach(b => { b.onclick = () => { setDev({ shift: clockShift + +b.dataset.shift }); persist(); location.reload(); }; });
   $('dvClock0').onclick = () => { setDev({ shift: 0 }); persist(); location.reload(); };
   $('dvReset').onclick = () => $('btnReset').click();
+  $('dvIap').onclick = () => { setDev({ iapTest: !devState.iapTest }); showDevPanel(); };
+  $('dvVip').onclick = () => { P.vip = false; P.purchases = []; persist(); updateWallet(); showDevPanel(); };
   $('dvClose').onclick = closeOverlay;
 }
 
@@ -4262,7 +4299,7 @@ $('mapScroll').addEventListener('click', mapTap);
 $('btnShare').onclick = shareVillage;
 $('btnVisit').onclick = askVisit;
 $('btnVisitBack').onclick = leaveVisit;
-$('btnCocoa2').onclick = async () => { if (await showRewarded('cocoa_x2')) sellCocoa(2); };
+$('btnCocoa2').onclick = async () => { if (await rewarded('cocoa_x2')) sellCocoa(2); };
 // Klavye (masaüstü): oklar ve WASD Pofi'yi kaydırır, Q ya da boşluk Pipi'ye geçer (board.js), Z ya da Backspace geri alır, R baştan başlatır, H ipucu verir,
 // Esc açık pencereyi ya da yapı panelini kapatır. Yazı yazılırken ve pencere açıkken oyun tuşları çalışmaz
 // (bu dinleyici yakalama aşamasında, board.js'tekinden önce çalışır).

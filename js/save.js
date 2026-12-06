@@ -41,6 +41,8 @@ function defaults() {
     quests: null, // { day, list: [{ type, need, have, claimed }], chest }
     mapSeen: 0,
     boosters: { route: 1, moves5: 1 }, // başlangıç hediyesi
+    vip: false, // gerçek para: reklamsız ödüller (IAP)
+    purchases: [], // alınmış tek seferlik paket kimlikleri
     album: {}, // tür id -> kaç kez yakalandı
     albumSets: {}, // ödülü verilmiş setler
     masters: {}, // { bölgeIndeksi: en iyi yıldız } — usta levelleri // haritada en son gösterilen level (Pofi'nin yeni levele zıplaması için)

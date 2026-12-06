@@ -34,7 +34,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 1 | Temel oynanış | 1.2 karar verildi ve uygulandı; 1.1 (oyun testi) cevap bekliyor |
 | 2 | Öğrenme eğrisi ve ilk saat | 2.1 ve 2.2 karar verildi ve uygulandı; 2.3-2.5 oyun testine bağlı |
 | 3 | İlerleme ve köy metası | **Bitti:** 3.1 (×3) ve 3.2 uygulandı; 3.3 veriye bağlı, 3.4 bekletiliyor |
-| 4 | Ekonomi ve para kazanma | 4.1, 4.2 uygulandı; iş modeli seçildi; paket kataloğu (4.7-4.13) karar bekliyor |
+| 4 | Ekonomi ve para kazanma | **Bitti:** 4.1, 4.2, 4.3, 4.7-4.9 uygulandı; ödeme altyapısı yayın kararlarıyla; hedef pazar ve yaş cevap bekliyor |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | sırada; Aşama 0 cevaplarına bağlı (yaş, platform) |
 | 6 | Sunum: görsel, ses, arayüz, performans | sırada |
 | 7 | Kapsam kilidi ve GDD v1.0 | en son |
@@ -494,15 +494,24 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 
 **Fiyat notu.** Fiyatlar mağazanın fiyat basamaklarıyla verilir; mağaza her ülkede yerel fiyata çevirir. Basamak seçimi hedef pazara göre yapılmalı.
 
-**Cevabını beklediğim kararlar**
-1. 4.3 (ipucu reklamı 10 → 3) kabul mü?
-2. Katalog: 4.7 (VIP), 4.8 (yeni başlangıç paketi) ve 4.9 (ipucu paketleri) kabul mü? Kabulse:
-   - Mağaza ekranını ve paket içeriklerini şimdi hazırlarım.
-   - Gerçek ödeme altyapısı (Google Play / App Store) yayın kararlarıyla birlikte bağlanır.
-3. 4.8'deki özel kıyafet için görsel oturumundan teklif alayım mı (adet ve maliyet önce sana gelir)?
-4. **Aşama 0'dan, artık paketleri doğrudan etkileyenler:**
-   - **Hedef pazar:** yalnızca Türkiye mi, dünya mı?
-   - **Hedef yaş:** 13 yaş altını hedefliyor muyuz? Çocuk kitlesi, mağazaların reklam ve satın alma kurallarını değiştirir.
+**Kararlar (2026-12-06)**
+
+- **4.3 kabul edildi ve uygulandı.** İpucu reklamı artık 3 ipucu veriyor (`ECON.hintAdAmount`). Günlük ücretsiz ipucu kaynakları aynı.
+- **4.7, 4.8 ve 4.9 kabul edildi ve uygulandı.** Paket kataloğu `IAP` (`js/config.js`).
+  - **VIP ($3.99, tek seferlik):** Bütün ödüllü reklam ödülleri reklamsız gelir; düğmelerdeki REKLAM etiketi kalkar.
+  - **Başlangıç paketi ($1.99, tek seferlik):** 20 ipucu, 15 kar tanesi ve Kâşif beresi. Mağazada 20. levelden sonra görünür, alınınca kalkar, süre baskısı yok.
+  - **İpucu paketleri:** 25 / 80 / 200 ipucu ($0.99 / $2.99 / $5.99).
+- **Ödeme altyapısı yok.**
+  - Satın alma `js/iap.js` üzerinden gidiyor (`ads.js` gibi). Gerçek entegrasyonda (Google Play Billing / StoreKit) yalnızca bu dosya değişecek.
+  - `IAP.live` false iken mağaza "yakında" diyor.
+  - Test panelinde "Test satın alma" açılınca paketler para alınmadan, bir onay penceresiyle veriliyor. Aynı yerde "Satın alımları sil" düğmesi de var.
+  - Analitik olayları: `iap_click`, `iap_start`, `iap_purchase`, `iap_cancel`; VIP'le geçilen reklam için `rv_vip`.
+- **Kâşif beresi:** Görsel gelene kadar kodla çizilen turuncu bir bere olarak görünüyor (tüccar şapkalarıyla aynı yöntem). Gardıropta "Paket" etiketiyle duruyor. Görseli görsel oturumunda, maliyet onayıyla yapılacak.
+- Bu değişikliklerle eski "1000 coin + 5 ipucu + taç" başlangıç paketi kalktı.
+
+**Hâlâ cevap bekleyenler**
+- **Hedef pazar:** Yalnızca Türkiye mi, dünya mı? Mağaza fiyat basamakları buna göre seçilecek.
+- **Hedef yaş:** 13 yaş altı hedefleniyor mu? Çocuk kitlesi reklam ve satın alma kurallarını değiştirir.
 
 ---
 
