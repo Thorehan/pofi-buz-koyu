@@ -264,8 +264,36 @@ Değerler ortanca.
 - Kalan sıçramalar artık yalnızca zor ve çok zor levellerde (20, 40, 57, 70…): planlanmış tepe noktaları. Kolay levelde sıçrama kalmadı.
 - 96 (orta) tek istisna.
 
+## 10. Köy temposu: yapıların 4-5. seviyeleri ×3 (2026-12-06)
+
+**Sorun (ölçüm, `tools/ilerleme-sim.mjs`):**
+- Kar tanesinin harcandığı tek yer yapı yükseltmesi.
+- Köy her oyuncu temposunda yaklaşık 255. levelde tamamlanıyordu. Sonraki 745 levelde köy ilerlemesi yoktu ve ~2200 kar tanesi boşta birikiyordu.
+- Tasarım istişaresi öneri 3.1 (`docs/tasarim-istisaresi.md`).
+
+**Değişiklik:**
+- `BUILDINGS` içinde her yapının 4. ve 5. seviye maliyeti 3 ile çarpıldı (`js/config.js`). Örnek: iglo `[1, 3, 6, 9, 12]` → `[1, 3, 6, 27, 36]`.
+- 1-3. seviyeler, köy seviyesi eşikleri ve kar tanesi kaynakları aynı kaldı.
+- Köyün tamamı 752 yerine 1696 kar tanesi tutuyor.
+
+**Sonuç** (günde 15 level, %80 üç yıldız senaryosu):
+
+| | Önce | Sonra |
+|---|---|---|
+| Köy Lv5 / Lv8 | 25. / 65. level | aynı |
+| Köy Lv12 (son seviye) | 150. level | 245. level |
+| Bütün yapılar Lv5 | 257. level | 578. level |
+| En pahalı tek yükseltme | 21 kar tanesi (~7 level) | 63 kar tanesi (~21 level) |
+| Kardan adam Lv5 (zor levellerde +4 hamle) | 150. level | 245. level |
+| Deniz feneri Lv5 (günde 5 ücretsiz "+5 hamle") | 221. level | 458. level |
+
+**Geri almak ya da ayarlamak için:**
+- Maliyet dizilerini değiştir.
+- Farklı bir çarpanın etkisini önceden görmek için: `node tools/ilerleme-sim.mjs --carpan X`. Çarpan, o anki config üzerine uygulanır.
+
 ## Denge günlüğü
 
+- **2026-12-06:** Yapıların 4-5. seviye maliyetleri ×3; köy ~257. yerine ~578. levelde tamamlanıyor, erken tempo aynı (bölüm 10).
 - **2026-12-06:** 1-135 tanıtım dönemi dengelendi; tanıtım levelleri ve kolaylar tuzaksız (bölüm 9). İlk açılışta günlük ödül penceresi 4. levele ertelendi (`DAILY_POPUP_FROM`).
 - **2026-12-05:** Kolay ve orta levellerde tahta temizliği; 461 level değişti (bölüm 8). Zorluk sınıfları aynı kaldı.
 - **2026-11-09:** Zorluk sınıfları zorluk puanına bağlandı; 136-1000 yeniden üretildi (bölüm 7). Sonuç 2026-11-10'da ölçüldü: sınıflar ayrıştı, kolay/orta hafifledi, zor/çok zor tuzaklı ve daha derin.

@@ -109,24 +109,25 @@ export const DISTRICTS = [
   { id: 'forest', name: 'Çam Ormanı', price: 5000, vl: 9, projects: true, text: 'Köy projeleri: sıcak kaplıca, saat kulesi ve telesiyej' },
 ];
 
+// 4. ve 5. seviye maliyetleri ×3 (tasarım istişaresi 3.1, 2026-12-06): köy ~255. yerine ~578. levelde tamamlanır.
 export const BUILDINGS = [
-  { id: 'igloo', name: 'İglo', costs: [1, 3, 6, 9, 12], unlock: 1, styles: ['Klasik', 'Kristal', 'Kar evi'], stylePrice: 120, buff: 'coinPct', values: [0.1, 0.2, 0.3, 0.4, 0.5] },
-  { id: 'pier', name: 'Balık iskelesi', costs: [2, 3, 6, 9, 12], unlock: 1, styles: ['Meşe', 'Kızıl ahşap', 'Gri taş'], stylePrice: 100, buff: 'fishCoin', values: [1, 2, 3, 4, 5] },
-  { id: 'snowman', name: 'Kardan adam', costs: [2, 4, 7, 11, 14], unlock: 1, styles: ['Havuç burunlu', 'Atkılı', 'Silindir şapkalı'], stylePrice: 100, buff: 'hardMoves', values: [1, 2, 3, 3, 4] },
-  { id: 'cocoa', name: 'Kakao standı', costs: [2, 4, 7, 11, 14], unlock: 1, styles: ['Tenteli', 'Kulübe', 'Karavan'], stylePrice: 120, buff: 'cocoa', values: [4, 8, 12, 16, 20] },
-  { id: 'lights', name: 'Fener dizisi', costs: [3, 4, 7, 11, 14], unlock: 1, styles: ['Sıcak sarı', 'Renkli', 'Buz mavisi'], stylePrice: 120, buff: 'freeHints', values: [1, 2, 3, 4, 5] },
-  { id: 'tree', name: 'Çam ağacı', costs: [3, 5, 8, 12, 16], unlock: 1, styles: ['Sade', 'Süslü', 'Karlı'], stylePrice: 120, buff: 'dailyPct', values: [0.25, 0.5, 1, 1.5, 2] },
-  { id: 'rink', name: 'Buz pisti', costs: [3, 5, 8, 12, 16], unlock: 1, styles: ['Buz', 'Gökkuşağı', 'Gece'], stylePrice: 150, buff: 'x5', base: 10, values: [14, 18, 22, 26, 30] },
-  { id: 'sled', name: 'Kızak tepesi', costs: [4, 5, 8, 12, 16], unlock: 1, styles: ['Kızak', 'Kayak', 'Snowboard'], stylePrice: 150, buff: 'puzzlePct', values: [0.25, 0.5, 1, 1.5, 2] },
-  { id: 'hut', name: 'Balıkçı kulübesi', costs: [3, 5, 8, 12, 16], unlock: 3, styles: ['Ahşap', 'Taş', 'Buz'], stylePrice: 150, buff: 'flakeChance', values: [0.1, 0.2, 0.3, 0.4, 0.5] },
-  { id: 'lighthouse', name: 'Deniz feneri', costs: [4, 6, 9, 14, 18], unlock: 3, styles: ['Çizgili', 'Taş', 'Modern'], stylePrice: 150, buff: 'freeContinues', values: [1, 2, 3, 4, 5] },
-  { id: 'fort', name: 'Kartopu kalesi', costs: [4, 6, 9, 14, 18], unlock: 5, styles: ['Kale', 'Şato', 'Kule'], stylePrice: 180, buff: 'discount', values: [0.1, 0.2, 0.3, 0.35, 0.4] },
-  { id: 'observatory', name: 'Gözlem noktası', costs: [5, 7, 10, 15, 20], unlock: 7, styles: ['Kubbe', 'Teleskop', 'Anten'], stylePrice: 180, buff: 'cocoaCap', base: 8, values: [10, 12, 16, 20, 24] },
+  { id: 'igloo', name: 'İglo', costs: [1, 3, 6, 27, 36], unlock: 1, styles: ['Klasik', 'Kristal', 'Kar evi'], stylePrice: 120, buff: 'coinPct', values: [0.1, 0.2, 0.3, 0.4, 0.5] },
+  { id: 'pier', name: 'Balık iskelesi', costs: [2, 3, 6, 27, 36], unlock: 1, styles: ['Meşe', 'Kızıl ahşap', 'Gri taş'], stylePrice: 100, buff: 'fishCoin', values: [1, 2, 3, 4, 5] },
+  { id: 'snowman', name: 'Kardan adam', costs: [2, 4, 7, 33, 42], unlock: 1, styles: ['Havuç burunlu', 'Atkılı', 'Silindir şapkalı'], stylePrice: 100, buff: 'hardMoves', values: [1, 2, 3, 3, 4] },
+  { id: 'cocoa', name: 'Kakao standı', costs: [2, 4, 7, 33, 42], unlock: 1, styles: ['Tenteli', 'Kulübe', 'Karavan'], stylePrice: 120, buff: 'cocoa', values: [4, 8, 12, 16, 20] },
+  { id: 'lights', name: 'Fener dizisi', costs: [3, 4, 7, 33, 42], unlock: 1, styles: ['Sıcak sarı', 'Renkli', 'Buz mavisi'], stylePrice: 120, buff: 'freeHints', values: [1, 2, 3, 4, 5] },
+  { id: 'tree', name: 'Çam ağacı', costs: [3, 5, 8, 36, 48], unlock: 1, styles: ['Sade', 'Süslü', 'Karlı'], stylePrice: 120, buff: 'dailyPct', values: [0.25, 0.5, 1, 1.5, 2] },
+  { id: 'rink', name: 'Buz pisti', costs: [3, 5, 8, 36, 48], unlock: 1, styles: ['Buz', 'Gökkuşağı', 'Gece'], stylePrice: 150, buff: 'x5', base: 10, values: [14, 18, 22, 26, 30] },
+  { id: 'sled', name: 'Kızak tepesi', costs: [4, 5, 8, 36, 48], unlock: 1, styles: ['Kızak', 'Kayak', 'Snowboard'], stylePrice: 150, buff: 'puzzlePct', values: [0.25, 0.5, 1, 1.5, 2] },
+  { id: 'hut', name: 'Balıkçı kulübesi', costs: [3, 5, 8, 36, 48], unlock: 3, styles: ['Ahşap', 'Taş', 'Buz'], stylePrice: 150, buff: 'flakeChance', values: [0.1, 0.2, 0.3, 0.4, 0.5] },
+  { id: 'lighthouse', name: 'Deniz feneri', costs: [4, 6, 9, 42, 54], unlock: 3, styles: ['Çizgili', 'Taş', 'Modern'], stylePrice: 150, buff: 'freeContinues', values: [1, 2, 3, 4, 5] },
+  { id: 'fort', name: 'Kartopu kalesi', costs: [4, 6, 9, 42, 54], unlock: 5, styles: ['Kale', 'Şato', 'Kule'], stylePrice: 180, buff: 'discount', values: [0.1, 0.2, 0.3, 0.35, 0.4] },
+  { id: 'observatory', name: 'Gözlem noktası', costs: [5, 7, 10, 45, 60], unlock: 7, styles: ['Kubbe', 'Teleskop', 'Anten'], stylePrice: 180, buff: 'cocoaCap', base: 8, values: [10, 12, 16, 20, 24] },
   // Buz Limanı (district 1). Paylaşım kodu yapıları sırayla kodladığı için yeni yapılar hep sona eklenir.
-  { id: 'cafe', name: 'Liman kafesi', district: 1, costs: [5, 7, 10, 15, 20], unlock: 5, styles: ['Ahşap', 'Kırmızı tente', 'Buz camı'], stylePrice: 180, buff: 'cupBonus', values: [1, 2, 3, 4, 5] },
-  { id: 'ferry', name: 'Yolcu teknesi', district: 1, costs: [6, 8, 11, 16, 21], unlock: 5, styles: ['Kırmızı', 'Mavi', 'Sarı'], stylePrice: 180, buff: 'cocoaPct', values: [0.1, 0.2, 0.3, 0.4, 0.5] },
-  { id: 'market', name: 'Balık pazarı', district: 1, costs: [5, 7, 10, 15, 20], unlock: 5, styles: ['Tenteli', 'Kulübe', 'Buz tezgâhı'], stylePrice: 180, buff: 'starCoin', values: [2, 3, 4, 5, 6] },
-  { id: 'bell', name: 'Liman çanı', district: 1, costs: [6, 8, 11, 16, 21], unlock: 5, styles: ['Bronz', 'Gümüş', 'Altın'], stylePrice: 180, buff: 'eventPct', values: [0.1, 0.2, 0.3, 0.4, 0.5] },
+  { id: 'cafe', name: 'Liman kafesi', district: 1, costs: [5, 7, 10, 45, 60], unlock: 5, styles: ['Ahşap', 'Kırmızı tente', 'Buz camı'], stylePrice: 180, buff: 'cupBonus', values: [1, 2, 3, 4, 5] },
+  { id: 'ferry', name: 'Yolcu teknesi', district: 1, costs: [6, 8, 11, 48, 63], unlock: 5, styles: ['Kırmızı', 'Mavi', 'Sarı'], stylePrice: 180, buff: 'cocoaPct', values: [0.1, 0.2, 0.3, 0.4, 0.5] },
+  { id: 'market', name: 'Balık pazarı', district: 1, costs: [5, 7, 10, 45, 60], unlock: 5, styles: ['Tenteli', 'Kulübe', 'Buz tezgâhı'], stylePrice: 180, buff: 'starCoin', values: [2, 3, 4, 5, 6] },
+  { id: 'bell', name: 'Liman çanı', district: 1, costs: [6, 8, 11, 48, 63], unlock: 5, styles: ['Bronz', 'Gümüş', 'Altın'], stylePrice: 180, buff: 'eventPct', values: [0.1, 0.2, 0.3, 0.4, 0.5] },
 ];
 
 const pct = v => `%${Math.round(v * 100)}`;
