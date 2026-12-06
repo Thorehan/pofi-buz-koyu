@@ -227,7 +227,44 @@ Değerler ortanca.
 - Kalan %7: Bu nesneler kaldırılınca en kısa çözüm değişiyor, yani duvar gibi bir işleri var.
 - İlk 135 level ve zor/çok zor leveller aynen kaldı.
 
+## 9. İlk 135 level: tanıtım dönemi dengelendi (2026-12-06)
+
+**Sorun (ölçüm, `tools/ilk-saat.html` ve `zorluk-analizi`):**
+- Mekaniğin ilk (tanıtım) leveli kuralı öğretmesi gerekirken 11 tanıtımın 6'sı bloğunun zor yarısındaydı. Kol tanıtımı (37) bloğunun en zoruydu.
+- 1-135'te ani sıçramalar vardı: 11, 35 ("kolay" ama ilk 60'ın en zoru), 43, 65, 102.
+- 70 kolay levelin 20'sinde tuzak vardı.
+- Zor ve çok zor leveller ortalamada ortadan kolaydı.
+- Tasarım istişaresi öneri 2.1 (`docs/tasarim-istisaresi.md`).
+
+**Kural (`earlyTarget`, `js/engine.js`):** t = n / 135. 136'da bölüm 7'deki hedeflere bağlanır.
+
+| Sınıf | Puan | Tuzak oranı |
+|---|---|---|
+| Tanıtım leveli ve kolay | 0 ile 3 + 2t | %0 |
+| Orta | 3 + 2,5t ile 5 + 2,5t | — |
+| Zor | 5 + 2,5t ile 8,5 + 2,5t | %8 ile %80 |
+| Çok zor | 5,5 + 3t ile 9 + 3,5t | %10 ile %85 |
+
+- Tanıtım leveli, istişarede önerilen 3,5 + 1,5t yerine kolaylarla aynı üst sınırı aldı (daha sıkı). Böylece bloğun zor yarısına düşemez.
+- Level 1 hedef dışı (tek hamle).
+- Mekaniklerin geliş levelleri, grid büyümesi ve hamle bantları değişmedi.
+- Yeniden üretim: `node tools/gen-levels.mjs 1000 --only 1-135` (45 sn). 136-1000 aynen kaldı.
+
+**Sonuç (1-135):**
+
+| | Önce | Sonra |
+|---|---|---|
+| Tanıtım levelinin bloktaki sırası (1 = en kolay) | 1, 5, 2, 6, **8**, 7, 7, 6, 4, 1, 1 | 1, 1, 2, 3, **1**, 3, 2, 4, 5, 3, 1 |
+| Tuzaklı tanıtım | 3/11 | 1/11 (91, eriyen kar: tek fren olduğu için tuzak mekaniğin doğasında) |
+| Tuzaklı kolay | 20/70 | 1/70 (yine 91) |
+| Puan ortancası kolay / orta / zor / çok zor | 4,4 / 5,1 / 4,3 / 5,7 | 3,6 / 5,3 / 7,7 / 7,8 |
+| Ortalama puan 1-30 / 31-60 / 61-100 / 101-135 | 4,1 / 4,7 / 5,4 / 5,6 | 3,4 / 4,3 / 5,2 / 5,4 |
+
+- Kalan sıçramalar artık yalnızca zor ve çok zor levellerde (20, 40, 57, 70…): planlanmış tepe noktaları. Kolay levelde sıçrama kalmadı.
+- 96 (orta) tek istisna.
+
 ## Denge günlüğü
 
+- **2026-12-06:** 1-135 tanıtım dönemi dengelendi; tanıtım levelleri ve kolaylar tuzaksız (bölüm 9). İlk açılışta günlük ödül penceresi 4. levele ertelendi (`DAILY_POPUP_FROM`).
 - **2026-12-05:** Kolay ve orta levellerde tahta temizliği; 461 level değişti (bölüm 8). Zorluk sınıfları aynı kaldı.
 - **2026-11-09:** Zorluk sınıfları zorluk puanına bağlandı; 136-1000 yeniden üretildi (bölüm 7). Sonuç 2026-11-10'da ölçüldü: sınıflar ayrıştı, kolay/orta hafifledi, zor/çok zor tuzaklı ve daha derin.

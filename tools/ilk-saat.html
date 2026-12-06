@@ -89,6 +89,8 @@ async function boot() {
       if (Date.now() - t0 > 10000) { clearInterval(iv); rej(new Error('oyun yüklenmedi')); }
     }, 1);
   });
+  // sayfa ve oyun betiği yüklenene kadar bekle (overlay ve test kancası hazır olsun)
+  for (let i = 0; i < 100 && !(f.contentDocument?.getElementById('overlay') && f.contentWindow.__pofiTest); i++) await wait(100);
   w = f.contentWindow; d = w.document;
 }
 

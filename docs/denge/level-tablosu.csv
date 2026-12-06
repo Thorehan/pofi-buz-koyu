@@ -7,133 +7,133 @@
 6;3×4;12;kolay;3;;5;2;3;kar;kar freni ×1;;12;35
 7;3×4;12;kolay;3;;5;1;0;kar;kar freni ×1;;12;35
 8;3×4;12;kolay;3;;5;2;1;kar;kar freni ×1;;16;35
-9;3×4;12;kolay;4;;6;2;3;kar, kasa;itme ×1;Kasa;82;35
-10;3×4;12;kolay;4;;6;2;1;kar, kasa;itme ×1;;22;35
-11;3×5;15;kolay;4;;6;3;1;kar, kasa;itme ×1;;105;35
-12;3×5;15;kolay;4;;6;1;0;kar, kasa;itme ×1, kar freni ×1;;28;35
+9;3×4;12;kolay;3;;5;2;1;kar, kasa;itme ×1;Kasa;12;35
+10;3×4;12;kolay;3;;5;2;1;kar, kasa;itme ×1;;12;35
+11;3×5;15;kolay;4;;6;3;3;kar, kasa;itme ×1, kar freni ×1;;32;35
+12;3×5;15;kolay;4;;6;1;4;kar, kasa;itme ×1;;12;35
 13;3×5;15;orta;3;;5;1;2;kar, kasa;kar freni ×1;;16;40
-14;3×5;15;kolay;4;;6;3;2;kar, kasa;itme ×1;;29;35
-15;3×5;15;orta;4;;6;3;0;kar, kasa;itme ×1, kar freni ×1;;78;40
+14;3×5;15;kolay;4;;6;3;2;kar, kasa;itme ×1;;11;35
+15;3×5;15;orta;5;;8;3;1;kar, kasa;itme ×1;;81;40
 16;3×5;15;orta;4;;6;3;1;kar, kasa;itme ×1;;89;40
 17;3×5;15;kolay;4;;6;2;2;kar, kasa, su;itme ×1, köprü ×1, kar freni ×1;Su ve köprü;12;35
-18;3×5;15;kolay;4;;6;3;0;kar, kasa, su;itme ×1, köprü ×1, kar freni ×1;;43;35
+18;3×5;15;kolay;4;;6;3;1;kar, kasa, su;itme ×1, köprü ×1, kar freni ×1;;11;35
 19;3×5;15;orta;5;;8;2;1;kar, kasa, su;itme ×1, köprü ×1;;39;40
-20;3×5;15;çok zor;5;7;8;2;5;kar, kasa, su;itme ×1, köprü ×1;;18;65
-21;3×5;15;kolay;4;;6;3;1;kar, kasa, su;itme ×1, köprü ×1;;60;35
-22;3×5;15;kolay;4;;6;3;0;kar, kasa, su;itme ×1, köprü ×1;;27;35
-23;4×5;20;orta;3;;5;1;3;kar, kasa, su;itme ×1, köprü ×1;;6;40
-24;4×5;20;kolay;3;;5;2;1;kar, kasa, su;;;30;35
+20;3×5;15;çok zor;6;9;9;2;3;kar, kasa, su;itme ×1, köprü ×1, kar freni ×1;;28;65
+21;3×5;15;kolay;4;;6;3;4;kar, kasa, su;itme ×1, köprü ×1;;11;35
+22;3×5;15;kolay;3;;5;3;4;kar, kasa, su;itme ×1, köprü ×1;;9;35
+23;4×5;20;orta;3;;5;1;3;kar, kasa, su;itme ×1, köprü ×1;;17;40
+24;4×5;20;kolay;3;;5;2;2;kar, kasa, su;;;24;35
 25;4×5;20;orta;4;;6;3;4;kar, kasa, su;itme ×1, köprü ×1;;27;40
-26;4×5;20;orta;4;;6;3;6;kar, kasa, su;itme ×1, köprü ×1;;40;40
-27;4×5;20;kolay;4;;6;2;3;kar, çatlak buz;kırma ×1, kar freni ×1;Çatlak buz;57;35
-28;4×5;20;kolay;4;;6;3;3;kar, çatlak buz;kırma ×1;;34;35
-29;4×5;20;orta;6;;9;2;1;kar, çatlak buz;kırma ×1;;25;40
-30;4×5;20;çok zor;5;7;8;2;3;kar, çatlak buz;kırma ×1;;11;65
-31;4×5;20;kolay;4;;6;1;3;kar, çatlak buz;kırma ×1;;30;35
-32;4×5;20;kolay;5;;8;2;2;kar, çatlak buz;kırma ×1;;51;35
+26;4×5;20;orta;6;;9;3;4;kar, kasa, su;itme ×1, köprü ×1, kar freni ×1;;54;40
+27;4×5;20;kolay;3;;5;2;0;kar, çatlak buz;kırma ×1;Çatlak buz;18;35
+28;4×5;20;kolay;4;;6;3;2;kar, çatlak buz;kırma ×1;;11;35
+29;4×5;20;orta;6;;9;2;1;kar, çatlak buz;kırma ×1, kar freni ×1;;24;40
+30;4×5;20;çok zor;6;9;9;2;3;kar, çatlak buz;kırma ×1, kar freni ×1;;24;65
+31;4×5;20;kolay;4;;6;1;4;kar, çatlak buz;kırma ×1;;19;35
+32;4×5;20;kolay;3;;5;2;4;kar, çatlak buz;;;63;35
 33;4×5;20;orta;6;;9;1;3;kar, çatlak buz;kırma ×1, kar freni ×1;;29;40
-34;4×5;20;kolay;4;;6;3;1;kar, çatlak buz;kırma ×1;;32;35
-35;4×5;20;orta;3;;5;2;0;kar, çatlak buz;kırma ×1;;21;40
-36;4×5;20;orta;4;;6;1;2;kar, çatlak buz;kırma ×1, kar freni ×1;;16;40
-37;4×5;20;kolay;4;;6;2;1;kar, kol-kapı;kol ×1;Kol ve kapılar;46;35
-38;4×5;20;kolay;4;;6;3;2;kar, kol-kapı;kol ×1;;53;35
-39;4×5;20;orta;6;;9;1;2;kar, kol-kapı;kol ×2;;32;40
-40;4×6;24;çok zor;7;10;11;2;5;kar, kol-kapı;kol ×1, kar freni ×1;;108;65
-41;4×6;24;kolay;5;;8;2;7;kar, kol-kapı;kol ×1;;28;35
-42;4×6;24;kolay;5;;8;1;2;kar, kol-kapı;kol ×1, kar freni ×1;;56;35
-43;4×6;24;orta;4;;6;1;4;kar, kol-kapı;kol ×1;;31;40
-44;4×6;24;kolay;4;;6;3;4;kar, kol-kapı;kol ×1;;89;35
+34;4×5;20;kolay;4;;6;3;1;kar, çatlak buz;kırma ×1;;29;35
+35;4×5;20;orta;6;;9;2;1;kar, çatlak buz;kırma ×1;;25;40
+36;4×5;20;orta;5;;8;1;0;kar, çatlak buz;kırma ×1, kar freni ×1;;25;40
+37;4×5;20;kolay;3;;5;2;4;kar, kol-kapı;kol ×1;Kol ve kapılar;11;35
+38;4×5;20;kolay;4;;6;3;4;kar, kol-kapı;kol ×1;;22;35
+39;4×5;20;orta;5;;8;1;2;kar, kol-kapı;kol ×1, kar freni ×1;;44;40
+40;4×6;24;çok zor;7;10;11;2;8;kar, kol-kapı;kol ×1, kar freni ×1;;26;65
+41;4×6;24;kolay;3;;5;2;1;kar, kol-kapı;kol ×1;;67;35
+42;4×6;24;kolay;4;;6;1;6;kar, kol-kapı;kol ×1;;13;35
+43;4×6;24;orta;6;;9;1;4;kar, kol-kapı;kol ×1;;20;40
+44;4×6;24;kolay;3;;5;3;3;kar, kol-kapı;;;108;35
 45;4×6;24;orta;6;;9;3;4;kar, kol-kapı;kol ×2, kar freni ×1;;77;40
-46;4×6;24;orta;4;;6;1;6;kar, kol-kapı;kol ×1;;9;40
-47;4×6;24;zor;6;9;9;3;3;kar, kol-kapı;kol ×1;;38;50
-48;4×6;24;kolay;4;;6;2;3;kar, kol-kapı;kol ×2;;91;35
-49;4×6;24;kolay;4;;6;2;3;kar, ok;ok ×1, kar freni ×1;Oklar;16;35
-50;4×6;24;kolay;4;;6;3;3;kar, ok;ok ×1;;63;35
-51;4×6;24;kolay;5;;8;1;6;kar, ok;ok ×1, kar freni ×1;;8;35
-52;4×6;24;kolay;5;;8;1;5;kar, ok;ok ×1, kar freni ×1;;29;35
+46;4×6;24;orta;6;;9;1;4;kar, kol-kapı;kol ×3;;49;40
+47;4×6;24;zor;7;11;11;3;3;kar, kol-kapı;kol ×2, kar freni ×1;;63;50
+48;4×6;24;kolay;3;;5;2;3;kar, kol-kapı;kol ×1;;37;35
+49;4×6;24;kolay;3;;5;2;3;kar, ok;ok ×1;Oklar;30;35
+50;4×6;24;kolay;4;;6;3;8;kar, ok;ok ×1;;18;35
+51;4×6;24;kolay;4;;6;1;2;kar, ok;ok ×1, kar freni ×1;;9;35
+52;4×6;24;kolay;4;;6;1;3;kar, ok;ok ×1;;20;35
 53;4×6;24;orta;5;;8;3;1;kar, ok;ok ×1;;46;40
-54;4×6;24;kolay;5;;8;2;8;kar, ok;ok ×1, kar freni ×1;;29;35
-55;4×6;24;orta;6;;9;3;6;kar, ok;ok ×1, kar freni ×1;;20;40
-56;4×6;24;orta;5;;8;1;3;kar, ok;ok ×1;;24;40
+54;4×6;24;kolay;4;;6;2;3;kar, ok;ok ×1;;28;35
+55;4×6;24;orta;5;;8;3;3;kar, ok;ok ×1, kar freni ×1;;58;40
+56;4×6;24;orta;6;;9;1;6;kar, ok;kar freni ×1;;21;40
 57;4×6;24;zor;7;11;11;3;4;kar, ok;;;52;50
 58;4×6;24;kolay;4;;6;1;6;kar, ok;ok ×1;;22;35
-59;4×6;24;orta;4;;6;1;4;kar, ok;ok ×2, kar freni ×2;;26;40
-60;4×6;24;çok zor;6;9;9;1;3;kar, ok;ok ×1, kar freni ×1;;16;65
-61;4×6;24;kolay;5;;8;3;4;kar, rampa, su;uçuş ×1;Rampa;38;35
-62;5×6;30;kolay;5;;8;2;3;kar, rampa, su;kar freni ×1, uçuş ×1;;23;35
+59;4×6;24;orta;4;;6;1;4;kar, ok;ok ×1;;22;40
+60;4×6;24;çok zor;7;10;11;1;6;kar, ok;ok ×1, kar freni ×1;;24;65
+61;4×6;24;kolay;4;;6;3;5;kar, rampa, su;uçuş ×1;Rampa;63;35
+62;5×6;30;kolay;4;;6;2;8;kar, rampa, su;uçuş ×1;;29;35
 63;5×6;30;orta;5;;8;2;4;kar, rampa, su;uçuş ×1;;28;40
 64;5×6;30;kolay;4;;6;1;6;kar, rampa, su;uçuş ×1;;14;35
-65;5×6;30;orta;7;;11;3;2;kar, rampa, su;kar freni ×1, uçuş ×1;;89;40
-66;5×6;30;orta;6;;9;1;3;kar, rampa, su;kar freni ×1, uçuş ×1;;30;40
-67;5×6;30;zor;7;11;11;3;6;kar, rampa, su;uçuş ×1;;37;50
-68;5×6;30;kolay;5;;8;3;6;kar, rampa, su;uçuş ×1;;61;35
-69;5×6;30;orta;6;;9;2;5;kar, rampa, su;uçuş ×1;;41;40
-70;5×6;30;çok zor;7;10;11;2;8;kar, rampa, su;kar freni ×2, uçuş ×1;;56;65
-71;5×6;30;kolay;6;;9;3;3;kar, rampa, su;uçuş ×1;;51;35
+65;5×6;30;orta;6;;9;3;7;kar, rampa, su;uçuş ×1;;80;40
+66;5×6;30;orta;4;;6;1;7;kar, rampa, su;kar freni ×1, uçuş ×1;;25;40
+67;5×6;30;zor;6;9;9;3;3;kar, rampa, su;kar freni ×1, uçuş ×1;;24;50
+68;5×6;30;kolay;5;;8;3;6;kar, rampa, su;kar freni ×1, uçuş ×1;;51;35
+69;5×6;30;orta;7;;11;2;4;kar, rampa, su;uçuş ×1;;54;40
+70;5×6;30;çok zor;8;11;12;2;6;kar, rampa, su;uçuş ×1;;30;65
+71;5×6;30;kolay;5;;8;3;6;kar, rampa, su;kar freni ×1, uçuş ×1;;40;35
 72;5×6;30;kolay;5;;8;1;5;kar, rampa, su;kar freni ×1;;29;35
-73;5×6;30;orta;4;;6;3;1;kar, rampa, su;uçuş ×1;;44;40
-74;5×6;30;kolay;5;;8;2;4;kar, rampa, su;kar freni ×1, uçuş ×1;;68;35
+73;5×6;30;orta;6;;9;3;7;kar, rampa, su;kar freni ×1, uçuş ×1;;44;40
+74;5×6;30;kolay;4;;6;2;3;kar, rampa, su;kar freni ×1, uçuş ×1;;42;35
 75;5×6;30;orta;7;;11;3;4;kar, rampa, su;kar freni ×1, uçuş ×1;;43;40
-76;5×6;30;kolay;4;;6;2;2;kar, buz deliği;ışınlanma ×1;Buz delikleri;38;35
-77;5×6;30;kolay;5;;8;2;5;kar, buz deliği;kar freni ×1, ışınlanma ×2;;39;35
-78;5×6;30;kolay;4;;6;3;6;kar, buz deliği;ışınlanma ×2;;50;35
-79;5×6;30;orta;4;;6;2;5;kar, buz deliği;kar freni ×1, ışınlanma ×1;;51;40
-80;5×6;30;çok zor;7;10;11;2;6;kar, buz deliği;ışınlanma ×1;;36;65
+76;5×6;30;kolay;5;;8;2;4;kar, buz deliği;kar freni ×1, ışınlanma ×2;Buz delikleri;34;35
+77;5×6;30;kolay;4;;6;2;3;kar, buz deliği;ışınlanma ×1;;35;35
+78;5×6;30;kolay;5;;8;3;6;kar, buz deliği;ışınlanma ×2;;55;35
+79;5×6;30;orta;4;;6;2;5;kar, buz deliği;kar freni ×1, ışınlanma ×1;;48;40
+80;5×6;30;çok zor;6;9;9;2;3;kar, buz deliği;kar freni ×1, ışınlanma ×2;;55;65
 81;5×6;30;kolay;5;;8;2;9;kar, buz deliği;kar freni ×1, ışınlanma ×1;;45;35
 82;5×6;30;kolay;4;;6;1;3;kar, buz deliği;kar freni ×1, ışınlanma ×1;;17;35
-83;5×6;30;orta;4;;6;1;2;kar, buz deliği;ışınlanma ×1;;23;40
-84;5×6;30;kolay;5;;8;3;6;kar, buz deliği;kar freni ×1, ışınlanma ×1;;27;35
+83;5×6;30;orta;6;;9;1;7;kar, buz deliği;ışınlanma ×1;;22;40
+84;5×6;30;kolay;4;;6;3;7;kar, buz deliği;ışınlanma ×1;;63;35
 85;5×6;30;orta;5;;8;3;5;kar, buz deliği;ışınlanma ×1;;80;40
-86;5×6;30;orta;5;;8;1;6;kar, buz deliği;ışınlanma ×2;;33;40
-87;5×6;30;zor;5;8;8;2;3;kar, buz deliği;ışınlanma ×1;;62;50
-88;5×6;30;kolay;6;;9;3;6;kar, buz deliği;kar freni ×1, ışınlanma ×1;;65;35
+86;5×6;30;orta;5;;8;1;8;kar, buz deliği;ışınlanma ×2;;27;40
+87;5×6;30;zor;5;8;8;2;5;kar, buz deliği;kar freni ×1, ışınlanma ×1;;35;50
+88;5×6;30;kolay;5;;8;3;3;kar, buz deliği;ışınlanma ×1;;35;35
 89;5×6;30;orta;6;;9;1;9;kar, buz deliği;kar freni ×1, ışınlanma ×1;;23;40
-90;5×6;30;çok zor;6;9;9;1;8;kar, buz deliği;kar freni ×1, ışınlanma ×1;;22;65
+90;5×6;30;çok zor;7;10;11;1;9;kar, buz deliği;kar freni ×1, ışınlanma ×2;;29;65
 91;5×7;35;kolay;4;;6;1;6;eriyen kar;kar freni ×1, eritme ×1;Eriyen kar;127;35
-92;5×7;35;kolay;4;;6;2;6;eriyen kar;kar freni ×1, eritme ×1;;57;35
+92;5×7;35;kolay;5;;8;2;7;eriyen kar;kar freni ×1, eritme ×1;;24;35
 93;5×7;35;orta;7;;11;1;3;eriyen kar;kar freni ×2, eritme ×2;;48;40
-94;5×7;35;kolay;4;;6;3;4;eriyen kar;kar freni ×1, eritme ×1;;30;35
+94;5×7;35;kolay;4;;6;3;7;eriyen kar;kar freni ×1, eritme ×1;;42;35
 95;5×7;35;orta;5;;8;2;2;eriyen kar;kar freni ×1, eritme ×1;;213;40
 96;5×7;35;orta;6;;9;1;5;eriyen kar;kar freni ×1, eritme ×1;;45;40
-97;5×7;35;zor;5;8;8;2;5;eriyen kar;kar freni ×1, eritme ×1;;23;50
+97;5×7;35;zor;7;11;11;2;10;eriyen kar;kar freni ×2, eritme ×2;;56;50
 98;5×7;35;kolay;5;;8;1;7;eriyen kar;kar freni ×1, eritme ×1;;26;35
 99;5×7;35;orta;6;;9;3;7;eriyen kar;kar freni ×1, eritme ×1;;44;40
 100;5×7;35;çok zor;7;10;11;1;8;eriyen kar;kar freni ×2, eritme ×2;;71;65
-101;5×7;35;kolay;4;;6;2;7;eriyen kar;kar freni ×1, eritme ×1;;104;35
-102;5×7;35;kolay;5;;8;3;7;eriyen kar;kar freni ×1, eritme ×1;;135;35
-103;5×7;35;orta;6;;9;1;12;eriyen kar;kar freni ×1, eritme ×1;;22;40
-104;5×7;35;kolay;4;;6;2;8;eriyen kar;kar freni ×2, eritme ×2;;81;35
-105;5×7;35;orta;6;;9;3;4;eriyen kar;kar freni ×1, eritme ×1;;68;40
-106;5×7;35;kolay;5;;8;2;5;kar, fok;kar freni ×1, fok ×1;Fok;1685;35
-107;5×7;35;kolay;4;;6;3;6;kar, fok;fok ×1;;3122;35
-108;5×7;35;kolay;6;;9;3;1;kar, fok;fok ×2;;3226;35
-109;5×7;35;orta;7;;11;3;9;kar, fok;kar freni ×2, fok ×1;;815;40
-110;5×7;35;çok zor;6;9;9;2;4;kar, fok;kar freni ×1, fok ×1;;3303;65
-111;5×7;35;kolay;7;;11;3;6;kar, fok;kar freni ×2, fok ×2;;5000;35
-112;5×7;35;kolay;6;;9;2;4;kar, fok;kar freni ×2, fok ×1;;3105;35
+101;5×7;35;kolay;4;;6;2;11;eriyen kar;kar freni ×1, eritme ×1;;18;35
+102;5×7;35;kolay;4;;6;3;12;eriyen kar;kar freni ×1, eritme ×1;;85;35
+103;5×7;35;orta;7;;11;1;6;eriyen kar;kar freni ×2, eritme ×2;;75;40
+104;5×7;35;kolay;4;;6;2;5;eriyen kar;kar freni ×1, eritme ×1;;53;35
+105;5×7;35;orta;6;;9;3;8;eriyen kar;kar freni ×1, eritme ×1;;174;40
+106;5×7;35;kolay;4;;6;2;4;kar, fok;fok ×1;Fok;369;35
+107;5×7;35;kolay;4;;6;3;6;kar, fok;kar freni ×1, fok ×1;;3939;35
+108;5×7;35;kolay;4;;6;3;5;kar, fok;fok ×1;;565;35
+109;5×7;35;orta;7;;11;3;4;kar, fok;fok ×2;;4160;40
+110;5×7;35;çok zor;7;10;11;2;10;kar, fok;fok ×2;;1673;65
+111;5×7;35;kolay;6;;9;3;8;kar, fok;kar freni ×1;;71;35
+112;5×7;35;kolay;5;;8;2;5;kar, fok;kar freni ×1, fok ×1;;82;35
 113;5×7;35;orta;8;;12;3;5;kar, fok;kar freni ×1, fok ×1;;4479;40
-114;5×7;35;kolay;6;;9;1;6;kar, fok;fok ×2;;1000;35
+114;5×7;35;kolay;4;;6;1;8;kar, fok;kar freni ×1, fok ×1;;925;35
 115;5×7;35;orta;6;;9;3;2;kar, fok;fok ×1;;607;40
-116;5×7;35;orta;4;;6;2;6;kar, fok;fok ×1;;1173;40
-117;5×7;35;zor;5;8;8;1;8;kar, fok;kar freni ×1;;1807;50
-118;5×7;35;kolay;7;;11;3;5;kar, fok;kar freni ×1, fok ×1;;5000;35
-119;5×7;35;orta;4;;6;1;10;kar, fok;;;69;40
-120;5×7;35;çok zor;6;9;9;1;7;kar, fok;;;1301;65
+116;5×7;35;orta;7;;11;2;6;kar, fok;fok ×5;;1188;40
+117;5×7;35;zor;6;9;9;1;7;kar, fok;kar freni ×1, fok ×3;;1032;50
+118;5×7;35;kolay;4;;6;3;5;kar, fok;fok ×1;;122;35
+119;5×7;35;orta;6;;9;1;7;kar, fok;fok ×3;;871;40
+120;5×7;35;çok zor;6;9;9;1;10;kar, fok;kar freni ×1, fok ×1;;859;65
 121;5×7;35;kolay;5;;8;3;2;kar, sıralı balık;sıra ×3;Sıralı balıklar;20;35
-122;5×7;35;kolay;4;;6;3;6;kar, sıralı balık;sıra ×3;;29;35
-123;5×7;35;orta;8;;12;3;10;kar, sıralı balık;kar freni ×2, sıra ×3;;45;40
-124;5×7;35;kolay;7;;11;3;3;kar, sıralı balık;kar freni ×1, sıra ×3;;34;35
+122;5×7;35;kolay;4;;6;3;6;kar, sıralı balık;kar freni ×2, sıra ×3;;20;35
+123;5×7;35;orta;8;;12;3;9;kar, sıralı balık;sıra ×3;;24;40
+124;5×7;35;kolay;6;;9;3;2;kar, sıralı balık;kar freni ×2, sıra ×3;;29;35
 125;5×7;35;orta;5;;8;3;7;kar, sıralı balık;kar freni ×2, sıra ×3;;39;40
-126;5×7;35;orta;5;;8;2;9;kar, sıralı balık;sıra ×2;;27;40
-127;5×7;35;zor;8;12;12;2;9;kar, sıralı balık;sıra ×2;;48;50
-128;5×7;35;kolay;5;;8;2;6;kar, sıralı balık;kar freni ×1, sıra ×2;;37;35
-129;6×7;42;orta;7;;11;2;10;kar, sıralı balık;kar freni ×3, sıra ×2;;37;40
-130;6×7;42;çok zor;6;9;9;3;4;kar, sıralı balık;kar freni ×2, sıra ×3;;47;65
+126;5×7;35;orta;5;;8;2;8;kar, sıralı balık;sıra ×2;;27;40
+127;5×7;35;zor;5;8;8;2;4;kar, sıralı balık;kar freni ×1, sıra ×2;;39;50
+128;5×7;35;kolay;6;;9;2;5;kar, sıralı balık;sıra ×2;;24;35
+129;6×7;42;orta;6;;9;2;9;kar, sıralı balık;kar freni ×2, sıra ×2;;49;40
+130;6×7;42;çok zor;7;10;11;3;8;kar, sıralı balık;sıra ×3;;44;65
 131;6×7;42;kolay;4;;6;2;4;kar, sıralı balık;kar freni ×1, sıra ×2;;31;35
 132;6×7;42;kolay;7;;11;3;9;kar, sıralı balık;sıra ×3;;21;35
-133;6×7;42;orta;6;;9;2;7;kar, sıralı balık;sıra ×2;;55;40
-134;6×7;42;kolay;5;;8;2;10;kar, sıralı balık;kar freni ×1, sıra ×2;;37;35
-135;6×7;42;orta;4;;6;3;6;kar, sıralı balık;sıra ×3;;20;40
+133;6×7;42;orta;8;;12;2;11;kar, sıralı balık;kar freni ×2, sıra ×2;;59;40
+134;6×7;42;kolay;4;;6;2;9;kar, sıralı balık;sıra ×2;;13;35
+135;6×7;42;orta;8;;12;3;5;kar, sıralı balık;kar freni ×1, sıra ×3;;64;40
 136;6×7;42;orta;4;;6;1;9;kar, kasa, su;itme ×1;;57;40
 137;6×7;42;zor;9;14;14;3;7;kar, çatlak buz, buz deliği;kırma ×2, kar freni ×1, ışınlanma ×4;;94;50
 138;6×7;42;kolay;4;;6;3;5;kar, ok, kol-kapı;kol ×1, ok ×1, kar freni ×1;;223;35

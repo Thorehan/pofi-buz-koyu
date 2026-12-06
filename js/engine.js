@@ -467,8 +467,17 @@ export function tierTarget(tier, n) {
   if (tier === 'hard') return { lo: 7.5 + 1 * t, hi: 11 + 1 * t, dead: 0.12, deadMax: 0.8 };
   return { lo: 8.5 + 1.5 * t, hi: 12.5 + 1.5 * t, dead: 0.15, deadMax: 0.88, optimal: 2 };
 }
+// İlk 135 level (istişare 2.1, 2026-12-06): tanıtım dönemi. Mekaniğin ilk leveli kuralı öğretir: tuzaksız ve en
+// kolay sınıfın sınırında. Kolaylar da tuzaksız. Hedefler 136'da tierTarget'a bağlanır. t = n / 135.
+export function earlyTarget(tier, n, first) {
+  const t = Math.max(0, Math.min(1, n / 135));
+  if (first || tier === 'easy') return { lo: 0, hi: 3 + 2 * t, dead: 0, deadMax: 0 };
+  if (tier === 'medium') return { lo: 3 + 2.5 * t, hi: 5 + 2.5 * t, dead: 0 };
+  if (tier === 'hard') return { lo: 5 + 2.5 * t, hi: 8.5 + 2.5 * t, dead: 0.08, deadMax: 0.8 };
+  return { lo: 5.5 + 3 * t, hi: 9 + 3.5 * t, dead: 0.1, deadMax: 0.85 };
+}
 const targetGap = (d, tg) => (d.score < tg.lo ? tg.lo - d.score : d.score > tg.hi ? d.score - tg.hi : 0)
-  + Math.max(0, tg.dead - d.dead) * 10 + (tg.deadMax ? Math.max(0, d.dead - tg.deadMax) * 10 : 0) + (tg.optimal && d.optimal > tg.optimal ? 0.5 : 0);
+  + Math.max(0, tg.dead - d.dead) * 10 + (tg.deadMax != null ? Math.max(0, d.dead - tg.deadMax) * 10 : 0) + (tg.optimal && d.optimal > tg.optimal ? 0.5 : 0);
 
 // Çözümü oynatıp hangi mekaniklerin kullanıldığını say.
 export function usage(L, S0, moves) {
@@ -745,7 +754,9 @@ export function generateLevel(n, { seed = n, maxAttempts = 6000, rule = null, ba
   let best = null, weak = null, loose = null, near = null;
   // Sınıf hedefi: kural yoksa ve mekanik tanıtım bloğu değilse (tanıtım levelleri öğretmek için kolay kalır).
   const stg = [...STAGES].reverse().find(x => n >= x.from);
-  const tg = balance && !rule && n >= MIX_FROM && !(stg.from >= MIX_FROM && n - stg.from < INTRO_BLOCK) ? tierTarget(spec.tier, n) : null;
+  const tg = !balance || rule || n < 2 ? null
+    : n < MIX_FROM ? earlyTarget(spec.tier, n, n === stg.from)
+    : !(stg.from >= MIX_FROM && n - stg.from < INTRO_BLOCK) ? tierTarget(spec.tier, n) : null;
   const tidyOn = balance && !rule && n >= MIX_FROM && (spec.tier === 'easy' || spec.tier === 'medium');
   let evals = 0; // ölçülen bant içi aday sayısı (iki penguenli tahtalar pahalı: sınırda en yakını alınır)
   for (let attempt = 0; attempt < maxAttempts; attempt++) {

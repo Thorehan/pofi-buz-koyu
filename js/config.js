@@ -88,6 +88,9 @@ export const DAILY_REWARDS = [
   { coins: 50 }, { hints: 1 }, { coins: 100 }, { flakes: 1 },
   { coins: 150 }, { hints: 2 }, { coins: 300, hints: 3 },
 ];
+// Günlük ödül penceresi bu levele gelmeden kendiliğinden açılmaz (istişare 2.2, 2026-12-06): yeni oyuncu
+// oyunu görmeden ödül takvimi görmesin. Ana sayfadaki Ödül düğmesi baştan açık, ödül kaybolmaz.
+export const DAILY_POPUP_FROM = 4;
 export const DAILY_PUZZLE = { unlockLevel: 5, coins: 100, streakBonus: 20 };
 
 // ---------- Pofi'nin köyü (GDD 4) ----------

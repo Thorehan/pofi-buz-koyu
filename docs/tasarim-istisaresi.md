@@ -32,7 +32,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 |---|---|---|
 | 0 | Bağlam ve hedefler | **Açık:** soruların cevabı bekleniyor |
 | 1 | Temel oynanış | 1.2 karar verildi ve uygulandı; 1.1 (oyun testi) cevap bekliyor |
-| 2 | Öğrenme eğrisi ve ilk saat | **Ölçüldü:** önerilerin kararı bekleniyor |
+| 2 | Öğrenme eğrisi ve ilk saat | 2.1 ve 2.2 karar verildi ve uygulandı; 2.3-2.5 oyun testine bağlı |
 | 3 | İlerleme ve köy metası | sırada |
 | 4 | Ekonomi ve para kazanma | sırada; Aşama 0 cevaplarına bağlı (hedef, pazar) |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | sırada; Aşama 0 cevaplarına bağlı (yaş, platform) |
@@ -255,9 +255,17 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 | Zor | 5 + 2,5t ile 8,5 + 2,5t | %8 ile %80 |
 | Çok zor | 5,5 + 3t ile 9 + 3,5t | %10 ile %85 |
 
-**Bu aşamada senden beklenen karar**
-- **2.1:** 1-135'i bu hedeflerle yeniden dengeleyelim mi? Önerim: evet. Uygulamadan önce sonuç tablosunu yine gösteririm.
-- **2.2:** Günlük ödülü ilk açılışta 3. level sonrasına erteleyelim mi? Önerim: evet.
+**Kararlar**
+- **2.1 kabul edildi (2026-12-06) ve uygulandı.**
+  - Tanıtım levelleri artık bloğunun kolay yarısında; kol tanıtımı (37) 8/8'den 1/8'e indi.
+  - Tuzaklı kolay level sayısı 20/70'ten 1/70'e düştü.
+  - Zor ve çok zor leveller ortadan belirgin biçimde zor.
+  - Uygulamada tanıtım levelinin üst sınırı önerilenden sıkı tutuldu (kolaylarla aynı).
+  - Ayrıntı: `docs/denge/denge-rehberi.md` bölüm 9.
+- **2.2 kabul edildi (2026-12-06) ve uygulandı.** Günlük ödül penceresi 4. levele gelmeden kendiliğinden açılmaz (`DAILY_POPUP_FROM`, `js/config.js`). Ödül düğmesi ana sayfada baştan duruyor.
+- **2.6 reddedildi:** bilgi kartı temposu aynen kalıyor.
+
+**Bekletilen:** 2.3, 2.4 ve 2.5 oyun testinden (1.1) sonra.
 
 ---
 

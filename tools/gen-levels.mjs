@@ -1,7 +1,8 @@
-// Kullanım: node tools/gen-levels.mjs [adet=200] [--jobs N]
+// Kullanım: node tools/gen-levels.mjs [adet=200] [--jobs N] [--only A-B]
 // İlk N leveli üretip çözücüyle doğrular ve data/levels.json dosyasına yazar.
 // --jobs N: üretimi N işleme böler (her işlem n % N == i olan levelleri üretir), sonunda birleştirir.
 // Sonuç tek işlemle üretilenle aynıdır (üretici yalnızca level numarasına bağlı).
+// --only A-B: yalnızca A..B aralığını yeniden üretir, diğer leveller mevcut data/levels.json'dan aynen kalır.
 import { writeFileSync, readFileSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -16,6 +17,7 @@ const flag = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1]
 const count = +(args.find(a => /^\d+$/.test(a) && args[args.indexOf(a) - 1] !== '--jobs') || 200);
 const jobs = Math.max(1, +(flag('--jobs') || 1));
 const part = flag('--part'); // iç kullanım: "i/N/dosya"
+const only = flag('--only')?.split('-').map(Number);
 const t0 = Date.now();
 
 function gen(n) {
@@ -38,7 +40,10 @@ if (part) {
 }
 
 let levels;
-if (jobs === 1) {
+if (only) {
+  levels = JSON.parse(readFileSync(join(root, 'data', 'levels.json'), 'utf8'));
+  for (let n = only[0]; n <= only[1]; n++) levels[n - 1] = gen(n);
+} else if (jobs === 1) {
   levels = [];
   for (let n = 1; n <= count; n++) levels.push(gen(n));
 } else {
