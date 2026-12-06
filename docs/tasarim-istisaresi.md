@@ -38,7 +38,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 5 | Geri dönme, canlı içerik, çevrimiçi | 5.3 uygulandı; 5.1 ve yayın kararları (5.2, 5.5) cevap bekliyor |
 | 6 | Sunum: görsel, ses, arayüz, performans | **Bitti:** 6.1a, 6.2, 6.3, 6.4 uygulandı; 6.1b iptal (müzik üretimi bitti, 2026-12-06) |
 | 7 | Kapsam kilidi ve GDD v1.0 | **Bitti:** GDD v1.0 yazıldı (`GDD.md`), 7.1 özellik kilidi kabul edildi, 7.2 Firebase Analytics bağlandı; GDD bölüm 14 cevap bekliyor |
-| 8 | Görsel istişaresi | **Sırada:** görsel kararları burada (biz) istişare edilir; üretim görsel oturumunda, maliyet onayıyla |
+| 8 | Görsel istişaresi | **Açık:** bulgular ve öneriler 8.1-8.10 yazıldı, kararın bekleniyor |
 
 ---
 
@@ -739,6 +739,68 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 **Cevabını beklediğim kararlar**
 1. Firebase projesini açıp web uygulaması yapılandırmasını vermen (`docs/analitik.md`, adım 1-4).
 2. GDD bölüm 14'teki açık kararlar: hedef kitle, platform ve motor, soft launch tarihi, oyun testi.
+
+---
+
+## Aşama 8 — Görsel istişaresi
+
+Başlangıç: 6 Aralık 2026. Ses kapandı (müzik üretimi bitti); kilit kapsamındaki içerik artık yalnızca görsel. Kararlar burada verilir; üretim görsel oturumunda, her iş için adet, görsel sayısı ve maliyet gösterilip onay alınarak yapılır.
+
+**Bakılanlar.**
+- Görsel envanteri: oyunun istediği her görsel kimliği `assets/art` ile karşılaştırıldı (yapılar, kıyafetler, süsler, etkinlikler, evcil dostlar, projeler, güçlendiriciler, balıklar).
+- Tarayıcıda 375×812 telefon boyutunda, level 420'de, köy Lv12 bir kayıtla: açılış, ana sayfa, köy (iki panel), köy hayatı listesi, oyun ekranı, harita.
+- Uygulama simgeleri (`assets/icons`) ve mağaza için gereken dosyalar.
+- Arayüzdeki emoji kullanımı.
+
+**Bulgular**
+
+1. **Oyunun büyük kısmı görselli ve tutarlı.**
+   - 491 görsel, tek bir stil (kalın lacivert kontur, pastel, yumuşak gölge). Oyun ekranı, köyün ilk paneli, gardırop, evcil dostlar ve arayüz ikonları aynı aileden.
+   - Yapıların 216/240'ı, şapkaların 24/25'i, atkıların, süslerin, balıkların, projelerin ve evcil dostların hepsi görselli.
+2. **Liman yapılarının Lv4-5 görseli yok.**
+   - Liman kafesi, yolcu teknesi, balık pazarı ve liman çanı: 4 yapı × 3 stil × 2 seviye = 24 görsel eksik.
+   - Bu seviyelerde Lv3 görseli büyütülerek çiziliyor. Tarayıcıda Lv4-5 liman yapıları sade Lv3 gibi görünüyor; ilk paneldeki yapılar ise Lv4-5'te kristal, ışık ve süs kazanıyor.
+   - Bu dört yapının Lv4-5 yükseltmesi 45-63 kar tanesi; oyunun en pahalı yükseltmeleri (3.1 sonrası). En pahalı ödül görünür bir değişiklik getirmiyor.
+3. **Etkinlik temalarının 28'i görselsiz (5.1, bekliyor).**
+   - 41 temanın 13'ünde bayrak, jeton ve ödül görseli var. Takvim 28 Aralık 2026'da başlıyor; görselli 13 tema ilk 13 haftayı kapsıyor.
+   - **29 Mart 2027 haftasından** sonra etkinlikler emoji jeton ve düz renkli bayrakla görünür. Soft launch tarihi bu tarihe ne kadar yakınsa öncelik o kadar artar.
+4. **Mağaza için gereken görseller yok.**
+   - Google Play: 512×512 simge (var: `maskable-512` tam kare), **1024×500 öne çıkan görsel (yok)**, en az 2 telefon ekran görüntüsü (yok).
+   - App Store: **1024×1024 saydamlıksız simge (yok; elde en büyüğü 512)**, ekran görüntüleri (yok).
+   - **Oyunun logosu yok.** Açılış ekranında "Pofi" yazısı Fredoka yazı tipiyle düz metin. Öne çıkan görselde ve mağaza vitrininde bir logo (ad + Pofi) beklenir.
+   - Simge iyi çizilmiş ama sade: düz mavi zemin önünde bir penguen. Mağazada penguenli başka oyunların yanında Pofi'yi ayıran bir öğe (buz, bere, balık) yok. Simge, mağazada indirme oranını en çok etkileyen tek görseldir.
+5. **Kâşif beresi hâlâ kodla çiziliyor (bekliyor).** Gerçek parayla satılan başlangıç paketinin içinde. Paket satışa açılmadan görseli gelmeli.
+6. **Level ekranı 1000 level boyunca aynı görünüyor.**
+   - Haritada 6 bölge (Buzul Koyu, Kar Tepeleri, Kuzey Işıkları…) farklı renkte; oyun ekranının zemini ve tahta çerçevesi ise her bölgede aynı açık mavi.
+   - Oyuncunun en çok vakit geçirdiği ekran ilerledikçe hiç değişmiyor. Bölge renkleri kodda zaten tanımlı (`MAP_REGIONS`).
+7. **Harita seyrek.** Bölge zemini düz renk geçişi, kenarlarda birkaç küçük süs. Köyün zenginliğinin yanında boş kalıyor. Ama harita ikincil bir ekran: Oyna düğmesi leveli doğrudan açıyor.
+8. **Köylüler Pofi ile aynı çizim.** 6 köylü, Pofi'nin görseline farklı şapka ve atkı giydirilerek çiziliyor (Kiko daha küçük). Adları, hikâyeleri ve dostluk seviyeleri var.
+9. **Emoji az ve çoğu yedek.** Köy hayatı kartları ve başarımlar ikon setini kullanıyor; emoji yalnızca görseli olmayan yerde yedek (etkinlik jetonları, sonuç ekranındaki birkaç satır). Emoji her cihazda farklı görünür, Unity'de hiç görünmez; ama bugün göze batan bir yer yok.
+10. **Hikâye kartları görselsiz (K5, bekliyor).** 6 bölüm kartında küçük, kodla çizilen bir Pofi ve metin var.
+
+**Öneriler**
+
+| # | Öneri | Sınıf | Neden |
+|---|---|---|---|
+| 8.1 | **Mağaza paketi:** oyun logosu (ad + Pofi), 1024×500 öne çıkan görsel, App Store için 1024 simge. Ekran görüntüleri oyundan alınır, Türkçe başlıklar kodla eklenir (ücretsiz). Tahmini 6-8 görsel, **~$0,20**. | **P0** (yayından önce) | Bunlar olmadan mağaza sayfası açılamaz (filtre 1). Logo açılış ekranında da kullanılır. Maliyet çok düşük. |
+| 8.2 | **Liman yapıları Lv4-5:** 4 yapı × 3 stil × 2 seviye = 24 görsel, yapı başına bir sayfa (4 sayfa). **~$0,12-0,15.** İlk paneldeki Lv4-5 görselleriyle aynı yöntem (`BLD_Z2`). | **P1** | En pahalı yükseltmenin görünür karşılığı yok (filtre 1, 5). Köy metası oyunun ikinci ayağı. Kod değişikliği yok, yalnızca dosya. |
+| 8.3 | **Kâşif beresi** (1 görsel, **~$0,03**). | **P1** (paket satışa açılmadan önce) | Parayla satılan pakette yer tutucu çizim olmaz (filtre 9). |
+| 8.4 | **28 etkinlik teması** (5.1): bayrak, jeton, ödül kıyafeti ve süs. **~$1,9-2,0.** Zamanlama soft launch tarihine bağlı: 29 Mart 2027'den önce oyunda olmalı. | **P1** | Etkinlikler haftalık geri dönme döngüsü (filtre 5). Görselsiz hafta, oyuncuya yarım iş gibi görünür. |
+| 8.5 | **Level ekranında bölge rengi:** oyun ekranının zemini ve tahta çerçevesi, haritadaki bölge renklerini alsın. Yalnızca kod, ücretsiz. Karoların ve nesnelerin rengi değişmez (okunurluk). | **P2** | Uzun oyunda ilerleme hissi (filtre 5) ve görsel yorgunluğa karşı ucuz bir çözüm. Bulmacanın okunurluğunu bozmamalı; ekran ekran bakılır. Yeni sistem değil, sunum. |
+| 8.6 | **Simge seçenekleri:** mevcut simgenin yanına 2 alternatif (Pofi + bere/buz/balık öğesi). Google Play'in mağaza deneyleri ile soft launch'ta ölçülür. **~$0,06.** | **P2** | Simge indirme oranını en çok etkileyen görsel (filtre 1). Ölçmeden değiştirmek yerine ölçerek seçeriz. |
+| 8.7 | **Hikâye görselleri** (K5): 6 bölüm kartı + açılış sahnesi, ~10 görsel, **~$0,30**. | **P2** | Bölge geçişlerini akılda kalır kılar (filtre 5). Oyunun özü değil; soft launch'ı beklemez ama engellemez. |
+| 8.8 | Harita bölge zeminleri (6 görsel, ~$0,15) | **P3** | Harita ikincil ekran (filtre 7). 8.5 ile bölge hissinin çoğu ücretsiz gelir. Soft launch verisinde harita kullanımı yüksekse tekrar bakılır. |
+| 8.9 | Köylülere ayrı karakter görselleri (6 karakter, birkaç poz) | **P3** | Penguen köyünde aynı tür doğal; şapka ve atkı ayırt ediyor. Yeni pozlar köyün animasyon koduna da dokunur (filtre 7, 8). Oyun testinde köylüler karıştırılırsa tekrar bakılır. |
+| 8.10 | Kalan emojileri ikon setiyle değiştirmek | **Red** (şimdilik) | Göze batan bir yer yok; yedekler zaten ikon setinde. Unity'ye taşınırsa orada yeniden ele alınır. |
+
+**Değişiklik önermediklerim:** oyun tahtası ve nesneler, köyün ilk paneli, gardırop, evcil dostlar, arayüz ikon seti, yazı tipleri, Funday açılış ekranı.
+
+**Toplam tahmini maliyet:** P0-P1 (8.1-8.4) ~$2,3; P2 dahil ~$2,7. Pofi görsel harcaması bugüne kadar ~$5,57. Her iş görsel oturumunda ayrı ayrı onayınla başlar.
+
+**Cevabını beklediğim kararlar**
+1. Hangi önerileri kabul ediyorsun? (Önerim: 8.1-8.5 şimdi, 8.6-8.7 soft launch öncesi uygun zamanda.)
+2. Soft launch tarihi 29 Mart 2027'den önce mi? (8.4'ün aciliyeti buna bağlı.)
+3. Mağaza görselleri yalnızca Türkçe mi olacak? (Hedef pazar cevabıyla birlikte.)
 
 ---
 
