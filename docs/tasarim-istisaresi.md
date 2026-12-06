@@ -805,9 +805,11 @@ Başlangıç: 6 Aralık 2026. Ses kapandı (müzik üretimi bitti); kilit kapsam
   - Mağaza ekran görüntüleri bizde, ücretsiz; 8.2 ve 8.4 oyuna girince alınır.
 - **8.6 ve 8.7** (simge seçenekleri, hikâye görselleri) P2 olarak soft launch öncesi uygun zamana kaldı. **8.8, 8.9** bekletiliyor, **8.10** reddedildi.
 
+- **Yayın tarihi (2026-12-06):** Kullanıcı: "henüz tam tarih bilmiyorum, oyun tamamen bitince yakında bile publish edebiliriz, önemli olan tamamlamak". Sabit tarih yok; oyun GDD 13.2'deki liste bitince yayınlanır. 8.4 (28 tema) ve 8.3 (bere) bu yüzden yayın öncesi zorunlu (P0) sayıldı.
+
 **Cevabını beklediğim kararlar**
-1. Soft launch tarihi 29 Mart 2027'den önce mi? (8.4'ün son tarihi buna bağlı.)
-2. Mağaza görselleri yalnızca Türkçe mi olacak? (Hedef pazar cevabıyla birlikte.)
+1. Mağaza görselleri yalnızca Türkçe mi olacak? (Hedef pazar cevabıyla birlikte.)
+2. Platform ve motor (GDD 14.2): reklam SDK'sı, satın alma ve gerçek cihaz testi buna bağlı.
 
 ---
 

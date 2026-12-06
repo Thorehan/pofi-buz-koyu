@@ -321,7 +321,10 @@ Ayrıntı: denge rehberi bölüm 10-11.
 ### 13.1 v1.0'ın içinde (tamam, kilitli)
 Bölüm 2-11'deki her şey. Özellik kilidi 6 Aralık 2026'da kabul edildi (7.1): soft launch'a kadar yeni sistem eklenmez.
 
-### 13.2 Soft launch'tan önce zorunlu
+### 13.2 Yayından önce zorunlu (tamamlanma listesi)
+
+**Karar (6 Aralık 2026):** Sabit bir tarih yok. Oyun bu liste bitince yayınlanır; bu yakın bir tarih de olabilir. Öncelik tamamlamak. Bu yüzden yayın tarihine bağlı işler (etkinlik temaları gibi) yayından önce bitmiş sayılır.
+
 
 | İş | Sınıf | Kimde |
 |---|---|---|
@@ -331,8 +334,8 @@ Bölüm 2-11'deki her şey. Özellik kilidi 6 Aralık 2026'da kabul edildi (7.1)
 | Bulut kaydı, giriş ve "Satın alımları geri yükle" (5.2) | **P1** | karar sende, uygulama bizde |
 | Gizlilik metni, yaş derecelendirmesi, hesap silme | **P0** | sen (yasal) + biz |
 | Gerçek cihaz testi: dokunma, çentik, performans | **P0** | biz |
-| 28 etkinlik temasının görsel paketi (5.1, 8.4, ~$1-1,5; 29 Mart 2027'den önce) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda, onayınla |
-| Kâşif beresi görseli (8.3, ~$0.03; paket satışa açılmadan önce) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda |
+| 28 etkinlik temasının görsel paketi (5.1, 8.4, ~$1-1,5). Yayın tarihi belli olmadığı için yayından önce bitmeli. | **P0** | görsel istişaresi (biz), üretim görsel oturumunda, onayınla |
+| Kâşif beresi görseli (8.3, ~$0.03): parayla satılan pakette | **P0** | görsel istişaresi (biz), üretim görsel oturumunda |
 | Mağaza paketi (8.1): oyun logosu, öne çıkan görsel (1024×500), App Store 1024 simgesi (~$0,15-0,20); ekran görüntüleri bizde. Tanıtım videosu isteğe bağlı. | **P0** | görsel istişaresi (biz), üretim görsel oturumunda |
 | Liman yapılarının Lv4-5 görselleri (8.2, 24 görsel, ~$0,30-0,35) | **P1** | görsel istişaresi (biz), üretim görsel oturumunda, onayınla |
 | Destek adresi ("Sorun bildir" ekranında) | **P1** | sen |
@@ -370,9 +373,9 @@ Bölüm 2-11'deki her şey. Özellik kilidi 6 Aralık 2026'da kabul edildi (7.1)
 ## 14. Açık kararlar (sende)
 
 1. **Hedef kitle:** Yaş (13 altı dahil mi?) ve pazar (yalnızca Türkiye mi?).
-2. **Platform ve motor:** Önce Android mı? Unity'ye taşıma kararı geçerli mi, yoksa web sürümü bir sarmalayıcıyla mağazaya mı çıkacak?
+2. **Platform ve motor (tamamlanmanın önündeki en büyük karar):** Önce Android mı? Unity'ye taşıma kararı geçerli mi, yoksa web sürümü bir sarmalayıcıyla mağazaya mı çıkacak? Gerçek reklam SDK'sı, satın alma ve gerçek cihaz testi bu karara bağlı.
 3. ~~Çevrimiçi servis~~ **Karar (6 Aralık 2026): Firebase.** Analitik bağlandı. Giriş, bulut kaydı ve uzaktan ayar (5.2) da aynı Firebase projesiyle yapılabilir; ne zaman yapılacağı sende.
-4. **Başarının tanımı ve soft launch tarihi.** Ölçütler için öneri aşağıda.
+4. **Başarının tanımı.** Ölçütler için öneri aşağıda. ~~Soft launch tarihi~~ **Karar (6 Aralık 2026):** tarih yok; oyun 13.2'deki liste bitince yayınlanır.
 5. **Oyun testi (1.1):** Kim yapacak, kiminle?
 6. **Aşama 0'ın kalan soruları:** ekip, zaman, ideal oturum, değişmez kurallar.
 
