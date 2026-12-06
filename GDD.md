@@ -8,7 +8,7 @@
   - Kararların gerekçeleri: `docs/tasarim-istisaresi.md`.
   - Bütün sayılar: `docs/denge/denge-rehberi.md` ve `js/config.js`.
   - Bu belge sayıları yalnızca özetler; çelişki olursa `js/config.js` geçerlidir.
-- **Kapsam kilidi:** Bölüm 13'te. Kilitten sonra yeni sistem eklenmez; yalnızca hata düzeltme, denge, içerik (görsel, müzik) ve yayın altyapısı yapılır.
+- **Kapsam kilidi (karar 7.1, 6 Aralık 2026):** Soft launch'a kadar yeni sistem eklenmez. Yalnızca hata düzeltme, denge, içerik (görsel, müzik) ve yayın altyapısı yapılır. Yeni fikirler istişare kaydının "Bekletilenler" bölümüne yazılır. Ayrıntı bölüm 13'te.
 
 > **Kısa döngü:** Pofi'yi kaydır. Buzda bir şeye çarpana kadar kayar, çarptığı şey tepki verir. Bütün balıkları topla.
 > **Uzun döngü:** Kazandığın kar taneleriyle Pofi'nin köyünü kur. Coin'le köyü ve Pofi'yi süsle. Köylülerle dost ol, haritanın sonundaki Kristal Zirve'ye çık.
@@ -315,7 +315,7 @@ Ayrıntı: denge rehberi bölüm 10-11.
 ## 13. Kapsam kilidi
 
 ### 13.1 v1.0'ın içinde (tamam, kilitli)
-Bölüm 2-11'deki her şey. Yeni sistem eklenmez.
+Bölüm 2-11'deki her şey. Özellik kilidi 6 Aralık 2026'da kabul edildi (7.1): soft launch'a kadar yeni sistem eklenmez.
 
 ### 13.2 Soft launch'tan önce zorunlu
 

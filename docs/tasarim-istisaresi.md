@@ -37,7 +37,7 @@ Doğrulanmamış hiçbir fikir karar gibi yazılmaz. Durum belgesi: `docs/tasari
 | 4 | Ekonomi ve para kazanma | **Bitti:** 4.1, 4.2, 4.3, 4.7-4.9 uygulandı; ödeme altyapısı yayın kararlarıyla; hedef pazar ve yaş cevap bekliyor |
 | 5 | Geri dönme, canlı içerik, çevrimiçi | 5.3 uygulandı; 5.1 ve yayın kararları (5.2, 5.5) cevap bekliyor |
 | 6 | Sunum: görsel, ses, arayüz, performans | **Bitti:** 6.1a, 6.2, 6.3, 6.4 uygulandı; 6.1b müzik isteği Mustafa'da |
-| 7 | Kapsam kilidi ve GDD v1.0 | GDD v1.0 yazıldı (`GDD.md`); 7.1-7.3 cevap bekliyor |
+| 7 | Kapsam kilidi ve GDD v1.0 | **Bitti:** GDD v1.0 yazıldı (`GDD.md`), 7.1 özellik kilidi kabul edildi; 7.2 servis seçimi ve GDD bölüm 14 cevap bekliyor |
 
 ---
 
@@ -721,10 +721,16 @@ Kar ve su zemin sayıldığı için tabloya girmedi.
 | 7.3 | **Sistem azaltma adayları, oyun testine kadar bekletilsin.** Oyun testinde bunaltma görülürse önce şunlar ileri bir köy seviyesine kaydırılır ya da gizlenir: konuk Foki'nin görevleri, gazete bilmeceleri, evcil dost oyuncakları, tüccar. Silinmezler. | **Bekletilen (P2)** | Veri olmadan kesmek, çalışan bir şeyi bozabilir (ilke: "sorunu olmayanı değiştirme"). Ama aday listesi şimdiden hazır olursa test sonrası karar hızlı alınır. |
 | 7.4 | Soft launch öncesi yeni özellik (sezon kartı, liderlik tablosu, yeni mekanik vb.) | **Red** | 7.1 ile çelişir. Hepsi zaten "Bekletilenler"de ya da reddedildi. |
 
+**Kararlar**
+- **7.1 kabul edildi (2026-12-06): özellik kilidi.**
+  - Soft launch'a kadar yeni sistem eklenmez.
+  - Yapılabilecekler: hata düzeltme, denge, içerik (görsel, müzik) ve yayın altyapısı.
+  - Yeni fikirler "Bekletilenler"e yazılır ve soft launch verisiyle değerlendirilir.
+- **7.4 reddedildi:** 7.1 ile birlikte.
+
 **Cevabını beklediğim kararlar**
-1. 7.1 (özellik kilidi) kabul mü?
-2. 7.2 için servis tercihin var mı? Bu soru 5.2 (bulut kaydı) ve hedef yaş ile birlikte cevaplanabilir.
-3. GDD bölüm 14'teki açık kararlar: hedef kitle, platform ve motor, soft launch tarihi, oyun testi.
+1. 7.2 için servis tercihin var mı? Bu soru 5.2 (bulut kaydı) ve hedef yaş ile birlikte cevaplanabilir.
+2. GDD bölüm 14'teki açık kararlar: hedef kitle, platform ve motor, soft launch tarihi, oyun testi.
 
 ---
 
